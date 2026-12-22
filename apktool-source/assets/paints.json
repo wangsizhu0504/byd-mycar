@@ -1,0 +1,783 @@
+{
+  "haibao06dmi": {
+    "default": "暖色烟茶",
+    "colors": [
+      {
+        "name": "暖色烟茶",
+        "color": "#B4A69D",
+        "metalness": 0.62,
+        "roughness": 0.26
+      },
+      {
+        "name": "沁海绿",
+        "color": "#88B7AF",
+        "metalness": 0.66,
+        "roughness": 0.24
+      },
+      {
+        "name": "雪域白",
+        "color": "#F4F5F6",
+        "metalness": 0.3,
+        "roughness": 0.24
+      },
+      {
+        "name": "亚特兰蒂斯灰",
+        "color": "#707884",
+        "metalness": 0.74,
+        "roughness": 0.24
+      },
+      {
+        "name": "应用扩展·远洋蓝",
+        "color": "#426FA7",
+        "metalness": 0.63,
+        "roughness": 0.25
+      },
+      {
+        "name": "应用扩展·石榴红",
+        "color": "#A43749",
+        "metalness": 0.61,
+        "roughness": 0.26
+      }
+    ],
+    "note": "2024 首发三厢。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。四色有同年款首发资料；厂方现存车型页只作车型佐证。另加蓝、红两种应用色。",
+    "sources": [
+      "https://www.sznews.com/news/content/2024-05/29/content_30978335.htm",
+      "https://prod2.byd.com/cn/ocean-home/models/haibao/haibao-06-dm-i"
+    ]
+  },
+  "haibao07dmi2024": {
+    "default": "暖色烟茶",
+    "colors": [
+      {
+        "name": "暖色烟茶",
+        "color": "#C2B7AA",
+        "metalness": 0.69,
+        "roughness": 0.23
+      },
+      {
+        "name": "亚特兰蒂斯灰",
+        "color": "#778592",
+        "metalness": 0.69,
+        "roughness": 0.23
+      },
+      {
+        "name": "玄空黑",
+        "color": "#181D24",
+        "metalness": 0.69,
+        "roughness": 0.23
+      },
+      {
+        "name": "魅影红",
+        "color": "#A12939",
+        "metalness": 0.69,
+        "roughness": 0.23
+      },
+      {
+        "name": "应用扩展·霜瓷白",
+        "color": "#F3F6F8",
+        "metalness": 0.37,
+        "roughness": 0.23
+      },
+      {
+        "name": "应用扩展·远洋蓝",
+        "color": "#426FA7",
+        "metalness": 0.63,
+        "roughness": 0.25
+      }
+    ],
+    "note": "2024 荣耀版。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。同年代厂表四个外观名称；旧包的极光白不在这张表，保留原 RGB/材质参数但更名为应用扩展白；另加应用蓝。",
+    "sources": [
+      "https://autocatalogarchive.com/wp-content/uploads/2024/11/BYD-Seal-07-DM-i-2024-CN.pdf#page=2"
+    ]
+  },
+  "haibaoev2023": {
+    "default": "北冰蓝",
+    "colors": [
+      {
+        "name": "北冰蓝",
+        "color": "#B2DBEB",
+        "metalness": 0.69,
+        "roughness": 0.23
+      },
+      {
+        "name": "极光白",
+        "color": "#F3F6F8",
+        "metalness": 0.37,
+        "roughness": 0.23
+      },
+      {
+        "name": "玄空黑",
+        "color": "#181D24",
+        "metalness": 0.69,
+        "roughness": 0.23
+      },
+      {
+        "name": "亚特兰蒂斯灰",
+        "color": "#778592",
+        "metalness": 0.69,
+        "roughness": 0.23
+      },
+      {
+        "name": "风卷草绿",
+        "color": "#939B89",
+        "metalness": 0.69,
+        "roughness": 0.23
+      },
+      {
+        "name": "迷迭灰",
+        "color": "#777670",
+        "metalness": 0.69,
+        "roughness": 0.23
+      }
+    ],
+    "note": "2023 冠军版。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。中国市场同年上市资料支持六名，风卷草绿、迷迭灰为选装。",
+    "sources": [
+      "https://www.autohome.com.cn/news/202305/1284384.html"
+    ]
+  },
+  "haiouev2023": {
+    "default": "萌芽绿",
+    "colors": [
+      {
+        "name": "萌芽绿",
+        "color": "#C3DB94",
+        "metalness": 0.69,
+        "roughness": 0.23
+      },
+      {
+        "name": "暖阳白",
+        "color": "#F6F5EB",
+        "metalness": 0.37,
+        "roughness": 0.23
+      },
+      {
+        "name": "极夜黑",
+        "color": "#212327",
+        "metalness": 0.69,
+        "roughness": 0.23
+      },
+      {
+        "name": "蜜桃粉",
+        "color": "#EBC5CC",
+        "metalness": 0.37,
+        "roughness": 0.23
+      },
+      {
+        "name": "应用扩展·晴空蓝",
+        "color": "#76BDDE",
+        "metalness": 0.56,
+        "roughness": 0.25
+      },
+      {
+        "name": "应用扩展·暮霞紫",
+        "color": "#86649A",
+        "metalness": 0.59,
+        "roughness": 0.25
+      }
+    ],
+    "note": "2023 首发飞翔版。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。2023 首发资料支持四色；不把异年北冰蓝列作首发。另加较鲜的应用晴空蓝、紫色。",
+    "sources": [
+      "https://www.autohome.com.cn/news/202304/1282756.html"
+    ]
+  },
+  "haitunev2023": {
+    "default": "芝士黄",
+    "colors": [
+      {
+        "name": "芝士黄",
+        "color": "#F5DE9B",
+        "metalness": 0.37,
+        "roughness": 0.23
+      },
+      {
+        "name": "芋泥紫",
+        "color": "#B4A6CA",
+        "metalness": 0.69,
+        "roughness": 0.23
+      },
+      {
+        "name": "贝贝灰",
+        "color": "#7C878D",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "噗噗粉",
+        "color": "#DC92A4",
+        "metalness": 0.38,
+        "roughness": 0.29
+      },
+      {
+        "name": "应用扩展·岩墨黑",
+        "color": "#2D3442",
+        "metalness": 0.59,
+        "roughness": 0.26
+      },
+      {
+        "name": "应用扩展·远洋蓝",
+        "color": "#426FA7",
+        "metalness": 0.63,
+        "roughness": 0.25
+      }
+    ],
+    "note": "2023 时尚版。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。以 2023 时尚/自由款的四种纯色为准，不拆骑士版双色，不借 2025 海贝粉或巧克力黑。贝贝灰与噗噗粉的值为新应用近似。",
+    "sources": [
+      "https://www.autohome.com.cn/news/202212/1273681.html",
+      "https://static.cninfo.com.cn/finalpage/2023-01-05/1215532939.PDF#page=1"
+    ]
+  },
+  "han-dmi-2023": {
+    "default": "冰川蓝",
+    "colors": [
+      {
+        "name": "冰川蓝",
+        "color": "#A5C4DE",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "雪域白",
+        "color": "#F3F5F7",
+        "metalness": 0.35,
+        "roughness": 0.24
+      },
+      {
+        "name": "时光灰",
+        "color": "#747981",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "玄空黑",
+        "color": "#202328",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "赤帝红",
+        "color": "#972030",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "极光蓝",
+        "color": "#275599",
+        "metalness": 0.69,
+        "roughness": 0.24
+      }
+    ],
+    "note": "2023 冠军版。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。同年上市确认新增冰川蓝，121KM 尊享同年指定配置提供六名；原件确切续航未锁。沿用 Test2。",
+    "sources": [
+      "https://www.autohome.com.cn/new/news/202305/1284638.html",
+      "https://www.che300.com/mi_1853999?city=0"
+    ]
+  },
+  "han-ev": {
+    "default": "冰川蓝",
+    "colors": [
+      {
+        "name": "冰川蓝",
+        "color": "#A5C4DE",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "雪域白",
+        "color": "#F3F5F7",
+        "metalness": 0.35,
+        "roughness": 0.24
+      },
+      {
+        "name": "时光灰",
+        "color": "#747981",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "玄空黑",
+        "color": "#202328",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "赤帝红",
+        "color": "#972030",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "极光蓝",
+        "color": "#275599",
+        "metalness": 0.69,
+        "roughness": 0.24
+      }
+    ],
+    "note": "2023 冠军版 610KM 四驱旗舰。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。同车型同年款两证支持现有六名，不加入不同年款限量版绿。",
+    "sources": [
+      "https://www.autohome.com.cn/news/202303/1280559.html",
+      "https://db.auto.sohu.com/trim_166756/"
+    ]
+  },
+  "handm2020": {
+    "default": "时光灰",
+    "colors": [
+      {
+        "name": "时光灰",
+        "color": "#747981",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "雪域白",
+        "color": "#F3F5F7",
+        "metalness": 0.35,
+        "roughness": 0.24
+      },
+      {
+        "name": "玄空黑",
+        "color": "#202328",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "赤帝红",
+        "color": "#972030",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "应用扩展·远洋蓝",
+        "color": "#426FA7",
+        "metalness": 0.63,
+        "roughness": 0.25
+      },
+      {
+        "name": "应用扩展·暖砂米",
+        "color": "#C4A16F",
+        "metalness": 0.52,
+        "roughness": 0.29
+      }
+    ],
+    "note": "2020 款，细配未锁。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。厂表内印 2020-09，以内印而非镜像文件名判年。四个同年色名，红色为选装；蓝和沙米为应用色。",
+    "sources": [
+      "https://autocatalogarchive.com/wp-content/uploads/2021/08/BYD-Han-DM-2021-CN.pdf#page=2"
+    ]
+  },
+  "qinl": {
+    "default": "冰珀青",
+    "colors": [
+      {
+        "name": "冰珀青",
+        "color": "#9CBEBC",
+        "metalness": 0.65,
+        "roughness": 0.25
+      },
+      {
+        "name": "润玉白",
+        "color": "#F4F5F6",
+        "metalness": 0.3,
+        "roughness": 0.24
+      },
+      {
+        "name": "茶晶灰",
+        "color": "#666155",
+        "metalness": 0.68,
+        "roughness": 0.24
+      },
+      {
+        "name": "建窑紫",
+        "color": "#44324C",
+        "metalness": 0.64,
+        "roughness": 0.24
+      },
+      {
+        "name": "应用扩展·暖砂米",
+        "color": "#C4A16F",
+        "metalness": 0.52,
+        "roughness": 0.29
+      },
+      {
+        "name": "应用扩展·石榴红",
+        "color": "#A43749",
+        "metalness": 0.61,
+        "roughness": 0.26
+      }
+    ],
+    "note": "按 2024 首发，原件确切配置未锁。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。依据 2024 首发厂表四名，删除 2026 长续航才核到的名称。茶晶灰与建窑紫根据公开画册色调新设应用值，不直接取阴影像素作底色。",
+    "sources": [
+      "https://autocatalogarchive.com/wp-content/uploads/2024/08/BYD-Qin-L-DM-i-2024-CN.pdf#page=2"
+    ]
+  },
+  "qinplusdmi": {
+    "default": "墨玉蓝",
+    "colors": [
+      {
+        "name": "墨玉蓝",
+        "color": "#264858",
+        "metalness": 0.71,
+        "roughness": 0.22
+      },
+      {
+        "name": "玄空黑",
+        "color": "#212329",
+        "metalness": 0.69,
+        "roughness": 0.21
+      },
+      {
+        "name": "雪域白",
+        "color": "#F4F5F6",
+        "metalness": 0.3,
+        "roughness": 0.24
+      },
+      {
+        "name": "赤帝红",
+        "color": "#AE1725",
+        "metalness": 0.62,
+        "roughness": 0.23
+      },
+      {
+        "name": "时光灰",
+        "color": "#727681",
+        "metalness": 0.72,
+        "roughness": 0.24
+      },
+      {
+        "name": "应用扩展·暖砂米",
+        "color": "#C4A16F",
+        "metalness": 0.52,
+        "roughness": 0.29
+      }
+    ],
+    "note": "配色按 2023 冠军版，原件确切年款未锁。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。该版厂表支持五名，不反推车模原件的确切年款。加应用沙米。",
+    "sources": [
+      "https://autocatalogarchive.com/wp-content/uploads/2025/02/BYD-Qin-Plus-DM-i-2023-CN.pdf#page=2"
+    ]
+  },
+  "quzhujian05dmi2022": {
+    "default": "穹顶蓝",
+    "colors": [
+      {
+        "name": "穹顶蓝",
+        "color": "#A9BDCF",
+        "metalness": 0.67,
+        "roughness": 0.24
+      },
+      {
+        "name": "雪域白",
+        "color": "#F4F5F6",
+        "metalness": 0.3,
+        "roughness": 0.24
+      },
+      {
+        "name": "时光灰",
+        "color": "#777E88",
+        "metalness": 0.74,
+        "roughness": 0.24
+      },
+      {
+        "name": "德兰黑",
+        "color": "#262A30",
+        "metalness": 0.67,
+        "roughness": 0.24
+      },
+      {
+        "name": "应用扩展·石榴红",
+        "color": "#A43749",
+        "metalness": 0.61,
+        "roughness": 0.26
+      },
+      {
+        "name": "应用扩展·深松绿",
+        "color": "#356A52",
+        "metalness": 0.6,
+        "roughness": 0.24
+      }
+    ],
+    "note": "2022 首发。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。首发四名含德兰黑。墨石蓝为后期冠军版资料，不列为 2022 色。默认改为同年有据的穹顶蓝，已保存墨石蓝 RGB 可继续作为自定义。",
+    "sources": [
+      "https://www.chexun.com/2022-03-18/113723433.html",
+      "https://www.autohome.com.cn/news/202304/1284013.html"
+    ]
+  },
+  "songplusdmi2021": {
+    "default": "时光灰",
+    "colors": [
+      {
+        "name": "时光灰",
+        "color": "#777E88",
+        "metalness": 0.74,
+        "roughness": 0.24
+      },
+      {
+        "name": "德兰黑",
+        "color": "#262A30",
+        "metalness": 0.67,
+        "roughness": 0.24
+      },
+      {
+        "name": "雪域白",
+        "color": "#F4F5F6",
+        "metalness": 0.3,
+        "roughness": 0.24
+      },
+      {
+        "name": "赤帝红",
+        "color": "#A21E2C",
+        "metalness": 0.66,
+        "roughness": 0.22
+      },
+      {
+        "name": "应用扩展·暖砂米",
+        "color": "#C4A16F",
+        "metalness": 0.52,
+        "roughness": 0.29
+      },
+      {
+        "name": "应用扩展·远洋蓝",
+        "color": "#426FA7",
+        "metalness": 0.63,
+        "roughness": 0.25
+      }
+    ],
+    "note": "2021 100KM 四驱旗舰 PLUS。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。同款对照支持旧灰/黑及新补白/红。同配置两家对穹顶蓝是否可选不一致，蓝以应用扩展名入表，另加暖砂米；不把内饰色当外观。白、红沿用 2023 App 同名渲染值作为近似。",
+    "sources": [
+      "https://price.pcauto.com.cn/cars/image/7000315-1.html",
+      "https://db.auto.sohu.com/trim_158846/",
+      "https://www.17vin.com/model/fzj5t.html"
+    ]
+  },
+  "songplusdmi2023": {
+    "default": "苍烟色",
+    "colors": [
+      {
+        "name": "苍烟色",
+        "color": "#99ABB6",
+        "metalness": 0.67,
+        "roughness": 0.24
+      },
+      {
+        "name": "雪域白",
+        "color": "#F4F5F6",
+        "metalness": 0.3,
+        "roughness": 0.24
+      },
+      {
+        "name": "时光灰",
+        "color": "#777E88",
+        "metalness": 0.74,
+        "roughness": 0.24
+      },
+      {
+        "name": "赤帝红",
+        "color": "#A21E2C",
+        "metalness": 0.66,
+        "roughness": 0.22
+      },
+      {
+        "name": "德兰黑",
+        "color": "#262A30",
+        "metalness": 0.67,
+        "roughness": 0.24
+      },
+      {
+        "name": "天青色",
+        "color": "#639CA2",
+        "metalness": 0.67,
+        "roughness": 0.24
+      }
+    ],
+    "note": "2023 冠军版。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。同期上市确认两款新色名称、同期配置补证六名；保留六个已核名称。天青色原 App 与默认苍烟差异过小，底色校为更明显的青蓝，非比亚迪数值。",
+    "sources": [
+      "https://www.autohome.com.cn/news/202306/1285771.html",
+      "https://www.17vin.com/model/8f5gi.html",
+      "https://www.17vin.com/model/wnadm.html"
+    ]
+  },
+  "songplusev2023": {
+    "default": "苍烟色",
+    "colors": [
+      {
+        "name": "苍烟色",
+        "color": "#99ABB6",
+        "metalness": 0.67,
+        "roughness": 0.24
+      },
+      {
+        "name": "雪域白",
+        "color": "#F4F5F6",
+        "metalness": 0.3,
+        "roughness": 0.24
+      },
+      {
+        "name": "时光灰",
+        "color": "#777E88",
+        "metalness": 0.74,
+        "roughness": 0.24
+      },
+      {
+        "name": "赤帝红",
+        "color": "#A21E2C",
+        "metalness": 0.66,
+        "roughness": 0.22
+      },
+      {
+        "name": "德兰黑",
+        "color": "#262A30",
+        "metalness": 0.67,
+        "roughness": 0.24
+      },
+      {
+        "name": "天青色",
+        "color": "#639CA2",
+        "metalness": 0.67,
+        "roughness": 0.24
+      }
+    ],
+    "note": "2023 冠军版 EV。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。EV 同年独立配置核对六色，不用 DM-i 颜色作唯一证据；仅拉开 App 天青色与苍烟色的差异。",
+    "sources": [
+      "https://www.autohome.com.cn/news/202306/1285771.html",
+      "https://www.17vin.com/model/xmbko.html",
+      "https://price.pcauto.com.cn/cars/image/7680975-1-sg26406-o1.html"
+    ]
+  },
+  "songpro": {
+    "default": "远山青",
+    "colors": [
+      {
+        "name": "远山青",
+        "color": "#758F8C",
+        "metalness": 0.66,
+        "roughness": 0.24
+      },
+      {
+        "name": "雪域白",
+        "color": "#F4F5F6",
+        "metalness": 0.3,
+        "roughness": 0.24
+      },
+      {
+        "name": "时光灰",
+        "color": "#777E88",
+        "metalness": 0.74,
+        "roughness": 0.24
+      },
+      {
+        "name": "赤帝红",
+        "color": "#A21E2C",
+        "metalness": 0.66,
+        "roughness": 0.22
+      },
+      {
+        "name": "应用扩展·岩墨黑",
+        "color": "#2D3442",
+        "metalness": 0.59,
+        "roughness": 0.26
+      },
+      {
+        "name": "应用扩展·暖砂米",
+        "color": "#C4A16F",
+        "metalness": 0.52,
+        "roughness": 0.29
+      }
+    ],
+    "note": "原件标 23–24，配色统一按 2023 冠军版。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。年款未锁；按已有 2023 两款旁证保留同一套四色，不把 2024 荣耀的黑骑士归入旧款。黑、沙米均应用扩展。",
+    "sources": [
+      "https://www.17vin.com/model/58aw2.html",
+      "https://www.17vin.com/model/284dp.html",
+      "https://autocatalogarchive.com/wp-content/uploads/2024/07/BYD-Song-Pro-2024-CN.pdf#page=2"
+    ]
+  },
+  "tang-dmi-2025": {
+    "default": "未央灰",
+    "colors": [
+      {
+        "name": "未央灰",
+        "color": "#757A84",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "银砂黑",
+        "color": "#292C32",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "银釉白",
+        "color": "#E4E6E7",
+        "metalness": 0.35,
+        "roughness": 0.24
+      },
+      {
+        "name": "山脉灰",
+        "color": "#505963",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "应用扩展·石榴红",
+        "color": "#A43749",
+        "metalness": 0.61,
+        "roughness": 0.26
+      },
+      {
+        "name": "应用扩展·远洋蓝",
+        "color": "#426FA7",
+        "metalness": 0.63,
+        "roughness": 0.25
+      }
+    ],
+    "note": "2025 唐 DM-i，同年指定配置作参考。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。官网下载命名未央灰，同年配置证实另三色。山脉灰应用值加深，和未央灰拉开；红、蓝为扩展。",
+    "sources": [
+      "https://prod2.byd.com/cn/dynasty-home/models/tang/2025tang-dm-i",
+      "https://db.auto.sohu.com/trim_175104",
+      "https://dealer.m.yiche.com/100252309/price_detail_178884.html?leads_source=m003008"
+    ]
+  },
+  "tang-dmp-2024": {
+    "default": "银釉白",
+    "colors": [
+      {
+        "name": "银釉白",
+        "color": "#E4E6E7",
+        "metalness": 0.35,
+        "roughness": 0.24
+      },
+      {
+        "name": "山脉灰",
+        "color": "#606773",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "冰川蓝",
+        "color": "#A5C4DE",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "赤帝红",
+        "color": "#972030",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "银砂黑",
+        "color": "#292C32",
+        "metalness": 0.69,
+        "roughness": 0.24
+      },
+      {
+        "name": "应用扩展·深松绿",
+        "color": "#356A52",
+        "metalness": 0.6,
+        "roughness": 0.24
+      }
+    ],
+    "note": "2024 荣耀 215KM 四驱旗舰。未标应用扩展的色名按该口径核对；色值和材质均为应用渲染近似，非厂家色号。同车系厂表与同荣耀旗舰配置可对应现有五名；不是宣称每配置均可选。深松绿是扩展色。",
+    "sources": [
+      "https://autocatalogarchive.com/wp-content/uploads/2024/08/BYD-Tang-DM-p-2024-CN.pdf#page=2",
+      "https://db.auto.sohu.com/trim_172450"
+    ]
+  }
+}
