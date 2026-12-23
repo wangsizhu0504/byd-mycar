@@ -26,6 +26,15 @@ final class Desk {
     static final int NOTICE_H = 328;
     static final int NOTICE_W = 592;
     static final String NUM = "0123456789";
+    private static final int PRESS_CLOCK = -3;
+    private static final int PRESS_FALLBACK = -2;
+    private static final int PRESS_MINI_CARD = -8;
+    private static final int PRESS_MINI_CENTER = -6;
+    private static final int PRESS_MINI_NEXT = -7;
+    private static final int PRESS_MINI_PREV = -5;
+    private static final int PRESS_NONE = -1;
+    private static final int PRESS_RESTORE = -4;
+    private static final int PRESS_TOP_STATUS = -9;
     static final String PROVINCES = "京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼";
     static final int QUALITY_HIGH = 2;
     static final int QUALITY_LOW = 0;
@@ -108,7 +117,7 @@ final class Desk {
     final float[] tyreY = new float[4];
     final int[] tyreWheel = new int[4];
     final boolean[] tyreVisible = new boolean[4];
-    private int pressedDock = -1;
+    private int pressedDock = PRESS_NONE;
     Runnable diagnosticConsentChanged = new Runnable() { // from class: com.vino.car3dwall.Desk$$ExternalSyntheticLambda0
         @Override // java.lang.Runnable
         public final void run() {
@@ -269,7 +278,7 @@ final class Desk {
             return;
         }
         Objects.requireNonNull(this.model);
-        int i = this.prefs.getInt("finish", -1);
+        int i = this.prefs.getInt("finish", PRESS_NONE);
         int i2 = this.prefs.getInt("paint.", ((i < 0 || i >= Paints.LEGACY.colors.length) ? this.paints.colors[this.paints.defaultIndex] : Paints.LEGACY.colors[i]).rgb) & 16777215;
         int iIndex = this.paints.index(i2);
         boolean z = iIndex < 0 || this.prefs.getBoolean("paint..chosenCustom", false);
@@ -565,7 +574,7 @@ final class Desk {
 
     String sceneStatusText() {
         String[] strArr = SCENES;
-        return strArr[Math.max(0, Math.min(strArr.length - 1, this.theme))] + (this.night ? " · 夜间" : " · 白天");
+        return strArr[Math.max(0, Math.min(strArr.length + PRESS_NONE, this.theme))] + (this.night ? " · 夜间" : " · 白天");
     }
 
     String weatherTitle() {
@@ -694,14 +703,14 @@ final class Desk {
                 if (!HudLayout.restorePill(fVw).contains(f, f2)) {
                     return 0;
                 }
-                this.pressedDock = -4;
+                this.pressedDock = PRESS_RESTORE;
                 return true;
             }
-            if (this.pressedDock != -4) {
+            if (this.pressedDock != PRESS_RESTORE) {
                 return z3;
             }
             if (actionMasked == 1 || actionMasked == TAB_SYSTEM) {
-                this.pressedDock = -1;
+                this.pressedDock = PRESS_NONE;
                 if (actionMasked == 1 && !z3) {
                     this.hudHidden = z3;
                     toggleBoolean("hudHidden", z3);
@@ -711,83 +720,114 @@ final class Desk {
             return true;
         }
         if (actionMasked == 0) {
+            this.pressedDock = PRESS_NONE;
             int iDockSlotAt = dockSlotAt(f, f2, fVw);
-            this.pressedDock = iDockSlotAt;
             if (iDockSlotAt >= 0) {
+                this.pressedDock = iDockSlotAt;
                 this.settingsPressed = true;
                 return true;
             }
             if (!this.showDock && HudLayout.fallbackSettings(fVw).contains(f, f2)) {
-                this.pressedDock = -2;
+                this.pressedDock = PRESS_FALLBACK;
                 this.settingsPressed = true;
                 return true;
             }
-            if (!HudLayout.clockRect(fVw).contains(f, f2) && (!this.showStatus || !HudLayout.statusRect(fVw).contains(f, f2))) {
-                this.pressedDock = -1;
+            if (this.showDock) {
+                if (HudLayout.miniPrev(fVw).contains(f, f2)) {
+                    this.pressedDock = PRESS_MINI_PREV;
+                    this.settingsPressed = true;
+                    return true;
+                }
+                if (HudLayout.miniCenter(fVw).contains(f, f2)) {
+                    this.pressedDock = PRESS_MINI_CENTER;
+                    this.settingsPressed = true;
+                    return true;
+                }
+                if (HudLayout.miniNext(fVw).contains(f, f2)) {
+                    this.pressedDock = PRESS_MINI_NEXT;
+                    this.settingsPressed = true;
+                    return true;
+                }
+                if (HudLayout.miniCard(fVw).contains(f, f2)) {
+                    this.pressedDock = PRESS_MINI_CARD;
+                    this.settingsPressed = true;
+                    return true;
+                }
+            }
+            if (this.showStatus && HudLayout.topStatusRect(fVw).contains(f, f2)) {
+                this.pressedDock = PRESS_TOP_STATUS;
+                this.settingsPressed = true;
+                return true;
+            }
+            if (!HudLayout.clockRect(fVw).contains(f, f2) && (!this.showWeather || !HudLayout.statusRect(fVw).contains(f, f2))) {
                 return z3;
             }
-            this.pressedDock = -3;
+            this.pressedDock = PRESS_CLOCK;
             this.settingsPressed = true;
             return true;
         }
         int i3 = this.pressedDock;
-        if (i3 < 0 && i3 != -2 && i3 != -3) {
-            if (actionMasked == 1 && !z3) {
-                if (HudLayout.clockRect(fVw).contains(f, f2)) {
-                    openTab(z3);
-                    Reports reports3 = this.reports;
-                    if (reports3 != null) {
-                        reports3.settings();
-                    }
-                    this.revision++;
-                    return true;
-                }
-                if (this.showStatus && HudLayout.statusRect(fVw).contains(f, f2)) {
-                    openTab(z3);
-                    Reports reports4 = this.reports;
-                    if (reports4 != null) {
-                        reports4.settings();
-                    }
-                    this.revision++;
-                    return true;
-                }
-            }
+        if (i3 == PRESS_NONE) {
             return z3;
         }
         if (actionMasked != 1) {
             if (actionMasked != TAB_SYSTEM && actionMasked != 5) {
                 return true;
             }
-            this.pressedDock = -1;
+            this.pressedDock = PRESS_NONE;
             this.settingsPressed = z3;
             return true;
         }
-        this.pressedDock = -1;
+        this.pressedDock = PRESS_NONE;
         this.settingsPressed = z3;
         if (!z3) {
-            if (i3 == -2 || i3 == -3) {
-                openTab(z3);
-            } else {
+            if (i3 >= 0) {
                 activateDockSlot(i3);
+            } else if (i3 == PRESS_FALLBACK || i3 == PRESS_CLOCK || i3 == PRESS_MINI_CARD) {
+                openTab(z3);
+            } else if (i3 == PRESS_TOP_STATUS) {
+                openDiagnostics();
+            } else if (i3 == PRESS_MINI_PREV) {
+                cycleTheme(PRESS_NONE);
+            } else if (i3 == PRESS_MINI_NEXT) {
+                cycleTheme(1);
+            } else if (i3 == PRESS_MINI_CENTER) {
+                toggleDayNight();
             }
-            Reports reports5 = this.reports;
-            if (reports5 != null) {
-                reports5.settings();
+            Reports reports3 = this.reports;
+            if (reports3 != null) {
+                reports3.settings();
             }
             this.revision++;
         }
         return true;
     }
 
+    private void cycleTheme(int i) {
+        int i2 = this.theme + i;
+        String[] strArr = SCENES;
+        this.theme = (i2 + strArr.length) % strArr.length;
+        this.prefs.edit().putInt("theme", this.theme).apply();
+        rememberBackground();
+        updateTime();
+    }
+
+    private void toggleDayNight() {
+        this.mode = this.night ? 1 : 2;
+        this.prefs.edit().putInt("light", this.mode).apply();
+        rememberBackground();
+        updateTime();
+    }
+
     private int dockSlotAt(float f, float f2, float f3) {
         if (!this.showDock) {
-            return -1;
+            return PRESS_NONE;
         }
         int i = 0;
         while (true) {
             int[] iArr = this.dockOrder;
             if (i >= iArr.length) {
-                return -1;
+                return PRESS_NONE;
             }
             if (HudLayout.dockItem(f3, iArr.length, i).contains(f, f2)) {
                 return i;
@@ -954,7 +994,7 @@ final class Desk {
         for (int i2 = 0; i2 < this.dockOrder.length; i2++) {
             if (HudLayout.dockOrderButton(f3, i2, true).contains(f, f2) && i2 > 0) {
                 int[] iArr = this.dockOrder;
-                int i3 = i2 - 1;
+                int i3 = i2 + PRESS_NONE;
                 int i4 = iArr[i3];
                 iArr[i3] = iArr[i2];
                 iArr[i2] = i4;
@@ -1102,7 +1142,7 @@ final class Desk {
         if (PLATE_CANCEL.contains(f4, f5)) {
             this.draft = null;
             this.revision++;
-        } else if (PLATE_SAVE.contains(f4, f5) && (str = this.draft) != null && str.indexOf(32) == -1) {
+        } else if (PLATE_SAVE.contains(f4, f5) && (str = this.draft) != null && str.indexOf(32) == PRESS_NONE) {
             this.plate = this.draft;
             this.draft = null;
             this.prefs.edit().putString("plate", this.plate).putString("lastNumber", this.plate).apply();

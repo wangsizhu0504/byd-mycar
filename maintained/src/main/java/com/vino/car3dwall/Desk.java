@@ -45,6 +45,15 @@ final class Desk {
     static final int QUALITY_LOW = 0;
     static final int QUALITY_STANDARD = 1;
     static final int QUALITY_HIGH = 2;
+    private static final int PRESS_NONE = -1;
+    private static final int PRESS_FALLBACK = -2;
+    private static final int PRESS_CLOCK = -3;
+    private static final int PRESS_RESTORE = -4;
+    private static final int PRESS_MINI_PREV = -5;
+    private static final int PRESS_MINI_CENTER = -6;
+    private static final int PRESS_MINI_NEXT = -7;
+    private static final int PRESS_MINI_CARD = -8;
+    private static final int PRESS_TOP_STATUS = -9;
     // Legacy local-coordinate hitboxes for the modal pages (444-wide card).
     static final RectF AGREE = new RectF(34f, 252f, 558f, 304f);
     static final RectF UPLOAD_CANCEL = new RectF(26f, 373f, 216f, 428f);
@@ -121,7 +130,7 @@ final class Desk {
     int tyreLabelCount;
     long lastInteractionMs;
     private long lastRenderMs;
-    private int pressedDock = -1;
+    private int pressedDock = PRESS_NONE;
 
     Desk(SharedPreferences sharedPreferences, VehicleCatalog vehicleCatalog) {
         this.diagnosticConsentChanged = () -> { };
@@ -631,14 +640,14 @@ final class Desk {
         if (hudHidden) {
             if (action == MotionEvent.ACTION_DOWN) {
                 if (HudLayout.restorePill(vw).contains(vx, vy)) {
-                    pressedDock = -4;
+                    pressedDock = PRESS_RESTORE;
                     return true;
                 }
                 return false;
             }
-            if (pressedDock == -4) {
+            if (pressedDock == PRESS_RESTORE) {
                 if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
-                    pressedDock = -1;
+                    pressedDock = PRESS_NONE;
                     if (action == MotionEvent.ACTION_UP && !moved) {
                         hudHidden = false;
                         toggleBoolean("hudHidden", false);
@@ -652,35 +661,71 @@ final class Desk {
 
         // Home screen: only UI chrome consumes touches; the rest goes to Orbit.
         if (action == MotionEvent.ACTION_DOWN) {
-            pressedDock = dockSlotAt(vx, vy, vw);
-            if (pressedDock >= 0) {
+            pressedDock = PRESS_NONE;
+            int slot = dockSlotAt(vx, vy, vw);
+            if (slot >= 0) {
+                pressedDock = slot;
                 settingsPressed = true;
                 return true;
             }
             if (!showDock && HudLayout.fallbackSettings(vw).contains(vx, vy)) {
-                pressedDock = -2;
+                pressedDock = PRESS_FALLBACK;
+                settingsPressed = true;
+                return true;
+            }
+            if (showDock) {
+                if (HudLayout.miniPrev(vw).contains(vx, vy)) {
+                    pressedDock = PRESS_MINI_PREV;
+                    settingsPressed = true;
+                    return true;
+                }
+                if (HudLayout.miniCenter(vw).contains(vx, vy)) {
+                    pressedDock = PRESS_MINI_CENTER;
+                    settingsPressed = true;
+                    return true;
+                }
+                if (HudLayout.miniNext(vw).contains(vx, vy)) {
+                    pressedDock = PRESS_MINI_NEXT;
+                    settingsPressed = true;
+                    return true;
+                }
+                if (HudLayout.miniCard(vw).contains(vx, vy)) {
+                    pressedDock = PRESS_MINI_CARD;
+                    settingsPressed = true;
+                    return true;
+                }
+            }
+            if (showStatus && HudLayout.topStatusRect(vw).contains(vx, vy)) {
+                pressedDock = PRESS_TOP_STATUS;
                 settingsPressed = true;
                 return true;
             }
             if (HudLayout.clockRect(vw).contains(vx, vy)
-                    || (showStatus && HudLayout.statusRect(vw).contains(vx, vy))) {
-                pressedDock = -3;
+                    || (showWeather && HudLayout.statusRect(vw).contains(vx, vy))) {
+                pressedDock = PRESS_CLOCK;
                 settingsPressed = true;
                 return true;
             }
-            pressedDock = -1;
             return false;
         }
-        if (pressedDock >= 0 || pressedDock == -2 || pressedDock == -3) {
+        if (pressedDock != PRESS_NONE) {
             if (action == MotionEvent.ACTION_UP) {
-                int slot = pressedDock;
-                pressedDock = -1;
+                int code = pressedDock;
+                pressedDock = PRESS_NONE;
                 settingsPressed = false;
                 if (!moved) {
-                    if (slot == -2 || slot == -3) {
+                    if (code >= 0) {
+                        activateDockSlot(code);
+                    } else if (code == PRESS_FALLBACK || code == PRESS_CLOCK || code == PRESS_MINI_CARD) {
                         openTab(TAB_SCENE);
-                    } else {
-                        activateDockSlot(slot);
+                    } else if (code == PRESS_TOP_STATUS) {
+                        openDiagnostics();
+                    } else if (code == PRESS_MINI_PREV) {
+                        cycleTheme(-1);
+                    } else if (code == PRESS_MINI_NEXT) {
+                        cycleTheme(1);
+                    } else if (code == PRESS_MINI_CENTER) {
+                        toggleDayNight();
                     }
                     if (reports != null) reports.settings();
                     revision++;
@@ -688,27 +733,27 @@ final class Desk {
                 return true;
             }
             if (action == MotionEvent.ACTION_CANCEL || action == MotionEvent.ACTION_POINTER_DOWN) {
-                pressedDock = -1;
+                pressedDock = PRESS_NONE;
                 settingsPressed = false;
                 return true;
             }
             return true;
         }
-        if (action == MotionEvent.ACTION_UP && !moved) {
-            if (HudLayout.clockRect(vw).contains(vx, vy)) {
-                openTab(TAB_SCENE);
-                if (reports != null) reports.settings();
-                revision++;
-                return true;
-            }
-            if (showStatus && HudLayout.statusRect(vw).contains(vx, vy)) {
-                openTab(TAB_SCENE);
-                if (reports != null) reports.settings();
-                revision++;
-                return true;
-            }
-        }
         return false;
+    }
+
+    private void cycleTheme(int delta) {
+        theme = (theme + delta + SCENES.length) % SCENES.length;
+        prefs.edit().putInt("theme", theme).apply();
+        rememberBackground();
+        updateTime();
+    }
+
+    private void toggleDayNight() {
+        mode = night ? 1 : 2;
+        prefs.edit().putInt("light", mode).apply();
+        rememberBackground();
+        updateTime();
     }
 
     private int dockSlotAt(float vx, float vy, float vw) {

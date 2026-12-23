@@ -14,6 +14,7 @@ import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.opengl.GLES30;
 import android.opengl.GLUtils;
+import android.os.SystemClock;
 import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.TextUtils;
@@ -63,6 +64,11 @@ final class Hud {
     private int mode = -1;
     private int revision = -1;
     private boolean viewer;
+    private long lastFrameMs;
+    private long lastFpsUpdateMs;
+    private float measuredFps = 60f;
+    private int displayFps = 60;
+    private int lastRenderedFps = -1;
     private Notice reported;
     private UploadConfirmation confirmation;
     VehicleEntry loading;
@@ -134,19 +140,30 @@ final class Hud {
 
     void draw(int width, int height, boolean viewerFlag, boolean labels) {
         synchronized (d) {
+            long now = SystemClock.uptimeMillis();
+            if (lastFrameMs > 0L) {
+                long delta = now - lastFrameMs;
+                if (delta > 0L && delta < 250L) {
+                    float instant = 1000f / delta;
+                    measuredFps = measuredFps * 0.9f + instant * 0.1f;
+                    measuredFps = Math.max(1f, Math.min(120f, measuredFps));
+                }
+            }
+            lastFrameMs = now;
+            if (lastFpsUpdateMs == 0L) lastFpsUpdateMs = now;
+            if (now - lastFpsUpdateMs >= 1000L) {
+                displayFps = Math.max(1, Math.min(120, Math.round(measuredFps)));
+                lastFpsUpdateMs = now;
+            }
             int newMode = resolveMode(labels);
             Notice active = d.reports != null ? d.reports.notices.active : null;
             if (newMode != MODE_ANNOUNCEMENT && active != null) {
                 // The mode resolver already selected announcement when active.
             }
-            if (newMode == MODE_HIDDEN) {
-                mode = MODE_HIDDEN;
-                revision = d.revision;
-                return;
-            }
             GLES30.glBindTexture(3553, tex);
+            boolean fpsDirty = newMode == MODE_HOME && displayFps != lastRenderedFps;
             boolean redraw = mode != newMode || revision != d.revision || viewer != viewerFlag
-                    || viewW != width || viewH != height;
+                    || viewW != width || viewH != height || fpsDirty;
             if (redraw) {
                 viewW = width;
                 viewH = height;
@@ -158,6 +175,7 @@ final class Hud {
                     mode = MODE_NOTICE;
                 }
                 renderLayer(width, height, mode);
+                if (mode == MODE_HOME) lastRenderedFps = displayFps;
                 GLES30.glBindTexture(3553, tex);
                 GLUtils.texImage2D(3553, 0, layer, 0);
             }
@@ -235,6 +253,10 @@ final class Hud {
                 c.scale(scale, scale);
                 drawPlateCard(c, vw);
                 break;
+            case MODE_HIDDEN:
+                c.scale(scale, scale);
+                drawRestorePill(c, vw);
+                break;
             case MODE_HOME:
             default:
                 c.scale(scale, scale);
@@ -249,30 +271,32 @@ final class Hud {
 
     private void drawHome(Canvas canvas, float vw) {
         boolean night = d.night;
+        drawTopTelemetry(canvas, vw, night);
         if (d.showClock || d.showDate) {
             Calendar cal = Calendar.getInstance();
             if (d.showClock) {
                 String time = String.format(Locale.US, "%02d:%02d",
                         cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
-                UiTheme.text(canvas, tp, time, 40f, 112f, 78f, UiTheme.ink(night), UiTheme.light(), Paint.Align.LEFT);
+                UiTheme.text(canvas, tp, time, 42f, 194f, 88f, UiTheme.ink(night), UiTheme.light(), Paint.Align.LEFT);
             }
             if (d.showDate) {
-                String date = String.format(Locale.CHINA, "%d月%d日 · %s", cal.get(Calendar.MONTH) + 1,
-                        cal.get(Calendar.DAY_OF_MONTH), weekDay(cal.get(Calendar.DAY_OF_WEEK)));
-                UiTheme.text(canvas, tp, date, 44f, d.showClock ? 150f : 86f, 20f,
+                String date = String.format(Locale.CHINA, "%s · %d月%d日",
+                        weekDay(cal.get(Calendar.DAY_OF_WEEK)), cal.get(Calendar.MONTH) + 1,
+                        cal.get(Calendar.DAY_OF_MONTH));
+                UiTheme.text(canvas, tp, date, 46f, d.showClock ? 232f : 160f, 20f,
                         UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
+                if (d.showClock) {
+                    UiTheme.text(canvas, tp, d.sceneStatusText(), 46f, 260f, 14.5f,
+                            UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
+                }
             }
-        }
-        if (d.showStatus) {
-            drawVehiclePill(canvas, night);
         }
         if (d.showWeather) {
             drawWeatherCard(canvas, vw, night);
         }
         if (d.showDock) {
+            drawMiniCard(canvas, vw, night);
             drawDock(canvas, vw, night);
-            UiTheme.text(canvas, tp, "拖动旋转 · 轻触时钟打开设置", HudLayout.MARGIN, 690f,
-                    14f, blendAlpha(UiTheme.muted(night), 0xCC), UiTheme.regular(), Paint.Align.LEFT);
         } else {
             RectF fb = HudLayout.fallbackSettings(vw);
             UiTheme.card(canvas, p, fb, 18f, UiTheme.card(night), UiTheme.cardStroke(night));
@@ -280,27 +304,172 @@ final class Hud {
         }
     }
 
+    /** Immersive mode keeps a single bottom-center restore control visible. */
+    private void drawRestorePill(Canvas canvas, float vw) {
+        boolean night = d.night;
+        RectF pill = HudLayout.restorePill(vw);
+        UiTheme.card(canvas, p, pill, 19f, UiTheme.cardElevated(night), UiTheme.cardStroke(night));
+        UiTheme.dockIcon(canvas, p, 5, pill.left + 25f, pill.centerY(), 16f, UiTheme.accent(night));
+        UiTheme.text(canvas, tp, "显示桌面组件", pill.left + 43f, pill.centerY() + 5f, 14.5f,
+                UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
+    }
+
     private String weekDay(int day) {
         String[] names = {"周日", "周一", "周二", "周三", "周四", "周五", "周六"};
         return names[Math.max(0, Math.min(6, day - 1))];
     }
 
-    private void drawVehiclePill(Canvas canvas, boolean night) {
-        String text = d.vehicleStatusText();
-        UiTheme.reset(tp);
-        tp.setTextSize(15f);
-        tp.setTypeface(UiTheme.medium());
-        float width = Math.max(150f, tp.measureText(text) + 48f);
-        float top = (d.showClock || d.showDate) ? 176f : 74f;
-        RectF pill = new RectF(HudLayout.MARGIN + 4f, top, HudLayout.MARGIN + 4f + width, top + 32f);
-        UiTheme.card(canvas, p, pill, 16f, UiTheme.card(night), UiTheme.cardStroke(night));
+    private void drawTopTelemetry(Canvas canvas, float vw, boolean night) {
         CarState state = d.state;
-        int color = state.online ? UiTheme.good(night) : (state.canRequest ? UiTheme.warn(night) : UiTheme.muted(night));
-        UiTheme.reset(p);
-        p.setColor(color);
-        canvas.drawCircle(pill.left + 18f, pill.centerY(), 4f, p);
-        UiTheme.text(canvas, tp, text, pill.left + 30f, pill.centerY() + 5f, 15f,
+        int statusColor = state.online ? UiTheme.good(night)
+                : (state.canRequest ? UiTheme.warn(night) : UiTheme.muted(night));
+        if (d.showStatus) {
+            String tag = state.online ? "只读" : (state.canRequest ? "待授权" : "离线");
+            float tagW = state.online ? 58f : 72f;
+            RectF tagRect = new RectF(40f, 24f, 40f + tagW, 49f);
+            UiTheme.card(canvas, p, tagRect, 13f, UiTheme.track(night), 0);
+            UiTheme.centered(canvas, tp, tag, tagRect.centerX(), tagRect.centerY(), 12.5f,
+                    statusColor, UiTheme.medium());
+            String main = state.online ? "在线" : (state.canRequest ? "授权" : "离线");
+            UiTheme.text(canvas, tp, main, 40f, 83f, 30f, statusColor, UiTheme.medium(), Paint.Align.LEFT);
+            String sub = state.online ? "车况 · " + state.count + " 项"
+                    : (state.canRequest ? "等待只读授权" : "未连接车辆");
+            UiTheme.text(canvas, tp, sub, 40f, 103f, 13f, UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
+        }
+
+        int pCount = 0;
+        float pSum = 0f;
+        int tCount = 0;
+        float tSum = 0f;
+        for (int i = 0; i < 4; i++) {
+            if (state.hasPressure(i)) { pSum += state.pressure[i]; pCount++; }
+            if (state.hasTemperature(i)) { tSum += state.temperature[i]; tCount++; }
+        }
+        float pAvg = pCount > 0 ? pSum / pCount : 0f;
+        float tAvg = tCount > 0 ? tSum / tCount : 0f;
+        String[] fpsNames = {"自动", "30 帧", "60 帧"};
+        String[] particleNames = {"低", "标准", "高"};
+        int fpsMode = Math.max(0, Math.min(2, d.fpsMode));
+        int snowQuality = Math.max(0, Math.min(2, d.snowQuality));
+        String[] values = {
+                pCount > 0 ? String.format(Locale.US, "%.1f bar", pAvg) : "--",
+                tCount > 0 ? String.format(Locale.US, "%.0f°C", tAvg) : "--",
+                displayFps + " fps",
+                d.hd ? "高清" : "平衡"
+        };
+        String[] labels = {
+                pCount > 0 ? "胎压 · " + pCount + " 轮" : "胎压 · 暂无",
+                tCount > 0 ? "胎温 · " + tCount + " 轮" : "胎温 · 暂无",
+                "实时帧率",
+                fpsNames[fpsMode] + " · 粒子" + particleNames[snowQuality]
+        };
+        int[] colors = {
+                pCount > 0 ? UiTheme.good(night) : UiTheme.muted(night),
+                tCount > 0 ? UiTheme.good(night) : UiTheme.muted(night),
+                UiTheme.accent(night),
+                UiTheme.accent(night)
+        };
+        float[] bar = {
+                pCount > 0 ? clamp((pAvg - 1.8f) / 1.4f, 0.15f, 1f) : 0f,
+                tCount > 0 ? clamp(tAvg / 60f, 0.05f, 1f) : 0f,
+                clamp(displayFps / 60f, 0f, 1f),
+                d.hd ? 1f : 0.72f
+        };
+        float start = d.showStatus ? 236f : 40f;
+        float end = d.showWeather ? HudLayout.statusRect(vw).left - 16f : vw - HudLayout.MARGIN - 14f;
+        float cell = Math.max(80f, (end - start) / 4f);
+        for (int i = 0; i < 4; i++) {
+            float x = start + i * cell;
+            if (i > 0) {
+                UiTheme.reset(p);
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(1f);
+                p.setColor(UiTheme.divider(night));
+                canvas.drawLine(x - 9f, 30f, x - 9f, 88f, p);
+            }
+            UiTheme.text(canvas, tp, values[i], x, 58f, cell >= 125f ? 23f : 20f,
+                    colors[i], UiTheme.medium(), Paint.Align.LEFT);
+            RectF track = new RectF(x, 69f, x + cell - 24f, 74f);
+            UiTheme.card(canvas, p, track, 2.5f, UiTheme.track(night), 0);
+            if (bar[i] > 0f) {
+                RectF fill = new RectF(x, 69f, x + (cell - 24f) * bar[i], 74f);
+                UiTheme.card(canvas, p, fill, 2.5f, colors[i], 0);
+            }
+            UiTheme.text(canvas, tp, labels[i], x, 93f, 13f,
+                    UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
+        }
+    }
+
+    private float clamp(float value, float min, float max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+    /** Bottom-left scene mini-player: preview, scene title, prev/next and day-night toggle. */
+    private void drawMiniCard(Canvas canvas, float vw, boolean night) {
+        RectF card = HudLayout.miniCard(vw);
+        UiTheme.card(canvas, p, card, 22f, UiTheme.card(night), UiTheme.cardStroke(night));
+        RectF thumbRect = HudLayout.miniThumb(vw);
+        canvas.save();
+        Path clip = new Path();
+        clip.addRoundRect(thumbRect, 16f, 16f, Path.Direction.CW);
+        canvas.clipPath(clip);
+        Bitmap bmp = thumb(d.theme, night);
+        if (bmp != null) {
+            drawCenterCrop(canvas, bmp, thumbRect);
+        } else {
+            UiTheme.reset(p);
+            p.setColor(UiTheme.track(night));
+            canvas.drawRect(thumbRect, p);
+        }
+        canvas.restore();
+        UiTheme.outline(canvas, p, thumbRect, 16f, UiTheme.cardStroke(night), 1f);
+        float tx = card.left + 118f;
+        UiTheme.text(canvas, tp, "当前壁纸", tx, card.top + 28f, 11.5f,
+                UiTheme.muted(night), UiTheme.medium(), Paint.Align.LEFT);
+        UiTheme.text(canvas, tp, Desk.SCENES[d.theme], tx, card.top + 54f, 18f,
                 UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
+        UiTheme.text(canvas, tp, (night ? "夜间" : "白天") + " · " + (d.hd ? "高清" : "平衡"),
+                tx, card.top + 74f, 12.5f, UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
+        drawMiniArrow(canvas, HudLayout.miniPrev(vw), false, night);
+        drawMiniDayNight(canvas, HudLayout.miniCenter(vw), night);
+        drawMiniArrow(canvas, HudLayout.miniNext(vw), true, night);
+        RectF progress = new RectF(card.left + 10f, card.bottom - 10f, card.right - 12f, card.bottom - 7f);
+        UiTheme.card(canvas, p, progress, 1.5f, UiTheme.track(night), 0);
+        float fraction = (d.theme + 1f) / Desk.SCENES.length;
+        UiTheme.card(canvas, p, new RectF(progress.left, progress.top,
+                progress.left + progress.width() * fraction, progress.bottom), 1.5f, UiTheme.accent(night), 0);
+    }
+
+    private void drawMiniArrow(Canvas canvas, RectF rect, boolean next, boolean night) {
+        UiTheme.reset(p);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(1.9f);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setStrokeJoin(Paint.Join.ROUND);
+        p.setColor(UiTheme.muted(night));
+        float cx = rect.centerX();
+        float cy = rect.centerY();
+        float d = next ? 1f : -1f;
+        canvas.drawLine(cx - 3f * d, cy - 5f, cx + 2f * d, cy, p);
+        canvas.drawLine(cx + 2f * d, cy, cx - 3f * d, cy + 5f, p);
+    }
+
+    private void drawMiniDayNight(Canvas canvas, RectF rect, boolean night) {
+        UiTheme.reset(p);
+        p.setColor(UiTheme.accent(night));
+        canvas.drawCircle(rect.centerX(), rect.centerY(), rect.width() * 0.5f, p);
+        int iconColor = UiTheme.accentInk(night);
+        if (night) {
+            // Currently night: icon indicates switching to daytime (sun).
+            drawSunIcon(canvas, rect.centerX(), rect.centerY(), 9f, iconColor);
+        } else {
+            // Currently day: draw a small crescent moon.
+            UiTheme.reset(p);
+            p.setColor(iconColor);
+            canvas.drawCircle(rect.centerX(), rect.centerY(), 7f, p);
+            p.setColor(UiTheme.accent(night));
+            canvas.drawCircle(rect.centerX() + 3.5f, rect.centerY() - 2.5f, 6f, p);
+        }
     }
 
     /** Top-right card: weather/scene only, with no signal, Bluetooth or tyre clutter. */
@@ -314,9 +483,9 @@ final class Hud {
         } else {
             drawSunIcon(canvas, iconX, iconY, 14f, d.theme == 1 ? UiTheme.warn(night) : UiTheme.accent(night));
         }
-        UiTheme.text(canvas, tp, d.weatherTitle(), rect.left + 68f, rect.centerY() - 2f, 20f,
+        UiTheme.text(canvas, tp, d.weatherTitle(), rect.left + 68f, rect.top + 39f, 20f,
                 UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
-        UiTheme.text(canvas, tp, d.sceneStatusText(), rect.left + 68f, rect.centerY() + 23f, 13.5f,
+        UiTheme.text(canvas, tp, d.sceneStatusText(), rect.left + 68f, rect.top + 63f, 13.5f,
                 UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
     }
 

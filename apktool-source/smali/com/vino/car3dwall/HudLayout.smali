@@ -8,7 +8,7 @@
 
 .field static final DOCK_H:F = 68.0f
 
-.field static final DOCK_ITEM_W:F = 78.0f
+.field static final DOCK_ITEM_W:F = 92.0f
 
 .field static final DRAWER_H:F = 684.0f
 
@@ -40,17 +40,17 @@
 .method static applyWallpaper(F)Landroid/graphics/RectF;
     .locals 6
 
-    .line 100
+    .line 131
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->drawer(F)Landroid/graphics/RectF;
 
     move-result-object v0
 
-    .line 101
+    .line 132
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 102
+    .line 133
     new-instance v1, Landroid/graphics/RectF;
 
     iget v2, p0, Landroid/graphics/RectF;->left:F
@@ -79,17 +79,17 @@
 .method static bottomSeg(FF)Landroid/graphics/RectF;
     .locals 3
 
-    .line 106
+    .line 137
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 107
+    .line 138
     iget v0, p0, Landroid/graphics/RectF;->top:F
 
     add-float/2addr v0, p1
 
-    .line 108
+    .line 139
     new-instance p1, Landroid/graphics/RectF;
 
     iget v1, p0, Landroid/graphics/RectF;->left:F
@@ -108,16 +108,16 @@
 .method static clockRect(F)Landroid/graphics/RectF;
     .locals 4
 
-    .line 38
+    .line 42
     new-instance p0, Landroid/graphics/RectF;
 
     const/high16 v0, 0x43c20000    # 388.0f
 
-    const/high16 v1, 0x43280000    # 168.0f
+    const/high16 v1, 0x438e0000    # 284.0f
 
-    const/high16 v2, 0x41e00000    # 28.0f
+    const/high16 v2, 0x42000000    # 32.0f
 
-    const/high16 v3, 0x41b00000    # 22.0f
+    const/high16 v3, 0x43120000    # 146.0f
 
     invoke-direct {p0, v2, v3, v0, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
 
@@ -127,12 +127,12 @@
 .method static closeRect(F)Landroid/graphics/RectF;
     .locals 5
 
-    .line 77
+    .line 108
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->drawer(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 78
+    .line 109
     new-instance v0, Landroid/graphics/RectF;
 
     iget v1, p0, Landroid/graphics/RectF;->right:F
@@ -167,7 +167,7 @@
 .method static contains(Landroid/graphics/RectF;FF)Z
     .locals 0
 
-    .line 182
+    .line 213
     invoke-virtual {p0, p1, p2}, Landroid/graphics/RectF;->contains(FF)Z
 
     move-result p0
@@ -178,12 +178,12 @@
 .method static content(F)Landroid/graphics/RectF;
     .locals 5
 
-    .line 72
+    .line 103
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->drawer(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 73
+    .line 104
     new-instance v0, Landroid/graphics/RectF;
 
     iget v1, p0, Landroid/graphics/RectF;->left:F
@@ -214,12 +214,12 @@
 .method static customPaintButton(F)Landroid/graphics/RectF;
     .locals 5
 
-    .line 123
+    .line 154
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 124
+    .line 155
     new-instance v0, Landroid/graphics/RectF;
 
     iget v1, p0, Landroid/graphics/RectF;->left:F
@@ -246,12 +246,12 @@
 .method static diagnosticsButton(F)Landroid/graphics/RectF;
     .locals 5
 
-    .line 170
+    .line 201
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 171
+    .line 202
     new-instance v0, Landroid/graphics/RectF;
 
     iget v1, p0, Landroid/graphics/RectF;->left:F
@@ -280,14 +280,14 @@
 
     const/4 v0, 0x1
 
-    .line 54
+    .line 85
     invoke-static {v0, p1}, Ljava/lang/Math;->max(II)I
 
     move-result p1
 
     int-to-float p1, p1
 
-    const/high16 v0, 0x429c0000    # 78.0f
+    const/high16 v0, 0x42b80000    # 92.0f
 
     mul-float/2addr p1, v0
 
@@ -303,7 +303,7 @@
 
     sub-float/2addr p0, v0
 
-    .line 57
+    .line 88
     new-instance v0, Landroid/graphics/RectF;
 
     add-float/2addr p1, p0
@@ -320,12 +320,12 @@
 .method static dockItem(FII)Landroid/graphics/RectF;
     .locals 4
 
-    .line 61
+    .line 92
     invoke-static {p0, p1}, Lcom/vino/car3dwall/HudLayout;->dock(FI)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 62
+    .line 93
     iget p1, p0, Landroid/graphics/RectF;->left:F
 
     const/high16 v0, 0x41000000    # 8.0f
@@ -334,13 +334,13 @@
 
     int-to-float p2, p2
 
-    const/high16 v0, 0x429c0000    # 78.0f
+    const/high16 v0, 0x42b80000    # 92.0f
 
     mul-float/2addr p2, v0
 
     add-float/2addr p1, p2
 
-    .line 63
+    .line 94
     new-instance p2, Landroid/graphics/RectF;
 
     iget v1, p0, Landroid/graphics/RectF;->top:F
@@ -367,7 +367,7 @@
 .method static dockOrderButton(FIZ)Landroid/graphics/RectF;
     .locals 4
 
-    .line 157
+    .line 188
     invoke-static {p0, p1}, Lcom/vino/car3dwall/HudLayout;->dockOrderRow(FI)Landroid/graphics/RectF;
 
     move-result-object p0
@@ -376,7 +376,7 @@
 
     if-eqz p2, :cond_0
 
-    .line 159
+    .line 190
     new-instance p2, Landroid/graphics/RectF;
 
     iget v0, p0, Landroid/graphics/RectF;->right:F
@@ -403,7 +403,7 @@
 
     return-object p2
 
-    .line 161
+    .line 192
     :cond_0
     new-instance p2, Landroid/graphics/RectF;
 
@@ -431,12 +431,12 @@
 .method static dockOrderRow(FI)Landroid/graphics/RectF;
     .locals 3
 
-    .line 151
+    .line 182
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 152
+    .line 183
     iget v0, p0, Landroid/graphics/RectF;->top:F
 
     const/high16 v1, 0x43a10000    # 322.0f
@@ -451,7 +451,7 @@
 
     add-float/2addr v0, p1
 
-    .line 153
+    .line 184
     new-instance p1, Landroid/graphics/RectF;
 
     iget v1, p0, Landroid/graphics/RectF;->left:F
@@ -478,7 +478,7 @@
 
     sub-float v1, p0, v1
 
-    .line 68
+    .line 99
     new-instance v2, Landroid/graphics/RectF;
 
     const v3, 0x442f8000    # 702.0f
@@ -491,7 +491,7 @@
 .method static fallbackSettings(F)Landroid/graphics/RectF;
     .locals 4
 
-    .line 46
+    .line 77
     new-instance v0, Landroid/graphics/RectF;
 
     const/high16 v1, 0x41e00000    # 28.0f
@@ -507,6 +507,196 @@
     const/high16 v3, 0x442d0000    # 692.0f
 
     invoke-direct {v0, v1, v2, p0, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    return-object v0
+.end method
+
+.method static miniCard(F)Landroid/graphics/RectF;
+    .locals 4
+
+    const v0, 0x3e666666    # 0.225f
+
+    mul-float/2addr p0, v0
+
+    const/high16 v0, 0x43810000    # 258.0f
+
+    .line 51
+    invoke-static {v0, p0}, Ljava/lang/Math;->min(FF)F
+
+    move-result p0
+
+    .line 53
+    new-instance v0, Landroid/graphics/RectF;
+
+    const/high16 v1, 0x41e00000    # 28.0f
+
+    add-float/2addr p0, v1
+
+    const/high16 v2, 0x442d0000    # 692.0f
+
+    const v3, 0x440d8000    # 566.0f
+
+    invoke-direct {v0, v1, v3, p0, v2}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    return-object v0
+.end method
+
+.method static miniCenter(F)Landroid/graphics/RectF;
+    .locals 5
+
+    .line 67
+    invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->miniCard(F)Landroid/graphics/RectF;
+
+    move-result-object p0
+
+    .line 68
+    new-instance v0, Landroid/graphics/RectF;
+
+    iget v1, p0, Landroid/graphics/RectF;->left:F
+
+    const/high16 v2, 0x43180000    # 152.0f
+
+    add-float/2addr v1, v2
+
+    iget v2, p0, Landroid/graphics/RectF;->top:F
+
+    const/high16 v3, 0x42980000    # 76.0f
+
+    add-float/2addr v2, v3
+
+    iget v3, p0, Landroid/graphics/RectF;->left:F
+
+    const/high16 v4, 0x433a0000    # 186.0f
+
+    add-float/2addr v3, v4
+
+    iget p0, p0, Landroid/graphics/RectF;->top:F
+
+    const/high16 v4, 0x42dc0000    # 110.0f
+
+    add-float/2addr p0, v4
+
+    invoke-direct {v0, v1, v2, v3, p0}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    return-object v0
+.end method
+
+.method static miniNext(F)Landroid/graphics/RectF;
+    .locals 5
+
+    .line 72
+    invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->miniCard(F)Landroid/graphics/RectF;
+
+    move-result-object p0
+
+    .line 73
+    new-instance v0, Landroid/graphics/RectF;
+
+    iget v1, p0, Landroid/graphics/RectF;->left:F
+
+    const/high16 v2, 0x43400000    # 192.0f
+
+    add-float/2addr v1, v2
+
+    iget v2, p0, Landroid/graphics/RectF;->top:F
+
+    const/high16 v3, 0x42a00000    # 80.0f
+
+    add-float/2addr v2, v3
+
+    iget v3, p0, Landroid/graphics/RectF;->left:F
+
+    const/high16 v4, 0x435c0000    # 220.0f
+
+    add-float/2addr v3, v4
+
+    iget p0, p0, Landroid/graphics/RectF;->top:F
+
+    const/high16 v4, 0x42dc0000    # 110.0f
+
+    add-float/2addr p0, v4
+
+    invoke-direct {v0, v1, v2, v3, p0}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    return-object v0
+.end method
+
+.method static miniPrev(F)Landroid/graphics/RectF;
+    .locals 5
+
+    .line 62
+    invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->miniCard(F)Landroid/graphics/RectF;
+
+    move-result-object p0
+
+    .line 63
+    new-instance v0, Landroid/graphics/RectF;
+
+    iget v1, p0, Landroid/graphics/RectF;->left:F
+
+    const/high16 v2, 0x42ec0000    # 118.0f
+
+    add-float/2addr v1, v2
+
+    iget v2, p0, Landroid/graphics/RectF;->top:F
+
+    const/high16 v3, 0x42a00000    # 80.0f
+
+    add-float/2addr v2, v3
+
+    iget v3, p0, Landroid/graphics/RectF;->left:F
+
+    const/high16 v4, 0x43120000    # 146.0f
+
+    add-float/2addr v3, v4
+
+    iget p0, p0, Landroid/graphics/RectF;->top:F
+
+    const/high16 v4, 0x42dc0000    # 110.0f
+
+    add-float/2addr p0, v4
+
+    invoke-direct {v0, v1, v2, v3, p0}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    return-object v0
+.end method
+
+.method static miniThumb(F)Landroid/graphics/RectF;
+    .locals 5
+
+    .line 57
+    invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->miniCard(F)Landroid/graphics/RectF;
+
+    move-result-object p0
+
+    .line 58
+    new-instance v0, Landroid/graphics/RectF;
+
+    iget v1, p0, Landroid/graphics/RectF;->left:F
+
+    const/high16 v2, 0x41200000    # 10.0f
+
+    add-float/2addr v1, v2
+
+    iget v2, p0, Landroid/graphics/RectF;->top:F
+
+    const/high16 v3, 0x41700000    # 15.0f
+
+    add-float/2addr v2, v3
+
+    iget v3, p0, Landroid/graphics/RectF;->left:F
+
+    const/high16 v4, 0x42d40000    # 106.0f
+
+    add-float/2addr v3, v4
+
+    iget p0, p0, Landroid/graphics/RectF;->top:F
+
+    const/high16 v4, 0x42de0000    # 111.0f
+
+    add-float/2addr p0, v4
+
+    invoke-direct {v0, v1, v2, v3, p0}, Landroid/graphics/RectF;-><init>(FFFF)V
 
     return-object v0
 .end method
@@ -528,7 +718,7 @@
 
     mul-float/2addr v2, v1
 
-    .line 178
+    .line 209
     new-instance v1, Landroid/graphics/RectF;
 
     add-float/2addr v0, p0
@@ -543,12 +733,12 @@
 .method static plateClearButton(F)Landroid/graphics/RectF;
     .locals 5
 
-    .line 134
+    .line 165
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 135
+    .line 166
     invoke-virtual {p0}, Landroid/graphics/RectF;->width()F
 
     move-result v0
@@ -561,7 +751,7 @@
 
     mul-float/2addr v0, v1
 
-    .line 136
+    .line 167
     new-instance v1, Landroid/graphics/RectF;
 
     iget v2, p0, Landroid/graphics/RectF;->right:F
@@ -590,12 +780,12 @@
 .method static plateEditButton(F)Landroid/graphics/RectF;
     .locals 5
 
-    .line 128
+    .line 159
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 129
+    .line 160
     invoke-virtual {p0}, Landroid/graphics/RectF;->width()F
 
     move-result v0
@@ -608,7 +798,7 @@
 
     mul-float/2addr v0, v1
 
-    .line 130
+    .line 161
     new-instance v1, Landroid/graphics/RectF;
 
     iget v2, p0, Landroid/graphics/RectF;->left:F
@@ -637,7 +827,7 @@
 .method static restorePill(F)Landroid/graphics/RectF;
     .locals 4
 
-    .line 50
+    .line 81
     new-instance v0, Landroid/graphics/RectF;
 
     const/high16 v1, 0x3f000000    # 0.5f
@@ -681,7 +871,7 @@
 .method static segmentAt(Landroid/graphics/RectF;FI)I
     .locals 3
 
-    .line 186
+    .line 217
     iget v0, p0, Landroid/graphics/RectF;->left:F
 
     cmpg-float v0, p1, v0
@@ -692,7 +882,7 @@
 
     return v1
 
-    .line 187
+    .line 218
     :cond_0
     iget v0, p0, Landroid/graphics/RectF;->right:F
 
@@ -707,7 +897,7 @@
     :cond_1
     add-int/lit8 v0, p2, -0x1
 
-    .line 188
+    .line 219
     iget v2, p0, Landroid/graphics/RectF;->left:F
 
     sub-float/2addr p1, v2
@@ -738,20 +928,22 @@
 .method static statusRect(F)Landroid/graphics/RectF;
     .locals 4
 
-    .line 42
+    .line 46
     new-instance v0, Landroid/graphics/RectF;
 
     const/high16 v1, 0x41e00000    # 28.0f
 
     sub-float/2addr p0, v1
 
-    const/high16 v2, 0x43a80000    # 336.0f
+    const/high16 v1, 0x43a80000    # 336.0f
 
-    sub-float v2, p0, v2
+    sub-float v1, p0, v1
 
-    const/high16 v3, 0x430c0000    # 140.0f
+    const/high16 v2, 0x41b00000    # 22.0f
 
-    invoke-direct {v0, v2, v1, p0, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
+    const/high16 v3, 0x42d00000    # 104.0f
+
+    invoke-direct {v0, v1, v2, p0, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
 
     return-object v0
 .end method
@@ -759,12 +951,12 @@
 .method static swatchCell(FI)Landroid/graphics/RectF;
     .locals 4
 
-    .line 112
+    .line 143
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 114
+    .line 145
     invoke-virtual {p0}, Landroid/graphics/RectF;->width()F
 
     move-result v0
@@ -777,13 +969,13 @@
 
     div-float/2addr v0, v1
 
-    .line 115
+    .line 146
     rem-int/lit8 v1, p1, 0x4
 
-    .line 116
+    .line 147
     div-int/lit8 p1, p1, 0x4
 
-    .line 117
+    .line 148
     iget v2, p0, Landroid/graphics/RectF;->left:F
 
     int-to-float v1, v1
@@ -796,7 +988,7 @@
 
     add-float/2addr v2, v1
 
-    .line 118
+    .line 149
     iget p0, p0, Landroid/graphics/RectF;->top:F
 
     const/high16 v1, 0x42400000    # 48.0f
@@ -811,7 +1003,7 @@
 
     add-float/2addr p0, p1
 
-    .line 119
+    .line 150
     new-instance p1, Landroid/graphics/RectF;
 
     add-float/2addr v0, v2
@@ -828,17 +1020,17 @@
 .method static tabRect(FI)Landroid/graphics/RectF;
     .locals 4
 
-    .line 82
+    .line 113
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->drawer(F)Landroid/graphics/RectF;
 
     move-result-object v0
 
-    .line 83
+    .line 114
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 85
+    .line 116
     invoke-virtual {p0}, Landroid/graphics/RectF;->width()F
 
     move-result v1
@@ -851,7 +1043,7 @@
 
     div-float/2addr v1, v2
 
-    .line 86
+    .line 117
     iget p0, p0, Landroid/graphics/RectF;->left:F
 
     int-to-float p1, p1
@@ -864,7 +1056,7 @@
 
     add-float/2addr p0, p1
 
-    .line 87
+    .line 118
     new-instance p1, Landroid/graphics/RectF;
 
     iget v2, v0, Landroid/graphics/RectF;->top:F
@@ -886,15 +1078,34 @@
     return-object p1
 .end method
 
+.method static topStatusRect(F)Landroid/graphics/RectF;
+    .locals 4
+
+    .line 38
+    new-instance p0, Landroid/graphics/RectF;
+
+    const/high16 v0, 0x436e0000    # 238.0f
+
+    const/high16 v1, 0x42d80000    # 108.0f
+
+    const/high16 v2, 0x42000000    # 32.0f
+
+    const/high16 v3, 0x41900000    # 18.0f
+
+    invoke-direct {p0, v2, v3, v0, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    return-object p0
+.end method
+
 .method static updateButton(F)Landroid/graphics/RectF;
     .locals 5
 
-    .line 165
+    .line 196
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 166
+    .line 197
     new-instance v0, Landroid/graphics/RectF;
 
     iget v1, p0, Landroid/graphics/RectF;->left:F
@@ -936,12 +1147,12 @@
 .method static wallpaperCard(FI)Landroid/graphics/RectF;
     .locals 3
 
-    .line 91
+    .line 122
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 93
+    .line 124
     invoke-virtual {p0}, Landroid/graphics/RectF;->width()F
 
     move-result v0
@@ -954,7 +1165,7 @@
 
     div-float/2addr v0, v1
 
-    .line 94
+    .line 125
     iget v1, p0, Landroid/graphics/RectF;->left:F
 
     int-to-float p1, p1
@@ -967,14 +1178,14 @@
 
     add-float/2addr v1, p1
 
-    .line 95
+    .line 126
     iget p0, p0, Landroid/graphics/RectF;->top:F
 
     const/high16 p1, 0x41f00000    # 30.0f
 
     add-float/2addr p0, p1
 
-    .line 96
+    .line 127
     new-instance p1, Landroid/graphics/RectF;
 
     add-float/2addr v0, v1
@@ -991,12 +1202,12 @@
 .method static widgetRow(FI)Landroid/graphics/RectF;
     .locals 3
 
-    .line 140
+    .line 171
     invoke-static {p0}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 141
+    .line 172
     iget v0, p0, Landroid/graphics/RectF;->top:F
 
     const/high16 v1, 0x40c00000    # 6.0f
@@ -1011,7 +1222,7 @@
 
     add-float/2addr v0, p1
 
-    .line 142
+    .line 173
     new-instance p1, Landroid/graphics/RectF;
 
     iget v1, p0, Landroid/graphics/RectF;->left:F
@@ -1030,12 +1241,12 @@
 .method static widgetSwitch(FI)Landroid/graphics/RectF;
     .locals 5
 
-    .line 146
+    .line 177
     invoke-static {p0, p1}, Lcom/vino/car3dwall/HudLayout;->widgetRow(FI)Landroid/graphics/RectF;
 
     move-result-object p0
 
-    .line 147
+    .line 178
     new-instance p1, Landroid/graphics/RectF;
 
     iget v0, p0, Landroid/graphics/RectF;->right:F

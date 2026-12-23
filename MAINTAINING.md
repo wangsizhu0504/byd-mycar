@@ -28,7 +28,10 @@
 - `Desk.shouldSkipFrame(long)` 与 `RenderSlot.onDisplayFrame` 配对：在 60Hz 上跳一帧实现 30fps；30Hz 屏间隔约 33ms 不会误跳。修改 `Desk.touch` 时保持任何 Down 被 Desk 消费的手势也必须消费对应 Up/Cancel，否则 Orbit 会卡在 pressed 状态（时钟、状态卡、Dock、恢复胶囊均已按此处理）。
 - 新增 SharedPreferences 键：`showDate`、`showStatus`、`showWeather`、`showTyreLabels`、`showDock`、`hudHidden`、`fpsMode`、`snowQuality`、`dockOrder`（6 项）。默认值必须与旧版兼容（显示、自动帧率、标准粒子、默认顺序）。
 - 轮胎标注：`TyreProjection` 使用与 `Orbit.hit()` 相同的 `wheel.z * 1.09f` 投影与 `eye[2] * wheel.z >= 0` 可见面剔除；`wheelList` 顺序与 `CarState.SIDES`（frontLeft/frontRight/rearLeft/rearRight）一致。Hud 中每个轮胎标签是独立小纹理（`tyreTex`），仅在文本或缩放变化时重建，位置每帧用 `hud` shader 的 `rect` uniform 更新；这样旋转车辆时标注跟随车轮而无需重绘整张 HUD。
-- 底部 Dock 只有真实功能项：`壁纸/外观/组件/系统/车况/隐藏`；`车况` 直接打开诊断页，“隐藏”进入恢复胶囊模式。右上角只画天气/场景卡；车况状态已移到左上时钟下方。
+- 首页布局对齐参考图：顶部状态+4 个真实遥测块（胎压/胎温/实时 FPS/画质策略，带进度条）；左上大时钟；右上只画天气/场景卡；左下 `当前壁纸` 迷你卡（缩略图 + 前后切换 + 昼夜切换，真实功能）；底部居中宽 Dock 只有 6 个真实功能项（`壁纸/外观/组件/系统/车况/隐藏`）。
+- 不伪造参考图中的车速、SOC、续航、音乐/应用/地图：车辆模型没有这些数据源，顶部只展示 `CarState` 与渲染层真实可得的读数，缺失显示 `--`；左下媒体卡位置改为“当前壁纸”控制卡，功能真实可用。
+- 轮胎标注：`TyreProjection` 使用与 `Orbit.hit()` 相同的 `wheel.z * 1.09f` 投影与 `eye[2] * wheel.z >= 0` 可见面剔除；`wheelList` 顺序与 `CarState.SIDES` 一致。Hud 中每个轮胎标签是独立小纹理（`tyreTex`），只更新 `rect`，不重绘整屏。
+- `Hud.draw` 每秒更新一次实测 FPS 并写入 `displayFps`；仅在 HOME 模式且显示值变化时触发布局层重绘，避免每帧全屏上传。
 
 ## 3. 修改与验证流程
 

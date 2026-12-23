@@ -15,6 +15,7 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.widget.FrameLayout;
 import android.widget.Toast;
+import com.vino.car3dwall.RenderSlot.Host;
 import java.util.Objects;
 
 /* JADX INFO: loaded from: classes.dex */
@@ -32,7 +33,7 @@ public final class Viewer extends Activity implements SurfaceHolder.Callback2 {
         RenderSlot renderSlot = RenderSlot.get(this);
         this.slot = renderSlot;
         Objects.requireNonNull(renderSlot);
-        this.host = new RenderSlot.Host(renderSlot, 1);
+        this.host = renderSlot.new Host(1);
         FrameLayout frameLayout = new FrameLayout(this);
         SurfaceView surfaceView = new SurfaceView(this);
         surfaceView.getHolder().addCallback(this);

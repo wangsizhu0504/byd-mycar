@@ -17,7 +17,7 @@ final class HudLayout {
     static final float DRAWER_W = 500f;
     static final float DRAWER_H = 684f;
     static final float DOCK_H = 68f;
-    static final float DOCK_ITEM_W = 78f;
+    static final float DOCK_ITEM_W = 92f;
     static final float TAB_COUNT = 4f;
     static final float MODAL_W = 444f;
     static final float LIST_ROW = 46f;
@@ -34,12 +34,43 @@ final class HudLayout {
         return w / scale(w, h);
     }
 
+    static RectF topStatusRect(float vw) {
+        return new RectF(MARGIN + 4f, 18f, MARGIN + 210f, 108f);
+    }
+
     static RectF clockRect(float vw) {
-        return new RectF(MARGIN, MARGIN - 6f, MARGIN + 360f, MARGIN + 140f);
+        return new RectF(MARGIN + 4f, 146f, MARGIN + 360f, 284f);
     }
 
     static RectF statusRect(float vw) {
-        return new RectF(vw - MARGIN - 336f, MARGIN, vw - MARGIN, MARGIN + 112f);
+        return new RectF(vw - MARGIN - 336f, 22f, vw - MARGIN, 104f);
+    }
+
+    /** Bottom-left scene mini-player card (mirrors the reference media panel position). */
+    static RectF miniCard(float vw) {
+        float width = Math.min(258f, vw * 0.225f);
+        float top = BASE_H - MARGIN - 126f;
+        return new RectF(MARGIN, top, MARGIN + width, top + 126f);
+    }
+
+    static RectF miniThumb(float vw) {
+        RectF c = miniCard(vw);
+        return new RectF(c.left + 10f, c.top + 15f, c.left + 106f, c.top + 111f);
+    }
+
+    static RectF miniPrev(float vw) {
+        RectF c = miniCard(vw);
+        return new RectF(c.left + 118f, c.top + 80f, c.left + 146f, c.top + 110f);
+    }
+
+    static RectF miniCenter(float vw) {
+        RectF c = miniCard(vw);
+        return new RectF(c.left + 152f, c.top + 76f, c.left + 186f, c.top + 110f);
+    }
+
+    static RectF miniNext(float vw) {
+        RectF c = miniCard(vw);
+        return new RectF(c.left + 192f, c.top + 80f, c.left + 220f, c.top + 110f);
     }
 
     static RectF fallbackSettings(float vw) {

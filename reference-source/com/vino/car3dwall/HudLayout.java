@@ -6,7 +6,7 @@ import android.graphics.RectF;
 final class HudLayout {
     static final float BASE_H = 720.0f;
     static final float DOCK_H = 68.0f;
-    static final float DOCK_ITEM_W = 78.0f;
+    static final float DOCK_ITEM_W = 92.0f;
     static final float DRAWER_H = 684.0f;
     static final float DRAWER_MARGIN = 18.0f;
     static final float DRAWER_W = 500.0f;
@@ -27,13 +27,41 @@ final class HudLayout {
         return i / scale(i, i2);
     }
 
+    static RectF topStatusRect(float f) {
+        return new RectF(32.0f, DRAWER_MARGIN, 238.0f, 108.0f);
+    }
+
     static RectF clockRect(float f) {
-        return new RectF(MARGIN, 22.0f, 388.0f, 168.0f);
+        return new RectF(32.0f, 146.0f, 388.0f, 284.0f);
     }
 
     static RectF statusRect(float f) {
         float f2 = f - MARGIN;
-        return new RectF(f2 - 336.0f, MARGIN, f2, 140.0f);
+        return new RectF(f2 - 336.0f, 22.0f, f2, 104.0f);
+    }
+
+    static RectF miniCard(float f) {
+        return new RectF(MARGIN, 566.0f, Math.min(258.0f, f * 0.225f) + MARGIN, 692.0f);
+    }
+
+    static RectF miniThumb(float f) {
+        RectF rectFMiniCard = miniCard(f);
+        return new RectF(rectFMiniCard.left + 10.0f, rectFMiniCard.top + 15.0f, rectFMiniCard.left + 106.0f, rectFMiniCard.top + 111.0f);
+    }
+
+    static RectF miniPrev(float f) {
+        RectF rectFMiniCard = miniCard(f);
+        return new RectF(rectFMiniCard.left + 118.0f, rectFMiniCard.top + 80.0f, rectFMiniCard.left + 146.0f, rectFMiniCard.top + 110.0f);
+    }
+
+    static RectF miniCenter(float f) {
+        RectF rectFMiniCard = miniCard(f);
+        return new RectF(rectFMiniCard.left + 152.0f, rectFMiniCard.top + 76.0f, rectFMiniCard.left + 186.0f, rectFMiniCard.top + 110.0f);
+    }
+
+    static RectF miniNext(float f) {
+        RectF rectFMiniCard = miniCard(f);
+        return new RectF(rectFMiniCard.left + 192.0f, rectFMiniCard.top + 80.0f, rectFMiniCard.left + 220.0f, rectFMiniCard.top + 110.0f);
     }
 
     static RectF fallbackSettings(float f) {
@@ -43,7 +71,7 @@ final class HudLayout {
 
     static RectF restorePill(float f) {
         float f2 = f * 0.5f;
-        return new RectF(f2 - 92.0f, 654.0f, f2 + 92.0f, 692.0f);
+        return new RectF(f2 - DOCK_ITEM_W, 654.0f, f2 + DOCK_ITEM_W, 692.0f);
     }
 
     static RectF dock(float f, int i) {
