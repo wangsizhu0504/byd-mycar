@@ -4,9 +4,9 @@
 
 - 应用显示名：**小迪桌面**
 - Android 包名 / applicationId：**`com.kriszu`**
-- 当前版本：`0.3.0` / versionCode `300`（独立于上游 0.1.6；规则见 [VERSIONING.md](VERSIONING.md)，记录见 [CHANGELOG.md](CHANGELOG.md)）
-- 发布 APK：[release/kriszu-0.3.0.apk](release/kriszu-0.3.0.apk)
-- 静态校验结果：[verification/release-check.json](verification/release-check.json)
+- 当前版本：`0.3.0` / versionCode `300`（独立于上游 0.1.6；规则见 [VERSIONING.md](docs/VERSIONING.md)，记录见 [CHANGELOG.md](CHANGELOG.md)）
+- 发布方式：运行 `./tools/build.py` 生成本地 `release/kriszu-<version>.apk`；**发布物不进 Git**，通过 GitHub Releases / CI artifact 分发
+- 静态校验：本地生成 `verification/release-check.json`（不提交），资产哈希清单 [verification/asset-hashes.sha256](verification/asset-hashes.sha256) 受版本管理
 
 ## 页面与交互重做（对齐参考图布局）
 
@@ -21,10 +21,6 @@
 - **背景保持我们当前资源**：继续使用原工程的默认/深秋/冬日昼夜背景图与宋 PLUS EV 3D 场景，不引入参考软件的紫色背景或替换模型。
 - **沉浸隐藏**：隐藏后底部中央保留可见的“显示桌面组件”胶囊，点击恢复；其余区域仍可拖动旋转车辆。
 
-- **底部居中宽 Dock**：只保留本软件真实具备的 6 项功能：`壁纸`、`外观`、`组件`、`系统`、`车况`、`隐藏`（不伪造参考图里的应用/地图/音乐入口）。Dock 可整体关闭，顺序可在“组件”页调整；`车况` 直接打开诊断页，`隐藏` 进入沉浸模式。
-- **胎压/胎温直接标注在对应轮胎上**：按当前相机视角计算可见轮胎屏幕位置，每个轮胎上方显示玻璃胶囊标签 + 圆点锚定，拖动/旋转车辆时随车轮移动；每个标签是独立小纹理，只更新 GL 位置。可在“组件”页关闭“胎压标注”。
-- **背景保持我们当前资源**：继续使用原工程的默认/深秋/冬日昼夜背景图与宋 PLUS EV 3D 场景，不引入参考软件的紫色背景或替换模型。
-- **沉浸隐藏**：隐藏后底部中央保留可见的“显示桌面组件”胶囊，点击恢复；其余区域仍可拖动旋转车辆。
 
 ### 2. 四页玻璃设置抽屉
 
@@ -50,24 +46,26 @@
 - **轮胎标注小纹理**：每个轮胎标签单独缓存小尺寸纹理，按帧只更新 GL 位置，不因相机拖动重绘整张 HUD。
 - 其余动态分辨率、雪天预算、内存恢复、Direct Boot/壁纸服务逻辑保留。
 
-详细数据见 [PERFORMANCE.md](PERFORMANCE.md)，设计拆解与 token 体系见 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)。
+详细数据见 [PERFORMANCE.md](docs/PERFORMANCE.md)，设计拆解与 token 体系见 [DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md)。
 
 ## 工程结构
 
 ```text
-apktool-source/                 Apktool 构建源：Manifest、res、45 个 assets 与遗留 Smali
-maintained/src/main/java/       可维护 Java 源：Desk、Hud、HudLayout、UiTheme、TyreProjection、
-                                WeatherPolicy、WeatherCadence、MotionQuality、GL
-maintained/stubs/java/          仅用于编译覆盖类的编译期桩，不进入 APK
-maintained/src/test/java/       无依赖 Java 测试
-maintained/test-stubs/          主机侧测试用最小 RectF
-reference-source/               从当前 APK 生成的 JADX 只读参考
-tools/                          同步版本、同步 Java→Smali、构建、测试、静态校验脚本
-verification/                   静态校验 JSON、资产哈希清单
-release/                        签名后的发布 APK
+maintained/src/main/java/       可维护 Java 源（Desk/Hud/HudLayout/UiTokens/UiTheme/
+                                DashboardData/TyreProjection/Weather*/MotionQuality/GL）
+maintained/src/test/java/       主机 JVM 单元测试
+maintained/stubs/java/          仅编译期桩，不进入 APK
+maintained/generated/java/      版本生成代码（Git 忽略）
+apktool-source/                 Apktool 构建源：Manifest、res、assets、遗留 Smali
+                                （Java 拥有的 Smali 由构建自动生成，Git 忽略）
+tools/                          版本同步、Java→Smali 同步、构建、验证、仓库卫生脚本
+verification/                   asset-hashes.sha256（提交）；release-check.json（本地生成）
+docs/                           架构、开发规范、发布、签名、设计系统、性能、仓库 review
+release/                        本地构建输出（Git 忽略，不提交）
+reference-source/               本地 JADX 参考（Git 忽略，用 tools/export_reference.sh 生成）
 ```
 
-维护说明见 [MAINTAINING.md](MAINTAINING.md)，恢复边界见 [SOURCE-STATUS.md](SOURCE-STATUS.md)。
+入口文档：开发规范 [CONTRIBUTING.md](CONTRIBUTING.md) / [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)，架构 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)，发布 [docs/RELEASE.md](docs/RELEASE.md)，维护 [docs/MAINTAINING.md](docs/MAINTAINING.md)，仓库 review [docs/REPOSITORY-REVIEW.md](docs/REPOSITORY-REVIEW.md)。
 
 ## 构建与验证
 
@@ -77,11 +75,11 @@ release/                        签名后的发布 APK
 ./tools/test_maintained.sh       # MotionQuality + HUD 几何测试
 ./tools/sync_java_overrides.py   # Java → d8 → smali 同步
 ./tools/build.py                 # sync + Apktool + zipalign + 签名
-./tools/verify_release.py release/kriszu-0.3.0.apk --json verification/release-check.json
+./tools/verify_release.py release/kriszu-0.3.0.apk --json verification/release-check.json  # 本地校验，结果不提交
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-签名私钥、密码与 `signing/keystore.properties` 不进入 Git；说明见 [SIGNING.md](SIGNING.md)。
+签名私钥、密码与 `signing/keystore.properties` 不进入 Git；说明见 [SIGNING.md](docs/SIGNING.md)。
 
 ## 验证边界
 
