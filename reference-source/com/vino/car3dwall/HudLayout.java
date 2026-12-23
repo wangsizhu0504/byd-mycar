@@ -32,7 +32,7 @@ final class HudLayout {
     }
 
     static RectF clockRect(float f) {
-        return new RectF(36.0f, 146.0f, 392.0f, 284.0f);
+        return new RectF(36.0f, 146.0f, 452.0f, 310.0f);
     }
 
     static RectF statusRect(float f) {

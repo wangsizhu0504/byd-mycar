@@ -1,7 +1,7 @@
 {
   "apk": "release/kriszu-0.1.6.apk",
   "size_bytes": 9486044,
-  "sha256": "4ccdd5ee3de2df8b4d6603d296650e0f1eaa9ecf0312e7d2688aceea6c8f1112",
+  "sha256": "5e7002aaf5b2fc5a6b6f8bf7f958d854cd6f7aecea72d9e510c80b374c98cb32",
   "package": "com.kriszu",
   "label": "小迪桌面",
   "zipalign": "pass",

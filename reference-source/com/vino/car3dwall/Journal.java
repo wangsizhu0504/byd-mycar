@@ -9,6 +9,7 @@ import java.io.FilenameFilter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.security.DigestOutputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
@@ -17,6 +18,7 @@ import java.util.Arrays;
 import java.util.Deque;
 import java.util.Iterator;
 import java.util.Locale;
+import java.util.zip.GZIPOutputStream;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -324,16 +326,88 @@ final class Journal {
         return archive(j, false);
     }
 
-    /* JADX WARN: Bottom block not found for handler: all -> 0x00d0 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    com.vino.car3dwall.Journal.Archive archive(long r20, boolean r22) throws java.io.IOException {
-        /*
-            Method dump skipped, instruction units count: 220
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.vino.car3dwall.Journal.archive(long, boolean):com.vino.car3dwall.Journal$Archive");
+    Archive archive(long j, boolean z) throws IOException {
+        ByteArrayOutputStream byteArrayOutputStream;
+        long jAt = at(j);
+        flush(jAt);
+        ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+        MessageDigest messageDigestSha256 = sha256();
+        DigestOutputStream digestOutputStream = new DigestOutputStream(new GZIPOutputStream(byteArrayOutputStream2), messageDigestSha256);
+        try {
+            Iterator<File> it = this.parts.iterator();
+            long j2 = -1;
+            long jMax = -1;
+            while (it.hasNext()) {
+                BufferedReader erVar = reader(it.next());
+                while (true) {
+                    try {
+                        String line = erVar.readLine();
+                        if (line == null) {
+                            break;
+                        }
+                        if (line.length() > SHARD) {
+                            byteArrayOutputStream = byteArrayOutputStream2;
+                        } else {
+                            try {
+                                JSONObject jSONObject = new JSONObject(line);
+                                byteArrayOutputStream = byteArrayOutputStream2;
+                                try {
+                                    long jActiveOf = activeOf(jSONObject);
+                                    if (jActiveOf >= 0 && jActiveOf >= jAt - RETAIN && jActiveOf <= jAt) {
+                                        try {
+                                            JSONObject jSONObjectSafeRow = safeRow(jSONObject, jActiveOf, z);
+                                            if (jSONObjectSafeRow != null) {
+                                                if (j2 < 0 || jActiveOf < j2) {
+                                                    j2 = jActiveOf;
+                                                }
+                                                jMax = Math.max(jMax, jActiveOf);
+                                                digestOutputStream.write(jSONObjectSafeRow.toString().getBytes(StandardCharsets.UTF_8));
+                                                digestOutputStream.write(10);
+                                            } else {
+                                                continue;
+                                            }
+                                        } catch (JSONException unused) {
+                                            continue;
+                                        }
+                                    }
+                                } catch (JSONException unused2) {
+                                }
+                            } catch (JSONException unused3) {
+                                byteArrayOutputStream = byteArrayOutputStream2;
+                            }
+                        }
+                        byteArrayOutputStream2 = byteArrayOutputStream;
+                    } catch (Throwable th) {
+                        if (erVar == null) {
+                            throw th;
+                        }
+                        try {
+                            erVar.close();
+                            throw th;
+                        } catch (Throwable th2) {
+                            th.addSuppressed(th2);
+                            throw th;
+                        }
+                    }
+                    try {
+                        digestOutputStream.close();
+                        throw th;
+                    } catch (Throwable th3) {
+                        th.addSuppressed(th3);
+                        throw th;
+                    }
+                }
+                ByteArrayOutputStream byteArrayOutputStream3 = byteArrayOutputStream2;
+                if (erVar != null) {
+                    erVar.close();
+                }
+                byteArrayOutputStream2 = byteArrayOutputStream3;
+            }
+            digestOutputStream.close();
+            return new Archive(byteArrayOutputStream2.toByteArray(), j2, jMax, hex(messageDigestSha256.digest()), z);
+        } catch (Throwable th4) {
+            digestOutputStream.close();
+            throw th4;
+        }
     }
 }

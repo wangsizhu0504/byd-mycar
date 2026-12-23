@@ -111,9 +111,9 @@
     .line 42
     new-instance p0, Landroid/graphics/RectF;
 
-    const/high16 v0, 0x43c40000    # 392.0f
+    const/high16 v0, 0x43e20000    # 452.0f
 
-    const/high16 v1, 0x438e0000    # 284.0f
+    const/high16 v1, 0x439b0000    # 310.0f
 
     const/high16 v2, 0x42100000    # 36.0f
 

@@ -274,21 +274,30 @@ final class Hud {
         drawTopTelemetry(canvas, vw, night);
         if (d.showClock || d.showDate) {
             Calendar cal = Calendar.getInstance();
+            float top = d.showClock ? 188f : 150f;
             if (d.showClock) {
                 String time = String.format(Locale.US, "%02d:%02d",
                         cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
-                UiTheme.textNumeric(canvas, tp, time, 42f, 194f, UiTheme.TYPE_DISPLAY,
+                UiTheme.textNumeric(canvas, tp, time, 42f, top, UiTheme.TYPE_DISPLAY,
                         UiTheme.ink(night), UiTheme.display(), Paint.Align.LEFT);
             }
             if (d.showDate) {
-                String date = String.format(Locale.CHINA, "%s · %d月%d日",
-                        weekDay(cal.get(Calendar.DAY_OF_WEEK)), cal.get(Calendar.MONTH) + 1,
+                String period = cal.get(Calendar.HOUR_OF_DAY) < 12 ? "上午" : "下午";
+                UiTheme.text(canvas, tp, weekDay(cal.get(Calendar.DAY_OF_WEEK)) + " · " + period,
+                        46f, top + 36f, 19f, UiTheme.muted(night), UiTheme.medium(), Paint.Align.LEFT);
+                String date = String.format(Locale.CHINA, "%d月%d日", cal.get(Calendar.MONTH) + 1,
                         cal.get(Calendar.DAY_OF_MONTH));
-                UiTheme.text(canvas, tp, date, 46f, d.showClock ? 232f : 160f, 20f,
+                UiTheme.textNumeric(canvas, tp, date, 46f, top + 60f, 17f,
                         UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
                 if (d.showClock) {
-                    UiTheme.text(canvas, tp, d.sceneStatusText(), 46f, 260f, 14.5f,
-                            UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
+                    float lineY = top + 86f;
+                    if (d.theme == 2) {
+                        drawSnowIcon(canvas, 54f, lineY - 5f, 7f, UiTheme.accent(night));
+                    } else {
+                        drawSunIcon(canvas, 54f, lineY - 5f, 7f, d.theme == 1 ? UiTheme.warn(night) : UiTheme.accent(night));
+                    }
+                    UiTheme.text(canvas, tp, d.weatherTitle() + " · " + d.sceneStatusText(),
+                            69f, lineY, UiTheme.TYPE_LABEL, UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
                 }
             }
         }
@@ -356,49 +365,62 @@ final class Hud {
         String[] values = {
                 pCount > 0 ? String.format(Locale.US, "%.1f bar", pAvg) : "--",
                 tCount > 0 ? String.format(Locale.US, "%.0f°C", tAvg) : "--",
-                displayFps + " fps",
+                displayFps + "fps",
                 d.hd ? "高清" : "平衡"
         };
         String[] labels = {
                 pCount > 0 ? "胎压 · " + pCount + " 轮" : "胎压 · 暂无",
                 tCount > 0 ? "胎温 · " + tCount + " 轮" : "胎温 · 暂无",
                 "实时帧率",
-                fpsNames[fpsMode] + " · 粒子" + particleNames[snowQuality]
+                fpsNames[fpsMode] + " · " + particleNames[snowQuality]
         };
         int[] colors = {
-                pCount > 0 ? UiTheme.good(night) : UiTheme.muted(night),
-                tCount > 0 ? UiTheme.good(night) : UiTheme.muted(night),
-                UiTheme.accent(night),
-                UiTheme.accent(night)
+                pCount > 0 ? UiTheme.metric(night) : UiTheme.muted(night),
+                tCount > 0 ? UiTheme.metric(night) : UiTheme.muted(night)
         };
         float[] bar = {
                 pCount > 0 ? clamp((pAvg - 1.8f) / 1.4f, 0.15f, 1f) : 0f,
-                tCount > 0 ? clamp(tAvg / 60f, 0.05f, 1f) : 0f,
-                clamp(displayFps / 60f, 0f, 1f),
-                d.hd ? 1f : 0.72f
+                tCount > 0 ? clamp(tAvg / 60f, 0.05f, 1f) : 0f
         };
         float start = d.showStatus ? 236f : 40f;
         float end = d.showWeather ? HudLayout.statusRect(vw).left - 16f : vw - HudLayout.MARGIN - 14f;
-        float cell = Math.max(80f, (end - start) / 4f);
-        for (int i = 0; i < 4; i++) {
-            float x = start + i * cell;
+        float available = Math.max(420f, end - start);
+        float tileW = Math.min(104f, Math.max(84f, available * 0.185f));
+        float barW = Math.min(240f, Math.max(112f, (available - 2f * tileW - 42f) * 0.5f));
+        float total = 2f * barW + 2f * tileW + 42f;
+        float x0 = start + Math.max(0f, (available - total) * 0.5f);
+
+        // Primary vehicle telemetry: green numeric + thin progress bar (reference range blocks).
+        float x = x0;
+        for (int i = 0; i < 2; i++) {
             if (i > 0) {
                 UiTheme.reset(p);
                 p.setStyle(Paint.Style.STROKE);
                 p.setStrokeWidth(1f);
                 p.setColor(UiTheme.divider(night));
-                canvas.drawLine(x - 9f, 30f, x - 9f, 88f, p);
+                canvas.drawLine(x - 10f, 30f, x - 10f, 88f, p);
             }
-            UiTheme.textNumeric(canvas, tp, values[i], x, 58f, cell >= 125f ? UiTheme.TYPE_METRIC : 20f,
+            UiTheme.textNumeric(canvas, tp, values[i], x, 58f, UiTheme.TYPE_METRIC,
                     colors[i], UiTheme.display(), Paint.Align.LEFT);
-            RectF track = new RectF(x, 69f, x + cell - 24f, 74f);
-            UiTheme.card(canvas, p, track, 2.5f, UiTheme.track(night), 0);
+            float trackW = barW - 18f;
+            UiTheme.card(canvas, p, new RectF(x, 69f, x + trackW, 74f), 2.5f, UiTheme.track(night), 0);
             if (bar[i] > 0f) {
-                RectF fill = new RectF(x, 69f, x + (cell - 24f) * bar[i], 74f);
-                UiTheme.card(canvas, p, fill, 2.5f, colors[i], 0);
+                UiTheme.card(canvas, p, new RectF(x, 69f, x + trackW * bar[i], 74f), 2.5f, colors[i], 0);
             }
-            UiTheme.text(canvas, tp, labels[i], x, 93f, UiTheme.TYPE_MICRO,
+            UiTheme.text(canvas, tp, labels[i], x, 94f, UiTheme.TYPE_MICRO,
                     UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
+            x += barW + (i == 0 ? 12f : 20f);
+        }
+
+        // Secondary telemetry: translucent compact tiles (reference 7ms / 60fps tiles).
+        for (int i = 2; i < 4; i++) {
+            RectF tile = new RectF(x, 24f, x + tileW, 90f);
+            UiTheme.card(canvas, p, tile, UiTheme.RADIUS_CONTROL, UiTheme.card(night), UiTheme.cardStroke(night));
+            UiTheme.centeredNumeric(canvas, tp, values[i], tile.centerX(), tile.top + 24f,
+                    19.5f, UiTheme.ink(night), UiTheme.display());
+            UiTheme.centered(canvas, tp, labels[i], tile.centerX(), tile.top + 51f,
+                    UiTheme.TYPE_MICRO, UiTheme.muted(night), UiTheme.regular());
+            x += tileW + 10f;
         }
     }
 
