@@ -16,13 +16,13 @@
 
 .field static final DRAWER_W:F = 500.0f
 
-.field static final LIST_ROW:F = 54.0f
+.field static final LIST_ROW:F = 46.0f
 
 .field static final MARGIN:F = 28.0f
 
 .field static final MODAL_W:F = 444.0f
 
-.field static final ORDER_ROW:F = 38.0f
+.field static final ORDER_ROW:F = 34.0f
 
 .field static final TAB_COUNT:F = 4.0f
 
@@ -372,7 +372,7 @@
 
     move-result-object p0
 
-    const/high16 p1, 0x40000000    # 2.0f
+    const/high16 p1, 0x3f800000    # 1.0f
 
     if-eqz p2, :cond_0
 
@@ -439,13 +439,13 @@
     .line 152
     iget v0, p0, Landroid/graphics/RectF;->top:F
 
-    const/high16 v1, 0x43870000    # 270.0f
+    const/high16 v1, 0x43a10000    # 322.0f
 
     add-float/2addr v0, v1
 
     int-to-float p1, p1
 
-    const/high16 v1, 0x42180000    # 38.0f
+    const/high16 v1, 0x42080000    # 34.0f
 
     mul-float/2addr p1, v1
 
@@ -458,7 +458,7 @@
 
     iget p0, p0, Landroid/graphics/RectF;->right:F
 
-    const/high16 v2, 0x42080000    # 34.0f
+    const/high16 v2, 0x41f00000    # 30.0f
 
     add-float/2addr v2, v0
 
@@ -999,13 +999,13 @@
     .line 141
     iget v0, p0, Landroid/graphics/RectF;->top:F
 
-    const/high16 v1, 0x41000000    # 8.0f
+    const/high16 v1, 0x40c00000    # 6.0f
 
     add-float/2addr v0, v1
 
     int-to-float p1, p1
 
-    const/high16 v1, 0x42580000    # 54.0f
+    const/high16 v1, 0x42380000    # 46.0f
 
     mul-float/2addr p1, v1
 
@@ -1018,7 +1018,7 @@
 
     iget p0, p0, Landroid/graphics/RectF;->right:F
 
-    const/high16 v2, 0x42400000    # 48.0f
+    const/high16 v2, 0x42280000    # 42.0f
 
     add-float/2addr v2, v0
 

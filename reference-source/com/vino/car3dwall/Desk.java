@@ -80,12 +80,13 @@ final class Desk {
     volatile int tab;
     volatile int theme;
     volatile boolean tipping;
+    int tyreLabelCount;
     volatile boolean unlocked;
     private float x0;
     private float y0;
     static final String[] MODES = {"自动", "白天", "黑夜"};
     static final String[] SCENES = {"默认", "深秋金韵", "冬日极光"};
-    static final String[] DOCK_NAMES = {"壁纸", "外观", "组件", "系统", "隐藏"};
+    static final String[] DOCK_NAMES = {"壁纸", "外观", "组件", "系统", "车况", "隐藏"};
     static final RectF AGREE = new RectF(34.0f, 252.0f, 558.0f, 304.0f);
     static final RectF UPLOAD_CANCEL = new RectF(26.0f, 373.0f, 216.0f, 428.0f);
     static final RectF UPLOAD_SEND = new RectF(228.0f, 373.0f, 418.0f, 428.0f);
@@ -100,7 +101,13 @@ final class Desk {
     volatile boolean showDate = true;
     volatile boolean showStatus = true;
     volatile boolean showDock = true;
-    final int[] dockOrder = {0, 1, 2, TAB_SYSTEM, 4};
+    volatile boolean showWeather = true;
+    volatile boolean showTyreLabels = true;
+    final int[] dockOrder = {0, 1, 2, TAB_SYSTEM, 4, 5};
+    final float[] tyreX = new float[4];
+    final float[] tyreY = new float[4];
+    final int[] tyreWheel = new int[4];
+    final boolean[] tyreVisible = new boolean[4];
     private int pressedDock = -1;
     Runnable diagnosticConsentChanged = new Runnable() { // from class: com.vino.car3dwall.Desk$$ExternalSyntheticLambda0
         @Override // java.lang.Runnable
@@ -346,11 +353,13 @@ final class Desk {
         this.showDate = sharedPreferences.getBoolean("showDate", true);
         this.showStatus = sharedPreferences.getBoolean("showStatus", true);
         this.showDock = sharedPreferences.getBoolean("showDock", true);
+        this.showWeather = sharedPreferences.getBoolean("showWeather", true);
+        this.showTyreLabels = sharedPreferences.getBoolean("showTyreLabels", true);
         this.hudHidden = sharedPreferences.getBoolean("hudHidden", false);
         this.tab = 0;
         this.fpsMode = option(sharedPreferences, "fpsMode", 0, TAB_SYSTEM);
         this.snowQuality = option(sharedPreferences, "snowQuality", 1, TAB_SYSTEM);
-        loadDockOrder(sharedPreferences.getString("dockOrder", "0,1,2,3,4"));
+        loadDockOrder(sharedPreferences.getString("dockOrder", "0,1,2,3,4,5"));
         WeatherPolicy.setParticleQuality(this.snowQuality);
         this.hd = sharedPreferences.getBoolean("hd", false);
         this.plate = sharedPreferences.getString("plate", "");
@@ -556,7 +565,21 @@ final class Desk {
 
     String sceneStatusText() {
         String[] strArr = SCENES;
-        return "场景 · " + strArr[Math.max(0, Math.min(strArr.length - 1, this.theme))] + (this.night ? " · 夜间" : " · 白天");
+        return strArr[Math.max(0, Math.min(strArr.length - 1, this.theme))] + (this.night ? " · 夜间" : " · 白天");
+    }
+
+    String weatherTitle() {
+        if (this.theme == 2) {
+            return "降雪";
+        }
+        return this.theme == 1 ? "深秋 · 晴" : "晴朗";
+    }
+
+    String vehicleStatusText() {
+        CarState carState = this.state;
+        Objects.requireNonNull(carState);
+        Objects.requireNonNull(carState);
+        return "车况离线";
     }
 
     private void markInteraction() {
@@ -777,11 +800,22 @@ final class Desk {
         int i2 = this.dockOrder[i];
         if (i2 >= 0 && i2 <= TAB_SYSTEM) {
             openTab(i2);
-        } else if (i2 == 4) {
+            return;
+        }
+        if (i2 == 4) {
+            openDiagnostics();
+        } else if (i2 == 5) {
             this.hudHidden = true;
             toggleBoolean("hudHidden", true);
             panel(false);
         }
+    }
+
+    private void openDiagnostics() {
+        this.tab = TAB_SYSTEM;
+        panel(true);
+        this.diagnostics = true;
+        this.revision++;
     }
 
     private void settingsTap(float f, float f2, float f3, boolean z) {
@@ -886,23 +920,33 @@ final class Desk {
     }
 
     private void widgetsTabTap(float f, float f2, float f3) {
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 6; i++) {
             if (HudLayout.widgetRow(f3, i).contains(f, f2)) {
                 if (i == 0) {
                     this.showClock = !this.showClock;
                     toggleBoolean("showClock", this.showClock);
                     return;
-                } else if (i == 1) {
+                }
+                if (i == 1) {
                     this.showDate = !this.showDate;
                     toggleBoolean("showDate", this.showDate);
                     return;
-                } else if (i == 2) {
+                }
+                if (i == 2) {
                     this.showStatus = !this.showStatus;
                     toggleBoolean("showStatus", this.showStatus);
                     return;
-                } else {
+                } else if (i == TAB_SYSTEM) {
+                    this.showWeather = !this.showWeather;
+                    toggleBoolean("showWeather", this.showWeather);
+                    return;
+                } else if (i == 4) {
                     this.showDock = !this.showDock;
                     toggleBoolean("showDock", this.showDock);
+                    return;
+                } else {
+                    this.showTyreLabels = !this.showTyreLabels;
+                    toggleBoolean("showTyreLabels", this.showTyreLabels);
                     return;
                 }
             }

@@ -34,7 +34,7 @@ final class Desk {
     static final int W = 444;
     static final String[] MODES = {"自动", "白天", "黑夜"};
     static final String[] SCENES = {"默认", "深秋金韵", "冬日极光"};
-    static final String[] DOCK_NAMES = {"壁纸", "外观", "组件", "系统", "隐藏"};
+    static final String[] DOCK_NAMES = {"壁纸", "外观", "组件", "系统", "车况", "隐藏"};
     static final int TAB_SCENE = 0;
     static final int TAB_LOOK = 1;
     static final int TAB_WIDGETS = 2;
@@ -108,9 +108,17 @@ final class Desk {
     volatile boolean showDate = true;
     volatile boolean showStatus = true;
     volatile boolean showDock = true;
+    volatile boolean showWeather = true;
+    volatile boolean showTyreLabels = true;
     volatile int fpsMode;
     volatile int snowQuality = QUALITY_STANDARD;
-    final int[] dockOrder = {0, 1, 2, 3, 4};
+    final int[] dockOrder = {0, 1, 2, 3, 4, 5};
+    // Per-frame wheel label anchors written by TyreProjection on the render thread.
+    final float[] tyreX = new float[4];
+    final float[] tyreY = new float[4];
+    final int[] tyreWheel = new int[4];
+    final boolean[] tyreVisible = new boolean[4];
+    int tyreLabelCount;
     long lastInteractionMs;
     private long lastRenderMs;
     private int pressedDock = -1;
@@ -322,11 +330,13 @@ final class Desk {
         showDate = sharedPreferences.getBoolean("showDate", true);
         showStatus = sharedPreferences.getBoolean("showStatus", true);
         showDock = sharedPreferences.getBoolean("showDock", true);
+        showWeather = sharedPreferences.getBoolean("showWeather", true);
+        showTyreLabels = sharedPreferences.getBoolean("showTyreLabels", true);
         hudHidden = sharedPreferences.getBoolean("hudHidden", false);
         tab = 0;
         fpsMode = option(sharedPreferences, "fpsMode", FPS_AUTO, 3);
         snowQuality = option(sharedPreferences, "snowQuality", QUALITY_STANDARD, 3);
-        loadDockOrder(sharedPreferences.getString("dockOrder", "0,1,2,3,4"));
+        loadDockOrder(sharedPreferences.getString("dockOrder", "0,1,2,3,4,5"));
         WeatherPolicy.setParticleQuality(snowQuality);
         hd = sharedPreferences.getBoolean("hd", false);
         plate = sharedPreferences.getString("plate", "");
@@ -516,7 +526,19 @@ final class Desk {
 
     String sceneStatusText() {
         String scene = SCENES[Math.max(0, Math.min(SCENES.length - 1, theme))];
-        return "场景 · " + scene + (night ? " · 夜间" : " · 白天");
+        return scene + (night ? " · 夜间" : " · 白天");
+    }
+
+    String weatherTitle() {
+        if (theme == 2) return "降雪";
+        if (theme == 1) return "深秋 · 晴";
+        return "晴朗";
+    }
+
+    String vehicleStatusText() {
+        CarState carState = state;
+        if (carState.online) return "车况在线 · " + carState.count + " 项";
+        return carState.canRequest ? "等待只读授权" : "车况离线";
     }
 
     private void markInteraction() {
@@ -706,10 +728,19 @@ final class Desk {
         if (id >= 0 && id <= 3) {
             openTab(id);
         } else if (id == 4) {
+            openDiagnostics();
+        } else if (id == 5) {
             hudHidden = true;
             toggleBoolean("hudHidden", true);
             panel(false);
         }
+    }
+
+    private void openDiagnostics() {
+        tab = TAB_SYSTEM;
+        panel(true);
+        diagnostics = true;
+        revision++;
     }
 
     private void settingsTap(float vx, float vy, float vw, boolean viewer) {
@@ -818,7 +849,7 @@ final class Desk {
     }
 
     private void widgetsTabTap(float vx, float vy, float vw) {
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 6; i++) {
             RectF row = HudLayout.widgetRow(vw, i);
             if (!row.contains(vx, vy)) continue;
             if (i == 0) {
@@ -830,9 +861,15 @@ final class Desk {
             } else if (i == 2) {
                 showStatus = !showStatus;
                 toggleBoolean("showStatus", showStatus);
-            } else {
+            } else if (i == 3) {
+                showWeather = !showWeather;
+                toggleBoolean("showWeather", showWeather);
+            } else if (i == 4) {
                 showDock = !showDock;
                 toggleBoolean("showDock", showDock);
+            } else {
+                showTyreLabels = !showTyreLabels;
+                toggleBoolean("showTyreLabels", showTyreLabels);
             }
             return;
         }

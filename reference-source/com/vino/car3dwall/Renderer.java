@@ -1014,6 +1014,7 @@ final class Renderer {
         if (weather != null) {
             weather.draw(this.orbit, this.body, this.target[MESH_HAN_HIGH_BRAKE], this.width, this.height, this.writtenW / this.frameW, this.writtenH / this.frameH);
         }
+        TyreProjection.update(this.desk, this.profile, this.orbit, this.width, this.height);
         this.hud.draw(this.width, this.height, z5, this.orbit.labels());
         return zStep;
     }

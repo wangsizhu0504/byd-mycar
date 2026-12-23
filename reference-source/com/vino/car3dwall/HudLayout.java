@@ -10,10 +10,10 @@ final class HudLayout {
     static final float DRAWER_H = 684.0f;
     static final float DRAWER_MARGIN = 18.0f;
     static final float DRAWER_W = 500.0f;
-    static final float LIST_ROW = 54.0f;
+    static final float LIST_ROW = 46.0f;
     static final float MARGIN = 28.0f;
     static final float MODAL_W = 444.0f;
-    static final float ORDER_ROW = 38.0f;
+    static final float ORDER_ROW = 34.0f;
     static final float TAB_COUNT = 4.0f;
 
     private HudLayout() {
@@ -38,7 +38,7 @@ final class HudLayout {
 
     static RectF fallbackSettings(float f) {
         float f2 = f - MARGIN;
-        return new RectF(f2 - LIST_ROW, 638.0f, f2, 692.0f);
+        return new RectF(f2 - 54.0f, 638.0f, f2, 692.0f);
     }
 
     static RectF restorePill(float f) {
@@ -106,7 +106,7 @@ final class HudLayout {
         float fWidth = (rectFContent.width() - 36.0f) / TAB_COUNT;
         float f2 = rectFContent.left + ((i % 4) * (12.0f + fWidth));
         float f3 = rectFContent.top + 48.0f + ((i / 4) * 64.0f);
-        return new RectF(f2, f3, fWidth + f2, LIST_ROW + f3);
+        return new RectF(f2, f3, fWidth + f2, 54.0f + f3);
     }
 
     static RectF customPaintButton(float f) {
@@ -126,27 +126,27 @@ final class HudLayout {
 
     static RectF widgetRow(float f, int i) {
         RectF rectFContent = content(f);
-        float f2 = rectFContent.top + 8.0f + (i * LIST_ROW);
-        return new RectF(rectFContent.left, f2, rectFContent.right, 48.0f + f2);
+        float f2 = rectFContent.top + 6.0f + (i * LIST_ROW);
+        return new RectF(rectFContent.left, f2, rectFContent.right, 42.0f + f2);
     }
 
     static RectF widgetSwitch(float f, int i) {
         RectF rectFWidgetRow = widgetRow(f, i);
-        return new RectF(rectFWidgetRow.right - LIST_ROW, rectFWidgetRow.centerY() - 14.0f, rectFWidgetRow.right - 2.0f, rectFWidgetRow.centerY() + 14.0f);
+        return new RectF(rectFWidgetRow.right - 54.0f, rectFWidgetRow.centerY() - 14.0f, rectFWidgetRow.right - 2.0f, rectFWidgetRow.centerY() + 14.0f);
     }
 
     static RectF dockOrderRow(float f, int i) {
         RectF rectFContent = content(f);
-        float f2 = rectFContent.top + 270.0f + (i * ORDER_ROW);
-        return new RectF(rectFContent.left, f2, rectFContent.right, 34.0f + f2);
+        float f2 = rectFContent.top + 322.0f + (i * ORDER_ROW);
+        return new RectF(rectFContent.left, f2, rectFContent.right, 30.0f + f2);
     }
 
     static RectF dockOrderButton(float f, int i, boolean z) {
         RectF rectFDockOrderRow = dockOrderRow(f, i);
         if (z) {
-            return new RectF(rectFDockOrderRow.right - 86.0f, rectFDockOrderRow.top + 2.0f, rectFDockOrderRow.right - 46.0f, rectFDockOrderRow.bottom - 2.0f);
+            return new RectF(rectFDockOrderRow.right - 86.0f, rectFDockOrderRow.top + 1.0f, rectFDockOrderRow.right - LIST_ROW, rectFDockOrderRow.bottom - 1.0f);
         }
-        return new RectF(rectFDockOrderRow.right - 40.0f, rectFDockOrderRow.top + 2.0f, rectFDockOrderRow.right, rectFDockOrderRow.bottom - 2.0f);
+        return new RectF(rectFDockOrderRow.right - 40.0f, rectFDockOrderRow.top + 1.0f, rectFDockOrderRow.right, rectFDockOrderRow.bottom - 1.0f);
     }
 
     static RectF updateButton(float f) {

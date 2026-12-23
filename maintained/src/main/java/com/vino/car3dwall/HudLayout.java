@@ -20,8 +20,8 @@ final class HudLayout {
     static final float DOCK_ITEM_W = 78f;
     static final float TAB_COUNT = 4f;
     static final float MODAL_W = 444f;
-    static final float LIST_ROW = 54f;
-    static final float ORDER_ROW = 38f;
+    static final float LIST_ROW = 46f;
+    static final float ORDER_ROW = 34f;
 
     private HudLayout() {
     }
@@ -138,8 +138,8 @@ final class HudLayout {
 
     static RectF widgetRow(float vw, int index) {
         RectF c = content(vw);
-        float top = c.top + 8f + index * LIST_ROW;
-        return new RectF(c.left, top, c.right, top + 48f);
+        float top = c.top + 6f + index * LIST_ROW;
+        return new RectF(c.left, top, c.right, top + 42f);
     }
 
     static RectF widgetSwitch(float vw, int index) {
@@ -149,16 +149,16 @@ final class HudLayout {
 
     static RectF dockOrderRow(float vw, int index) {
         RectF c = content(vw);
-        float top = c.top + 270f + index * ORDER_ROW;
-        return new RectF(c.left, top, c.right, top + 34f);
+        float top = c.top + 322f + index * ORDER_ROW;
+        return new RectF(c.left, top, c.right, top + 30f);
     }
 
     static RectF dockOrderButton(float vw, int index, boolean up) {
         RectF row = dockOrderRow(vw, index);
         if (up) {
-            return new RectF(row.right - 86f, row.top + 2f, row.right - 46f, row.bottom - 2f);
+            return new RectF(row.right - 86f, row.top + 1f, row.right - 46f, row.bottom - 1f);
         }
-        return new RectF(row.right - 40f, row.top + 2f, row.right, row.bottom - 2f);
+        return new RectF(row.right - 40f, row.top + 1f, row.right, row.bottom - 1f);
     }
 
     static RectF updateButton(float vw) {

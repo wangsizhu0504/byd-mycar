@@ -17,14 +17,14 @@ public final class HudLayoutTest {
         int[][] sizes = {{1280, 720}, {1280, 800}, {1920, 1080}, {1920, 720}, {2340, 1080}};
         for (int[] size : sizes) {
             float vw = HudLayout.vw(size[0], size[1]);
-            RectF dock = HudLayout.dock(vw, 5);
+            RectF dock = HudLayout.dock(vw, 6);
             inside(dock, vw, "dock");
-            for (int i = 0; i < 5; i++) {
-                RectF item = HudLayout.dockItem(vw, 5, i);
+            for (int i = 0; i < 6; i++) {
+                RectF item = HudLayout.dockItem(vw, 6, i);
                 inside(item, vw, "dock item " + i);
                 check(item.left >= dock.left && item.right <= dock.right, "dock item horizontal containment");
                 if (i > 0) {
-                    RectF prev = HudLayout.dockItem(vw, 5, i - 1);
+                    RectF prev = HudLayout.dockItem(vw, 6, i - 1);
                     check(item.left > prev.right, "dock items must not overlap");
                 }
             }
@@ -51,8 +51,8 @@ public final class HudLayoutTest {
                 }
             }
             inside(HudLayout.applyWallpaper(vw), vw, "apply wallpaper");
-            inside(HudLayout.widgetRow(vw, 3), vw, "last widget row");
-            inside(HudLayout.dockOrderRow(vw, 4), vw, "last dock order row");
+            inside(HudLayout.widgetRow(vw, 5), vw, "last widget row");
+            inside(HudLayout.dockOrderRow(vw, 5), vw, "last dock order row");
             inside(HudLayout.diagnosticsButton(vw), vw, "diagnostics button");
             for (float height : new float[]{476f, 560f}) {
                 RectF modal = HudLayout.modal(vw, height);

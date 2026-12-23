@@ -5813,6 +5813,18 @@
 
     .line 572
     :cond_e
+    iget-object v8, v6, Lcom/vino/car3dwall/Renderer;->desk:Lcom/vino/car3dwall/Desk;
+
+    iget-object v9, v6, Lcom/vino/car3dwall/Renderer;->profile:Lcom/vino/car3dwall/VehicleProfile;
+
+    iget-object v10, v6, Lcom/vino/car3dwall/Renderer;->orbit:Lcom/vino/car3dwall/Orbit;
+
+    iget v11, v6, Lcom/vino/car3dwall/Renderer;->width:I
+
+    iget v12, v6, Lcom/vino/car3dwall/Renderer;->height:I
+
+    invoke-static/range {v8 .. v12}, Lcom/vino/car3dwall/TyreProjection;->update(Lcom/vino/car3dwall/Desk;Lcom/vino/car3dwall/VehicleProfile;Lcom/vino/car3dwall/Orbit;II)V
+
     iget-object v0, v6, Lcom/vino/car3dwall/Renderer;->hud:Lcom/vino/car3dwall/Hud;
 
     iget v1, v6, Lcom/vino/car3dwall/Renderer;->width:I

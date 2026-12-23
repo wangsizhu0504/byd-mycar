@@ -15,7 +15,7 @@
   - `Hud`：Canvas 图层与全部页面绘制（首页、设置、壁纸、外观、组件、系统、胎压及旧弹窗页）；
   - `HudLayout` / `UiTheme`：绘制与热区共用几何、主题 tokens；
   - `WeatherPolicy` / `WeatherCadence`：原节奏逻辑 + 粒子档位；
-  - `MotionQuality`、`GL`：动态分辨率与 GL 帮助类。
+  `TyreProjection`、`MotionQuality`、`GL`：轮胎投影、动态分辨率与 GL 帮助类。
 - `apktool-source/`：Manifest、资源与 45 个 assets（已移除 `support.png`）。`Desk`、`Hud`、`HudLayout`、`UiTheme`、`WeatherPolicy`、`WeatherCadence`、`MotionQuality`、`GL` 的 Smali 由 Java 覆盖层自动生成；旧的 `SettingsLayout`、`Desk$Panel` 与旧合成 lambda 已清理。
 - `maintained/stubs/java/`：编译桩，不打包；用于让 `Desk`/`Hud` 在主机侧编译时引用遗留类签名。
 - `reference-source/`：从当前发布 APK 生成的 JADX 只读参考（非构建源）。

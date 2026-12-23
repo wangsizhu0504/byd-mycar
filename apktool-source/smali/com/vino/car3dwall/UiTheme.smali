@@ -350,7 +350,7 @@
 .end method
 
 .method static dockIcon(Landroid/graphics/Canvas;Landroid/graphics/Paint;IFFFI)V
-    .locals 16
+    .locals 18
 
     move-object/from16 v0, p0
 
@@ -394,51 +394,63 @@
 
     mul-float v10, p5, v2
 
-    const v2, 0x3f0ccccd    # 0.55f
-
-    const v11, 0x3e8f5c29    # 0.28f
+    const v3, 0x3f0ccccd    # 0.55f
 
     const v12, 0x3eb33333    # 0.35f
 
-    const v3, 0x3f47ae14    # 0.78f
+    const v4, 0x3f47ae14    # 0.78f
 
-    if-eqz v1, :cond_6
+    const v13, 0x3e8f5c29    # 0.28f
 
-    const/high16 v4, 0x3e800000    # 0.25f
+    const/high16 v14, 0x40800000    # 4.0f
 
-    const/4 v13, 0x1
+    if-eqz v1, :cond_7
 
-    if-eq v1, v13, :cond_5
+    const/high16 v15, 0x3e800000    # 0.25f
 
-    const/4 v11, 0x2
+    const p5, 0x3da3d70a    # 0.08f
 
-    if-eq v1, v11, :cond_4
+    const/4 v11, 0x1
 
-    const/4 v11, 0x3
+    if-eq v1, v11, :cond_6
 
-    if-eq v1, v11, :cond_0
+    move/from16 v16, v2
 
-    .line 183
+    const/4 v2, 0x2
+
+    const v17, 0x3ed70a3d    # 0.42f
+
+    if-eq v1, v2, :cond_5
+
+    const/4 v2, 0x3
+
+    if-eq v1, v2, :cond_1
+
+    const/4 v2, 0x4
+
+    if-eq v1, v2, :cond_0
+
+    .line 194
     new-instance v1, Landroid/graphics/RectF;
 
-    sub-float v8, v6, v10
+    sub-float v2, v6, v10
 
-    mul-float/2addr v2, v10
+    mul-float/2addr v3, v10
 
-    sub-float v9, v7, v2
+    sub-float v8, v7, v3
 
-    add-float v11, v6, v10
+    add-float v9, v6, v10
 
-    add-float/2addr v2, v7
+    add-float/2addr v3, v7
 
-    invoke-direct {v1, v8, v9, v11, v2}, Landroid/graphics/RectF;-><init>(FFFF)V
+    invoke-direct {v1, v2, v8, v9, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
 
     invoke-virtual {v0, v1, v5}, Landroid/graphics/Canvas;->drawOval(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    mul-float/2addr v4, v10
+    mul-float/2addr v15, v10
 
-    .line 184
-    invoke-virtual {v0, v6, v7, v4, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    .line 195
+    invoke-virtual {v0, v6, v7, v15, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     const v1, 0x3f51eb85    # 0.82f
 
@@ -448,7 +460,7 @@
 
     sub-float v1, v6, v2
 
-    mul-float/2addr v10, v3
+    mul-float/2addr v10, v4
 
     move v3, v2
 
@@ -458,28 +470,116 @@
 
     sub-float v4, v7, v10
 
-    .line 185
+    .line 196
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
     return-void
 
+    .line 182
     :cond_0
-    const/4 v0, -0x1
+    new-instance v1, Landroid/graphics/RectF;
 
-    move v11, v0
+    const v2, 0x3f6147ae    # 0.88f
+
+    mul-float/2addr v2, v10
+
+    sub-float v3, v6, v2
+
+    mul-float v11, v10, p5
+
+    sub-float v4, v7, v11
+
+    add-float/2addr v2, v6
+
+    mul-float v17, v17, v10
+
+    add-float v8, v7, v17
+
+    invoke-direct {v1, v3, v4, v2, v8}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    invoke-virtual {v0, v1, v14, v14, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+
+    .line 183
+    new-instance v1, Landroid/graphics/Path;
+
+    invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
+
+    const v2, 0x3f051eb8    # 0.52f
+
+    mul-float/2addr v2, v10
+
+    sub-float v3, v6, v2
+
+    .line 184
+    invoke-virtual {v1, v3, v4}, Landroid/graphics/Path;->moveTo(FF)V
+
+    mul-float/2addr v13, v10
+
+    sub-float v3, v6, v13
+
+    mul-float v8, v10, v16
+
+    sub-float v8, v7, v8
+
+    .line 185
+    invoke-virtual {v1, v3, v8}, Landroid/graphics/Path;->lineTo(FF)V
+
+    add-float v3, v6, v13
+
+    .line 186
+    invoke-virtual {v1, v3, v8}, Landroid/graphics/Path;->lineTo(FF)V
+
+    add-float/2addr v2, v6
+
+    .line 187
+    invoke-virtual {v1, v2, v4}, Landroid/graphics/Path;->lineTo(FF)V
+
+    .line 188
+    invoke-virtual {v0, v1, v5}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    const v1, 0x3ef5c28f    # 0.48f
+
+    mul-float/2addr v1, v10
+
+    sub-float v2, v6, v1
+
+    const v3, 0x3eeb851f    # 0.46f
+
+    mul-float/2addr v3, v10
+
+    add-float/2addr v3, v7
+
+    const v4, 0x3e2e147b    # 0.17f
+
+    mul-float/2addr v10, v4
+
+    .line 189
+    invoke-virtual {v0, v2, v3, v10, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    add-float/2addr v1, v6
+
+    .line 190
+    invoke-virtual {v0, v1, v3, v10, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    return-void
+
+    :cond_1
+    const/4 v1, -0x1
+
+    move v13, v1
 
     :goto_0
-    if-gt v11, v13, :cond_3
+    if-gt v13, v11, :cond_4
 
-    int-to-float v0, v11
+    int-to-float v1, v13
 
-    mul-float/2addr v0, v10
+    mul-float/2addr v1, v10
 
-    const v1, 0x3f1eb852    # 0.62f
+    const v2, 0x3f1eb852    # 0.62f
 
-    mul-float/2addr v0, v1
+    mul-float/2addr v1, v2
 
-    add-float v2, v7, v0
+    add-float v2, v7, v1
 
     sub-float v1, v6, v10
 
@@ -487,84 +587,82 @@
 
     move v4, v2
 
-    move-object/from16 v0, p0
-
-    move-object/from16 v5, p1
-
     .line 171
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
     move-object v14, v0
 
-    move-object v15, v5
+    move-object v0, v5
 
-    if-nez v11, :cond_1
+    if-nez v13, :cond_2
 
-    mul-float v0, v10, v12
+    mul-float v1, v10, v12
 
     :goto_1
-    add-float/2addr v0, v6
-
-    goto :goto_2
-
-    :cond_1
-    if-gez v11, :cond_2
-
-    const v0, 0x3e99999a    # 0.3f
-
-    mul-float/2addr v0, v10
-
-    sub-float v0, v6, v0
+    add-float/2addr v1, v6
 
     goto :goto_2
 
     :cond_2
-    const v0, 0x3d4ccccd    # 0.05f
+    if-gez v13, :cond_3
 
-    mul-float/2addr v0, v10
+    const v1, 0x3e99999a    # 0.3f
+
+    mul-float/2addr v1, v10
+
+    sub-float v1, v6, v1
+
+    goto :goto_2
+
+    :cond_3
+    const v1, 0x3d4ccccd    # 0.05f
+
+    mul-float/2addr v1, v10
 
     goto :goto_1
 
     .line 173
     :goto_2
-    invoke-static {v15}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
+    invoke-static {v0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
     .line 174
-    invoke-virtual {v15, v8}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v0, v8}, Landroid/graphics/Paint;->setColor(I)V
 
-    const v1, 0x404ccccd    # 3.2f
+    const v3, 0x404ccccd    # 3.2f
 
     .line 175
-    invoke-virtual {v14, v0, v2, v1, v15}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    invoke-virtual {v14, v1, v2, v3, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     .line 176
-    sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+    sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
-    invoke-virtual {v15, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
     .line 177
-    invoke-virtual {v15, v9}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+    invoke-virtual {v0, v9}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
     .line 178
-    sget-object v0, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
+    sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
-    invoke-virtual {v15, v0}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    add-int/lit8 v11, v11, 0x1
+    add-int/lit8 v13, v13, 0x1
+
+    move-object v5, v0
+
+    move-object v0, v14
 
     goto :goto_0
 
-    :cond_3
+    :cond_4
     return-void
 
-    :cond_4
+    :cond_5
     move-object v14, v0
 
-    move-object v15, v5
+    move-object v0, v5
 
-    const v0, 0x3ed70a3d    # 0.42f
-
-    mul-float/2addr v0, v10
+    mul-float v17, v17, v10
 
     .line 163
     new-instance v1, Landroid/graphics/RectF;
@@ -575,53 +673,51 @@
 
     const v4, 0x3fcccccd    # 1.6f
 
-    mul-float/2addr v0, v4
+    mul-float v17, v17, v4
 
-    add-float v4, v2, v0
+    add-float v4, v2, v17
 
-    add-float v5, v3, v0
+    add-float v5, v3, v17
 
     invoke-direct {v1, v2, v3, v4, v5}, Landroid/graphics/RectF;-><init>(FFFF)V
 
     const/high16 v8, 0x40400000    # 3.0f
 
-    invoke-virtual {v14, v1, v8, v8, v15}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    invoke-virtual {v14, v1, v8, v8, v0}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     .line 164
     new-instance v1, Landroid/graphics/RectF;
 
     add-float/2addr v6, v10
 
-    sub-float v9, v6, v0
+    sub-float v9, v6, v17
 
     invoke-direct {v1, v9, v3, v6, v5}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    invoke-virtual {v14, v1, v8, v8, v15}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    invoke-virtual {v14, v1, v8, v8, v0}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     .line 165
     new-instance v1, Landroid/graphics/RectF;
 
     add-float v3, v7, v10
 
-    sub-float v0, v3, v0
+    sub-float v5, v3, v17
 
-    invoke-direct {v1, v2, v0, v4, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
+    invoke-direct {v1, v2, v5, v4, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    invoke-virtual {v14, v1, v8, v8, v15}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    invoke-virtual {v14, v1, v8, v8, v0}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     .line 166
     new-instance v1, Landroid/graphics/RectF;
 
-    invoke-direct {v1, v9, v0, v6, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
+    invoke-direct {v1, v9, v5, v6, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    invoke-virtual {v14, v1, v8, v8, v15}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    invoke-virtual {v14, v1, v8, v8, v0}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     return-void
 
-    :cond_5
+    :cond_6
     move-object v14, v0
-
-    move-object v15, v5
 
     .line 154
     new-instance v0, Landroid/graphics/Path;
@@ -647,11 +743,13 @@
 
     sub-float v3, v6, v10
 
-    mul-float/2addr v4, v10
+    mul-float/2addr v15, v10
 
-    add-float/2addr v4, v7
+    add-float v4, v7, v15
 
     add-float v6, v7, v10
+
+    move-object/from16 v11, p1
 
     move/from16 v5, p3
 
@@ -676,7 +774,7 @@
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
     .line 158
-    invoke-virtual {v14, v0, v15}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+    invoke-virtual {v14, v0, v11}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     const v0, 0x3e23d70a    # 0.16f
 
@@ -684,86 +782,82 @@
 
     sub-float v0, p3, v0
 
-    mul-float/2addr v11, v10
+    mul-float/2addr v13, v10
 
-    add-float v1, v7, v11
+    add-float v1, v7, v13
 
     const v2, 0x3e19999a    # 0.15f
 
     mul-float/2addr v10, v2
 
     .line 159
-    invoke-virtual {v14, v0, v1, v10, v15}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    invoke-virtual {v14, v0, v1, v10, v11}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     return-void
 
-    :cond_6
-    move-object v14, v0
+    :cond_7
+    move-object v11, v5
 
-    move-object v15, v5
+    const p5, 0x3da3d70a    # 0.08f
 
     .line 147
-    new-instance v0, Landroid/graphics/RectF;
+    new-instance v1, Landroid/graphics/RectF;
 
-    sub-float v1, p3, v10
+    sub-float v2, p3, v10
 
-    mul-float/2addr v3, v10
+    mul-float/2addr v4, v10
 
-    sub-float v4, v7, v3
+    sub-float v5, v7, v4
 
-    add-float v5, p3, v10
+    add-float v6, p3, v10
 
-    add-float/2addr v3, v7
+    add-float/2addr v4, v7
 
-    invoke-direct {v0, v1, v4, v5, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
+    invoke-direct {v1, v2, v5, v6, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    const/high16 v1, 0x40800000    # 4.0f
-
-    invoke-virtual {v14, v0, v1, v1, v15}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    invoke-virtual {v0, v1, v14, v14, v11}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     mul-float/2addr v12, v10
 
-    sub-float v0, p3, v12
+    sub-float v1, p3, v12
 
-    mul-float/2addr v11, v10
+    mul-float/2addr v13, v10
 
-    sub-float v1, v7, v11
+    sub-float v2, v7, v13
 
-    const v3, 0x3e3851ec    # 0.18f
+    const v4, 0x3e3851ec    # 0.18f
+
+    mul-float/2addr v4, v10
+
+    .line 148
+    invoke-virtual {v0, v1, v2, v4, v11}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     mul-float/2addr v3, v10
 
-    .line 148
-    invoke-virtual {v14, v0, v1, v3, v15}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    sub-float v1, p3, v3
+
+    const v2, 0x3ee66666    # 0.45f
 
     mul-float/2addr v2, v10
 
-    sub-float v1, p3, v2
+    add-float/2addr v2, v7
 
-    const v0, 0x3ee66666    # 0.45f
+    const v3, 0x3dcccccd    # 0.1f
 
-    mul-float/2addr v0, v10
+    mul-float/2addr v3, v10
 
-    add-float v2, v7, v0
-
-    const v0, 0x3dcccccd    # 0.1f
-
-    mul-float/2addr v0, v10
-
-    sub-float v3, p3, v0
+    sub-float v3, p3, v3
 
     move v4, v7
 
-    move-object v0, v14
-
-    move-object v5, v15
+    move-object v5, v11
 
     .line 149
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
     move v1, v3
 
-    add-float v3, p3, v11
+    add-float v3, p3, v13
 
     const v0, 0x3eb851ec    # 0.36f
 
@@ -792,9 +886,7 @@
 
     add-float v3, p3, v0
 
-    const v0, 0x3da3d70a    # 0.08f
-
-    mul-float/2addr v10, v0
+    mul-float v10, v10, p5
 
     add-float v4, p4, v10
 

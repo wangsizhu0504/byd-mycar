@@ -7,7 +7,7 @@ wrapper fields and a few unreachable/duplicated blocks).
 
 Source of truth:
 - `maintained/src/main/java/` — clean Java for migrated classes (`Desk`, `Hud`,
-  `HudLayout`, `UiTheme`, `WeatherPolicy`, `WeatherCadence`, `MotionQuality`,
-  `GL`).
+  `HudLayout`, `UiTheme`, `TyreProjection`, `WeatherPolicy`, `WeatherCadence`,
+  `MotionQuality`, `GL`).
 - `apktool-source/` — authoritative Smali/resources for the remaining legacy
   classes.

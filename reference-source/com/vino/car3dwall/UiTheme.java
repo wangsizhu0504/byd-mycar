@@ -183,20 +183,22 @@ final class UiTheme {
     static void dockIcon(Canvas canvas, Paint paint, int i, float f, float f2, float f3, int i2) {
         float f4;
         float f5;
-        reset(paint);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(2.2f);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setColor(i2);
+        Canvas canvas2 = canvas;
+        Paint paint2 = paint;
+        reset(paint2);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeWidth(2.2f);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeJoin(Paint.Join.ROUND);
+        paint2.setColor(i2);
         float f6 = f3 * 0.5f;
         if (i == 0) {
             float f7 = 0.78f * f6;
-            canvas.drawRoundRect(new RectF(f - f6, f2 - f7, f + f6, f7 + f2), 4.0f, 4.0f, paint);
+            canvas2.drawRoundRect(new RectF(f - f6, f2 - f7, f + f6, f7 + f2), 4.0f, 4.0f, paint2);
             float f8 = 0.28f * f6;
-            canvas.drawCircle(f - (0.35f * f6), f2 - f8, 0.18f * f6, paint);
+            canvas2.drawCircle(f - (0.35f * f6), f2 - f8, 0.18f * f6, paint2);
             float f9 = f - (0.1f * f6);
-            canvas.drawLine(f - (0.55f * f6), f2 + (0.45f * f6), f9, f2, paint);
+            canvas2.drawLine(f - (0.55f * f6), (0.45f * f6) + f2, f9, f2, paint2);
             float f10 = f + f8;
             float f11 = f2 + (0.36f * f6);
             canvas.drawLine(f9, f2, f10, f11, paint);
@@ -209,11 +211,11 @@ final class UiTheme {
             path.moveTo(f, f12);
             float f13 = f6 * 0.6f;
             float f14 = f2 - (0.2f * f6);
-            float f15 = (0.25f * f6) + f2;
+            float f15 = f2 + (0.25f * f6);
             path.cubicTo(f - f13, f14, f - f6, f15, f, f2 + f6);
             path.cubicTo(f + f6, f15, f + f13, f14, f, f12);
-            canvas.drawPath(path, paint);
-            canvas.drawCircle(f - (0.16f * f6), f2 + (0.28f * f6), f6 * 0.15f, paint);
+            canvas2.drawPath(path, paint);
+            canvas2.drawCircle(f - (0.16f * f6), f2 + (0.28f * f6), f6 * 0.15f, paint);
             return;
         }
         if (i == 2) {
@@ -222,28 +224,51 @@ final class UiTheme {
             float f18 = 0.42f * f6 * 1.6f;
             float f19 = f16 + f18;
             float f20 = f17 + f18;
-            canvas.drawRoundRect(new RectF(f16, f17, f19, f20), 3.0f, 3.0f, paint);
+            canvas2.drawRoundRect(new RectF(f16, f17, f19, f20), 3.0f, 3.0f, paint2);
             float f21 = f + f6;
             float f22 = f21 - f18;
-            canvas.drawRoundRect(new RectF(f22, f17, f21, f20), 3.0f, 3.0f, paint);
+            canvas2.drawRoundRect(new RectF(f22, f17, f21, f20), 3.0f, 3.0f, paint2);
             float f23 = f2 + f6;
             float f24 = f23 - f18;
-            canvas.drawRoundRect(new RectF(f16, f24, f19, f23), 3.0f, 3.0f, paint);
-            canvas.drawRoundRect(new RectF(f22, f24, f21, f23), 3.0f, 3.0f, paint);
+            canvas2.drawRoundRect(new RectF(f16, f24, f19, f23), 3.0f, 3.0f, paint2);
+            canvas2.drawRoundRect(new RectF(f22, f24, f21, f23), 3.0f, 3.0f, paint2);
             return;
         }
         if (i != 3) {
-            float f25 = 0.55f * f6;
-            canvas.drawOval(new RectF(f - f6, f2 - f25, f + f6, f25 + f2), paint);
-            canvas.drawCircle(f, f2, 0.25f * f6, paint);
-            float f26 = 0.82f * f6;
-            float f27 = f6 * 0.78f;
-            canvas.drawLine(f - f26, f2 + f27, f26 + f, f2 - f27, paint);
+            if (i == 4) {
+                float f25 = 0.88f * f6;
+                float f26 = f2 - (f6 * 0.08f);
+                canvas2.drawRoundRect(new RectF(f - f25, f26, f25 + f, f2 + (0.42f * f6)), 4.0f, 4.0f, paint2);
+                Path path2 = new Path();
+                float f27 = 0.52f * f6;
+                path2.moveTo(f - f27, f26);
+                float f28 = 0.28f * f6;
+                float f29 = f2 - (f6 * 0.5f);
+                path2.lineTo(f - f28, f29);
+                path2.lineTo(f + f28, f29);
+                path2.lineTo(f27 + f, f26);
+                canvas2.drawPath(path2, paint2);
+                float f30 = 0.48f * f6;
+                float f31 = (0.46f * f6) + f2;
+                float f32 = f6 * 0.17f;
+                canvas2.drawCircle(f - f30, f31, f32, paint2);
+                canvas2.drawCircle(f30 + f, f31, f32, paint2);
+                return;
+            }
+            float f33 = 0.55f * f6;
+            canvas2.drawOval(new RectF(f - f6, f2 - f33, f + f6, f33 + f2), paint2);
+            canvas2.drawCircle(f, f2, 0.25f * f6, paint2);
+            float f34 = 0.82f * f6;
+            float f35 = f6 * 0.78f;
+            canvas2.drawLine(f - f34, f2 + f35, f34 + f, f2 - f35, paint2);
             return;
         }
-        for (int i3 = -1; i3 <= 1; i3++) {
-            float f28 = f2 + (i3 * f6 * 0.62f);
-            canvas.drawLine(f - f6, f28, f + f6, f28, paint);
+        int i3 = -1;
+        while (i3 <= 1) {
+            float f36 = f2 + (i3 * f6 * 0.62f);
+            canvas2.drawLine(f - f6, f36, f + f6, f36, paint2);
+            Canvas canvas3 = canvas2;
+            Paint paint3 = paint2;
             if (i3 == 0) {
                 f4 = f6 * 0.35f;
             } else {
@@ -252,20 +277,26 @@ final class UiTheme {
                 } else {
                     f4 = 0.05f * f6;
                 }
-                reset(paint);
-                paint.setColor(i2);
-                canvas.drawCircle(f5, f28, 3.2f, paint);
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setStrokeWidth(2.2f);
-                paint.setStrokeCap(Paint.Cap.ROUND);
+                reset(paint3);
+                paint3.setColor(i2);
+                canvas3.drawCircle(f5, f36, 3.2f, paint3);
+                paint3.setStyle(Paint.Style.STROKE);
+                paint3.setStrokeWidth(2.2f);
+                paint3.setStrokeCap(Paint.Cap.ROUND);
+                i3++;
+                paint2 = paint3;
+                canvas2 = canvas3;
             }
             f5 = f4 + f;
-            reset(paint);
-            paint.setColor(i2);
-            canvas.drawCircle(f5, f28, 3.2f, paint);
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(2.2f);
-            paint.setStrokeCap(Paint.Cap.ROUND);
+            reset(paint3);
+            paint3.setColor(i2);
+            canvas3.drawCircle(f5, f36, 3.2f, paint3);
+            paint3.setStyle(Paint.Style.STROKE);
+            paint3.setStrokeWidth(2.2f);
+            paint3.setStrokeCap(Paint.Cap.ROUND);
+            i3++;
+            paint2 = paint3;
+            canvas2 = canvas3;
         }
     }
 }

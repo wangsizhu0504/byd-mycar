@@ -178,7 +178,18 @@ final class UiTheme {
                     p.setStrokeCap(Paint.Cap.ROUND);
                 }
                 break;
-            case 4: // hide HUD / eye-off
+            case 4: // vehicle read-only status / car
+                c.drawRoundRect(new RectF(cx - s * 0.88f, cy - s * 0.08f, cx + s * 0.88f, cy + s * 0.42f), 4f, 4f, p);
+                android.graphics.Path roof = new android.graphics.Path();
+                roof.moveTo(cx - s * 0.52f, cy - s * 0.08f);
+                roof.lineTo(cx - s * 0.28f, cy - s * 0.5f);
+                roof.lineTo(cx + s * 0.28f, cy - s * 0.5f);
+                roof.lineTo(cx + s * 0.52f, cy - s * 0.08f);
+                c.drawPath(roof, p);
+                c.drawCircle(cx - s * 0.48f, cy + s * 0.46f, s * 0.17f, p);
+                c.drawCircle(cx + s * 0.48f, cy + s * 0.46f, s * 0.17f, p);
+                break;
+            case 5: // hide HUD / eye-off
             default:
                 c.drawOval(new RectF(cx - s, cy - s * 0.55f, cx + s, cy + s * 0.55f), p);
                 c.drawCircle(cx, cy, s * 0.25f, p);

@@ -9,6 +9,7 @@
    - `UiTheme`：深浅主题颜色、圆角、字体、开关/图标绘制。
    - `WeatherPolicy` / `WeatherCadence`：天气节奏与粒子预算；`WeatherPolicy.setParticleQuality` 由 Desk 读写。
    - `MotionQuality`：动态分辨率与帧率自适应。
+   - `TyreProjection`：把 `Orbit.vp/eye` 与 `VehicleProfile.wheelList` 的可见轮胎投影到屏幕像素，写入 `Desk.tyre*`；由 `Renderer.render` 在 `Hud.draw` 前调用。
    - `GL` / `GL.Program`：GLES 帮助类与 program 绑定缓存。
    运行 `./tools/sync_java_overrides.py` 会用 `javac → d8 → apktool d` 重新生成并覆盖 `apktool-source/smali/com/vino/car3dwall/` 中对应顶层类及其内部/合成类，旧 Smali 会自动清理。
 2. **`apktool-source/`：资源、Manifest、assets 与未迁移类的权威构建源。** 仍为 Smali 的大类包括 `RenderSlot`、`Renderer`、`Orbit`、`VehicleFeed`、`Reports`、`Announcements`、`UsageReporter` 等。不要手改已迁移类的生成 Smali。
@@ -25,7 +26,9 @@
 - `HudLayout` 是热区唯一来源；新增控件时先在 `HudLayout` 加矩形，再让 `Hud` 绘制、`Desk` 判定，最后在 `HudLayoutTest` 加边界断言。
 - `Hud` 的 GL overlay 使用预乘 alpha 纹理：Canvas ARGB_8888 → `texImage2D` → `glBlendFunc(1, 771)`；不要改回非预乘混合，除非同步调整 bitmap。
 - `Desk.shouldSkipFrame(long)` 与 `RenderSlot.onDisplayFrame` 配对：在 60Hz 上跳一帧实现 30fps；30Hz 屏间隔约 33ms 不会误跳。修改 `Desk.touch` 时保持任何 Down 被 Desk 消费的手势也必须消费对应 Up/Cancel，否则 Orbit 会卡在 pressed 状态（时钟、状态卡、Dock、恢复胶囊均已按此处理）。
-- 新增 SharedPreferences 键：`showDate`、`showStatus`、`showDock`、`hudHidden`、`fpsMode`、`snowQuality`、`dockOrder`。默认值必须与旧版兼容（显示、自动帧率、标准粒子、默认顺序）。
+- 新增 SharedPreferences 键：`showDate`、`showStatus`、`showWeather`、`showTyreLabels`、`showDock`、`hudHidden`、`fpsMode`、`snowQuality`、`dockOrder`（6 项）。默认值必须与旧版兼容（显示、自动帧率、标准粒子、默认顺序）。
+- 轮胎标注：`TyreProjection` 使用与 `Orbit.hit()` 相同的 `wheel.z * 1.09f` 投影与 `eye[2] * wheel.z >= 0` 可见面剔除；`wheelList` 顺序与 `CarState.SIDES`（frontLeft/frontRight/rearLeft/rearRight）一致。Hud 中每个轮胎标签是独立小纹理（`tyreTex`），仅在文本或缩放变化时重建，位置每帧用 `hud` shader 的 `rect` uniform 更新；这样旋转车辆时标注跟随车轮而无需重绘整张 HUD。
+- 底部 Dock 只有真实功能项：`壁纸/外观/组件/系统/车况/隐藏`；`车况` 直接打开诊断页，“隐藏”进入恢复胶囊模式。右上角只画天气/场景卡；车况状态已移到左上时钟下方。
 
 ## 3. 修改与验证流程
 
@@ -40,7 +43,7 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 
 当前主机侧测试：
 - `MotionQualityTest`：1080p/720p 分辨率档位、慢帧降档/快帧恢复、HD/面板/compact。
-- `HudLayoutTest`：1280×720、1280×800、1920×1080、1920×720、2340×1080 五种屏幕下 Dock/抽屉/Tab/壁纸卡/组件行/模态框均在界内且不重叠。
+- `HudLayoutTest`：1280×720、1280×800、1920×1080、1920×720、2340×1080 五种屏幕下 6 项 Dock/抽屉/Tab/壁纸卡/6 行组件/6 行排序/模态框均在界内且不重叠。
 
 修改 Smali 遗留类后先 `apktool b apktool-source -o build/test.apk` 确认汇编，再走 `./tools/build.py`。`apktool-source/SettingsLayout` 与 `Desk$Panel` 已随旧 Hud/Desk 移除；若后续需要旧常量请从 Git 历史查阅。
 

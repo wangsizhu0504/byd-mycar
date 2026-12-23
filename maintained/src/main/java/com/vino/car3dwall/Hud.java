@@ -52,6 +52,10 @@ final class Hud {
     private final Paint tp = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Bitmap[] thumbs = new Bitmap[6];
     private final Bitmap[] platePreviews = new Bitmap[6];
+    private final int[] tyreTex = new int[4];
+    private final int[] tyreW = new int[4];
+    private final int[] tyreH = new int[4];
+    private final String[] tyreCache = new String[4];
     private Bitmap layer;
     private Canvas c;
     private int viewW;
@@ -82,6 +86,13 @@ final class Hud {
         }
         for (Bitmap bitmap : platePreviews) {
             if (bitmap != null) bitmap.recycle();
+        }
+        for (int i = 0; i < tyreTex.length; i++) {
+            if (tyreTex[i] != 0) {
+                GLES30.glDeleteTextures(1, new int[]{tyreTex[i]}, 0);
+                tyreTex[i] = 0;
+            }
+            tyreCache[i] = null;
         }
     }
 
@@ -159,6 +170,9 @@ final class Hud {
             gl.scalar("opacity", opacity);
             GLES30.glDrawArrays(5, 0, 4);
             GLES30.glDisable(3042);
+            if (mode == MODE_HOME || mode == MODE_TYRES) {
+                drawTyreOverlays(width, height);
+            }
         }
     }
 
@@ -250,11 +264,14 @@ final class Hud {
             }
         }
         if (d.showStatus) {
-            drawStatusCard(canvas, vw, night);
+            drawVehiclePill(canvas, night);
+        }
+        if (d.showWeather) {
+            drawWeatherCard(canvas, vw, night);
         }
         if (d.showDock) {
             drawDock(canvas, vw, night);
-            UiTheme.text(canvas, tp, "拖动车辆旋转 · 轻触时钟或 Dock 打开设置", HudLayout.MARGIN, 690f,
+            UiTheme.text(canvas, tp, "拖动旋转 · 轻触时钟打开设置", HudLayout.MARGIN, 690f,
                     14f, blendAlpha(UiTheme.muted(night), 0xCC), UiTheme.regular(), Paint.Align.LEFT);
         } else {
             RectF fb = HudLayout.fallbackSettings(vw);
@@ -268,21 +285,70 @@ final class Hud {
         return names[Math.max(0, Math.min(6, day - 1))];
     }
 
-    private void drawStatusCard(Canvas canvas, float vw, boolean night) {
+    private void drawVehiclePill(Canvas canvas, boolean night) {
+        String text = d.vehicleStatusText();
+        UiTheme.reset(tp);
+        tp.setTextSize(15f);
+        tp.setTypeface(UiTheme.medium());
+        float width = Math.max(150f, tp.measureText(text) + 48f);
+        float top = (d.showClock || d.showDate) ? 176f : 74f;
+        RectF pill = new RectF(HudLayout.MARGIN + 4f, top, HudLayout.MARGIN + 4f + width, top + 32f);
+        UiTheme.card(canvas, p, pill, 16f, UiTheme.card(night), UiTheme.cardStroke(night));
+        CarState state = d.state;
+        int color = state.online ? UiTheme.good(night) : (state.canRequest ? UiTheme.warn(night) : UiTheme.muted(night));
+        UiTheme.reset(p);
+        p.setColor(color);
+        canvas.drawCircle(pill.left + 18f, pill.centerY(), 4f, p);
+        UiTheme.text(canvas, tp, text, pill.left + 30f, pill.centerY() + 5f, 15f,
+                UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
+    }
+
+    /** Top-right card: weather/scene only, with no signal, Bluetooth or tyre clutter. */
+    private void drawWeatherCard(Canvas canvas, float vw, boolean night) {
         RectF rect = HudLayout.statusRect(vw);
         UiTheme.card(canvas, p, rect, 22f, UiTheme.card(night), UiTheme.cardStroke(night));
-        CarState state = d.state;
-        String status = state.online ? "车况在线 · " + state.count + " 项"
-                : (state.canRequest ? "等待只读授权" : "车况离线");
-        int statusColor = state.online ? UiTheme.good(night) : (state.canRequest ? UiTheme.warn(night) : UiTheme.muted(night));
-        UiTheme.reset(p);
-        p.setColor(statusColor);
-        canvas.drawCircle(rect.left + 24f, rect.top + 34f, 4.5f, p);
-        UiTheme.text(canvas, tp, status, rect.left + 38f, rect.top + 40f, 16f, UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
-        UiTheme.divider(canvas, p, rect.left + 20f, rect.right - 20f, rect.top + 58f, UiTheme.divider(night));
-        UiTheme.dockIcon(canvas, p, 1, rect.left + 24f, rect.top + 82f, 17f, UiTheme.accent(night));
-        UiTheme.text(canvas, tp, d.sceneStatusText(), rect.left + 40f, rect.top + 87f, 15f,
+        float iconX = rect.left + 38f;
+        float iconY = rect.centerY() - 2f;
+        if (d.theme == 2) {
+            drawSnowIcon(canvas, iconX, iconY, 15f, UiTheme.accent(night));
+        } else {
+            drawSunIcon(canvas, iconX, iconY, 14f, d.theme == 1 ? UiTheme.warn(night) : UiTheme.accent(night));
+        }
+        UiTheme.text(canvas, tp, d.weatherTitle(), rect.left + 68f, rect.centerY() - 2f, 20f,
+                UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
+        UiTheme.text(canvas, tp, d.sceneStatusText(), rect.left + 68f, rect.centerY() + 23f, 13.5f,
                 UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
+    }
+
+    private void drawSunIcon(Canvas canvas, float cx, float cy, float radius, int color) {
+        UiTheme.reset(p);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(2.2f);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setColor(color);
+        canvas.drawCircle(cx, cy, radius * 0.55f, p);
+        for (int i = 0; i < 8; i++) {
+            double angle = i * Math.PI / 4.0;
+            float c = (float) Math.cos(angle);
+            float s = (float) Math.sin(angle);
+            canvas.drawLine(cx + c * radius * 0.86f, cy + s * radius * 0.86f,
+                    cx + c * radius * 1.22f, cy + s * radius * 1.22f, p);
+        }
+    }
+
+    private void drawSnowIcon(Canvas canvas, float cx, float cy, float radius, int color) {
+        UiTheme.reset(p);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(2.2f);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setColor(color);
+        for (int i = 0; i < 3; i++) {
+            double angle = i * Math.PI / 3.0;
+            float dx = (float) Math.cos(angle) * radius;
+            float dy = (float) Math.sin(angle) * radius;
+            canvas.drawLine(cx - dx, cy - dy, cx + dx, cy + dy, p);
+        }
+        canvas.drawCircle(cx, cy, 2.2f, p);
     }
 
     private void drawDock(Canvas canvas, float vw, boolean night) {
@@ -301,31 +367,22 @@ final class Hud {
 
     private void drawTyres(Canvas canvas, float vw) {
         boolean night = d.night;
-        RectF card = new RectF(HudLayout.MARGIN, 196f, HudLayout.MARGIN + 348f, 520f);
+        RectF card = new RectF(HudLayout.MARGIN, 196f, HudLayout.MARGIN + 352f, 330f);
         UiTheme.card(canvas, p, card, 24f, UiTheme.card(night), UiTheme.cardStroke(night));
         UiTheme.text(canvas, tp, "胎压监测", card.left + 22f, card.top + 38f, 22f,
                 UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
-        UiTheme.text(canvas, tp, "拖动车辆或轮胎查看", card.left + 22f, card.top + 64f, 14f,
-                UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
-        String[] labels = {"左前", "右前", "左后", "右后"};
-        CarState state = d.state;
-        for (int i = 0; i < 4; i++) {
-            float top = card.top + 84f + i * 54f;
-            UiTheme.text(canvas, tp, labels[i], card.left + 22f, top + 24f, 16f,
-                    UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
-            String value;
-            if (state.hasPressure(i) || state.hasTemperature(i)) {
-                String pressure = state.hasPressure(i) ? String.format(Locale.US, "%.1f bar", state.pressure[i]) : "--";
-                String temp = state.hasTemperature(i) ? String.format(Locale.US, "%.0f°C", state.temperature[i]) : "--";
-                value = pressure + "  ·  " + temp;
-            } else {
-                value = "暂无数据";
-            }
-            UiTheme.text(canvas, tp, value, card.right - 22f, top + 24f, 16f,
-                    state.hasPressure(i) || state.hasTemperature(i) ? UiTheme.ink(night) : UiTheme.muted(night),
-                    UiTheme.medium(), Paint.Align.RIGHT);
-            if (i < 3) UiTheme.divider(canvas, p, card.left + 22f, card.right - 22f, top + 42f, UiTheme.divider(night));
+        String hint;
+        if (!d.showTyreLabels) {
+            hint = "胎压标注已关闭，可在“组件”中重新开启。";
+        } else if (d.state.tyres) {
+            hint = "胎压与胎温已直接标注在对应轮胎位置。";
+        } else {
+            hint = "等待读取胎压；数值将直接显示在轮胎上。";
         }
+        UiTheme.text(canvas, tp, hint, card.left + 22f, card.top + 70f, 14.5f,
+                UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
+        UiTheme.text(canvas, tp, "拖动车辆旋转可查看另一侧轮胎", card.left + 22f, card.top + 98f, 14f,
+                UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
     }
 
     // ---------------------------------------------------------------------
@@ -512,16 +569,16 @@ final class Hud {
 
     private void drawWidgetsTab(Canvas canvas, float vw, boolean night) {
         RectF c = HudLayout.content(vw);
-        String[] labels = {"时钟", "日期", "车况与场景状态", "底部 Dock"};
-        boolean[] values = {d.showClock, d.showDate, d.showStatus, d.showDock};
+        String[] labels = {"时钟", "日期", "车况状态", "右上角天气", "底部 Dock", "胎压标注（显示在轮胎上）"};
+        boolean[] values = {d.showClock, d.showDate, d.showStatus, d.showWeather, d.showDock, d.showTyreLabels};
         for (int i = 0; i < labels.length; i++) {
             RectF row = HudLayout.widgetRow(vw, i);
             UiTheme.text(canvas, tp, labels[i], row.left, row.centerY() + 5f, 16f,
                     UiTheme.ink(night), UiTheme.regular(), Paint.Align.LEFT);
             UiTheme.toggle(canvas, p, HudLayout.widgetSwitch(vw, i), values[i], night);
         }
-        UiTheme.divider(canvas, p, c.left, c.right, c.top + 244f, UiTheme.divider(night));
-        UiTheme.text(canvas, tp, "Dock 排序", c.left, c.top + 264f, 15f,
+        UiTheme.divider(canvas, p, c.left, c.right, c.top + 292f, UiTheme.divider(night));
+        UiTheme.text(canvas, tp, "Dock 排序", c.left, c.top + 312f, 15f,
                 UiTheme.muted(night), UiTheme.medium(), Paint.Align.LEFT);
         for (int i = 0; i < d.dockOrder.length; i++) {
             RectF row = HudLayout.dockOrderRow(vw, i);
@@ -1051,6 +1108,103 @@ final class Hud {
         boolean valid = d.draft != null && d.draft.indexOf(' ') == -1;
         drawPrimaryButton(canvas, Desk.PLATE_SAVE, "完成", valid, night);
         canvas.restore();
+    }
+
+    // ---------------------------------------------------------------------
+    // Per-wheel tyre overlays (small cached textures anchored to wheels)
+    // ---------------------------------------------------------------------
+
+    private void drawTyreOverlays(int width, int height) {
+        if (!d.showTyreLabels || d.tyreLabelCount <= 0) {
+            return;
+        }
+        float scale = HudLayout.scale(width, height);
+        GLES30.glEnable(3042);
+        GLES30.glBlendFunc(1, 771);
+        gl.use();
+        for (int slot = 0; slot < d.tyreLabelCount && slot < 4; slot++) {
+            if (!d.tyreVisible[slot]) continue;
+            int wheel = d.tyreWheel[slot];
+            if (wheel < 0 || wheel > 3) continue;
+            String text = tyreLabelText(wheel);
+            ensureTyreTexture(slot, text, scale);
+            if (tyreTex[slot] == 0) continue;
+            int bw = tyreW[slot];
+            int bh = tyreH[slot];
+            float left = d.tyreX[slot] - bw * 0.5f;
+            float top = d.tyreY[slot] - (bh - 6f * scale);
+            left = Math.max(6f, Math.min(width - bw - 6f, left));
+            top = Math.max(6f, Math.min(height - bh - 6f, top));
+            GLES30.glBindTexture(3553, tyreTex[slot]);
+            GLES30.glUniform4f(gl.u("rect"), left / width, top / height, bw / (float) width, bh / (float) height);
+            gl.scalar("opacity", 1f);
+            GLES30.glDrawArrays(5, 0, 4);
+        }
+        GLES30.glDisable(3042);
+    }
+
+    private String tyreLabelText(int wheel) {
+        String[] names = {"左前", "右前", "左后", "右后"};
+        CarState state = d.state;
+        String value;
+        if (state.hasPressure(wheel)) {
+            value = String.format(Locale.US, "%.1f bar", state.pressure[wheel]);
+            if (state.hasTemperature(wheel)) {
+                value += String.format(Locale.US, " · %.0f°C", state.temperature[wheel]);
+            }
+        } else if (state.hasTemperature(wheel)) {
+            value = String.format(Locale.US, "%.0f°C", state.temperature[wheel]);
+        } else {
+            value = "暂无胎压";
+        }
+        return names[wheel] + "  " + value;
+    }
+
+    private void ensureTyreTexture(int slot, String text, float scale) {
+        String key = text + "|" + Math.round(scale * 100f) + "|" + (d.night ? 1 : 0);
+        if (key.equals(tyreCache[slot]) && tyreTex[slot] != 0) {
+            return;
+        }
+        boolean night = d.night;
+        float textSize = 14.5f * scale;
+        TextPaint measure = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        measure.setTypeface(UiTheme.medium());
+        measure.setTextSize(textSize);
+        float pillH = 34f * scale;
+        float padX = 12f * scale;
+        float maxTextWidth = 260f * scale;
+        String label = text;
+        if (measure.measureText(label) > maxTextWidth) {
+            label = truncate(label, maxTextWidth, textSize, UiTheme.medium());
+        }
+        int bw = (int) Math.ceil(Math.max(126f * scale, measure.measureText(label) + padX * 2f));
+        int bh = (int) Math.ceil(pillH + 24f * scale);
+        Bitmap bitmap = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        Paint bp = new Paint(Paint.ANTI_ALIAS_FLAG);
+        RectF pill = new RectF(0f, 0f, bw, pillH);
+        UiTheme.card(canvas, bp, pill, pillH * 0.5f, UiTheme.cardElevated(night), UiTheme.cardStroke(night));
+        UiTheme.centered(canvas, bp, label, bw * 0.5f, pillH * 0.5f, textSize, UiTheme.ink(night), UiTheme.medium());
+        UiTheme.reset(bp);
+        bp.setStyle(Paint.Style.STROKE);
+        bp.setStrokeWidth(Math.max(1.5f, 1.8f * scale));
+        bp.setStrokeCap(Paint.Cap.ROUND);
+        bp.setColor(blendAlpha(UiTheme.accent(night), 0xCC));
+        float cx = bw * 0.5f;
+        float dotY = bh - 6f * scale;
+        canvas.drawLine(cx, pillH, cx, dotY - 4f * scale, bp);
+        UiTheme.reset(bp);
+        bp.setColor(UiTheme.accent(night));
+        canvas.drawCircle(cx, dotY, 4f * scale, bp);
+        bp.setColor(UiTheme.cardElevated(night));
+        canvas.drawCircle(cx, dotY, 1.6f * scale, bp);
+        if (tyreTex[slot] != 0) {
+            GLES30.glDeleteTextures(1, new int[]{tyreTex[slot]}, 0);
+        }
+        tyreTex[slot] = GL.bitmap(bitmap, false, false);
+        tyreW[slot] = bw;
+        tyreH[slot] = bh;
+        tyreCache[slot] = key;
     }
 
     // ---------------------------------------------------------------------

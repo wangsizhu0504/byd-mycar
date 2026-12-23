@@ -60,6 +60,14 @@
 
 .field private final tp:Landroid/graphics/Paint;
 
+.field private final tyreCache:[Ljava/lang/String;
+
+.field private final tyreH:[I
+
+.field private final tyreTex:[I
+
+.field private final tyreW:[I
+
 .field private viewH:I
 
 .field private viewW:I
@@ -104,7 +112,7 @@
         }
     .end annotation
 
-    .line 66
+    .line 70
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 51
@@ -135,21 +143,43 @@
 
     iput-object v0, p0, Lcom/vino/car3dwall/Hud;->platePreviews:[Landroid/graphics/Bitmap;
 
+    const/4 v0, 0x4
+
+    .line 55
+    new-array v1, v0, [I
+
+    iput-object v1, p0, Lcom/vino/car3dwall/Hud;->tyreTex:[I
+
+    .line 56
+    new-array v1, v0, [I
+
+    iput-object v1, p0, Lcom/vino/car3dwall/Hud;->tyreW:[I
+
+    .line 57
+    new-array v1, v0, [I
+
+    iput-object v1, p0, Lcom/vino/car3dwall/Hud;->tyreH:[I
+
+    .line 58
+    new-array v0, v0, [Ljava/lang/String;
+
+    iput-object v0, p0, Lcom/vino/car3dwall/Hud;->tyreCache:[Ljava/lang/String;
+
     const/4 v0, -0x1
 
-    .line 59
+    .line 63
     iput v0, p0, Lcom/vino/car3dwall/Hud;->mode:I
 
-    .line 60
+    .line 64
     iput v0, p0, Lcom/vino/car3dwall/Hud;->revision:I
 
-    .line 67
+    .line 71
     iput-object p1, p0, Lcom/vino/car3dwall/Hud;->assets:Landroid/content/res/AssetManager;
 
-    .line 68
+    .line 72
     iput-object p2, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
-    .line 69
+    .line 73
     new-instance p2, Lcom/vino/car3dwall/GL$Program;
 
     const-string v0, "hud"
@@ -160,7 +190,7 @@
 
     const/4 p1, 0x0
 
-    .line 70
+    .line 74
     invoke-static {p1}, Lcom/vino/car3dwall/GL;->texture(Z)I
 
     move-result p1
@@ -195,7 +225,7 @@
 
     move/from16 v3, p3
 
-    .line 627
+    .line 684
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v4, v4, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
@@ -204,7 +234,7 @@
 
     goto :goto_0
 
-    .line 628
+    .line 685
     :cond_0
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -212,7 +242,7 @@
 
     iget-object v10, v4, Lcom/vino/car3dwall/Reports;->notices:Lcom/vino/car3dwall/Announcements;
 
-    .line 629
+    .line 686
     iget-object v11, v10, Lcom/vino/car3dwall/Announcements;->active:Lcom/vino/car3dwall/Notice;
 
     if-nez v11, :cond_1
@@ -220,7 +250,7 @@
     :goto_0
     return-void
 
-    .line 631
+    .line 688
     :cond_1
     iget-boolean v4, v0, Lcom/vino/car3dwall/Hud;->viewer:Z
 
@@ -228,21 +258,21 @@
 
     move-result v4
 
-    .line 632
+    .line 689
     iget-boolean v5, v0, Lcom/vino/car3dwall/Hud;->viewer:Z
 
     invoke-virtual {v10, v2, v3, v5}, Lcom/vino/car3dwall/Announcements;->top(IIZ)F
 
     move-result v3
 
-    .line 633
+    .line 690
     invoke-virtual {v10}, Lcom/vino/car3dwall/Announcements;->height()I
 
     move-result v5
 
     int-to-float v12, v5
 
-    .line 634
+    .line 691
     invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
 
     int-to-float v2, v2
@@ -257,18 +287,18 @@
 
     sub-float/2addr v2, v5
 
-    .line 635
+    .line 692
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 636
+    .line 693
     invoke-virtual {v1, v4, v4}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 637
+    .line 694
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v14, v2, Lcom/vino/car3dwall/Desk;->night:Z
 
-    .line 638
+    .line 695
     new-instance v3, Landroid/graphics/RectF;
 
     const/high16 v2, 0x44040000    # 528.0f
@@ -277,7 +307,7 @@
 
     invoke-direct {v3, v15, v15, v2, v12}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 639
+    .line 696
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v14}, Lcom/vino/car3dwall/UiTheme;->cardElevated(Z)I
@@ -292,14 +322,14 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 640
+    .line 697
     invoke-static {v11}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
     invoke-static {v14}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
 
     move-result v7
 
-    .line 641
+    .line 698
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-static {v11}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
@@ -318,7 +348,7 @@
 
     move-result-object v3
 
-    .line 642
+    .line 699
     invoke-static {}, Lcom/vino/car3dwall/UiTheme;->medium()Landroid/graphics/Typeface;
 
     move-result-object v8
@@ -341,16 +371,16 @@
 
     move-object/from16 v1, p1
 
-    .line 641
+    .line 698
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 643
+    .line 700
     invoke-static {v11}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 644
+    .line 701
     sget-object v7, Lcom/vino/car3dwall/Announcements;->CLOSE:Landroid/graphics/RectF;
 
-    .line 645
+    .line 702
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     new-instance v3, Landroid/graphics/RectF;
@@ -375,7 +405,7 @@
 
     invoke-direct {v3, v1, v5, v6, v8}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 646
+    .line 703
     invoke-static {v14}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
 
     move-result v5
@@ -386,36 +416,36 @@
 
     move-object/from16 v1, p1
 
-    .line 645
+    .line 702
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 647
+    .line 704
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 648
+    .line 705
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 649
+    .line 706
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v2, 0x40000000    # 2.0f
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 650
+    .line 707
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 651
+    .line 708
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v14}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
@@ -424,12 +454,12 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 652
+    .line 709
     invoke-virtual {v7}, Landroid/graphics/RectF;->centerX()F
 
     move-result v1
 
-    .line 653
+    .line 710
     invoke-virtual {v7}, Landroid/graphics/RectF;->centerY()F
 
     move-result v2
@@ -444,7 +474,7 @@
 
     add-float/2addr v3, v2
 
-    .line 654
+    .line 711
     iget-object v6, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v2, v5
@@ -461,7 +491,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 655
+    .line 712
     iget-object v6, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v1, v4
@@ -480,20 +510,20 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 658
+    .line 715
     iget-object v2, v10, Lcom/vino/car3dwall/Announcements;->image:Landroid/graphics/Bitmap;
 
     const/4 v3, 0x1
 
     if-eqz v2, :cond_2
 
-    .line 659
+    .line 716
     iget-object v2, v10, Lcom/vino/car3dwall/Announcements;->image:Landroid/graphics/Bitmap;
 
-    .line 660
+    .line 717
     sget-object v4, Lcom/vino/car3dwall/Announcements;->IMAGE:Landroid/graphics/RectF;
 
-    .line 661
+    .line 718
     invoke-virtual {v4}, Landroid/graphics/RectF;->width()F
 
     move-result v5
@@ -522,7 +552,7 @@
 
     move-result v5
 
-    .line 662
+    .line 719
     invoke-virtual {v2}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v6
@@ -531,7 +561,7 @@
 
     mul-float/2addr v6, v5
 
-    .line 663
+    .line 720
     invoke-virtual {v2}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v7
@@ -540,7 +570,7 @@
 
     mul-float/2addr v7, v5
 
-    .line 664
+    .line 721
     new-instance v5, Landroid/graphics/RectF;
 
     invoke-virtual {v4}, Landroid/graphics/RectF;->centerX()F
@@ -559,7 +589,7 @@
 
     sub-float/2addr v9, v7
 
-    .line 665
+    .line 722
     invoke-virtual {v4}, Landroid/graphics/RectF;->centerX()F
 
     move-result v13
@@ -574,19 +604,19 @@
 
     invoke-direct {v5, v8, v9, v13, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 666
+    .line 723
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v4}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 667
+    .line 724
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v4, v3}, Landroid/graphics/Paint;->setFilterBitmap(Z)V
 
     const/4 v4, 0x0
 
-    .line 668
+    .line 725
     iget-object v6, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v2, v4, v5, v6}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
@@ -598,13 +628,13 @@
     :cond_2
     const/16 v2, 0x4c
 
-    .line 673
+    .line 730
     :goto_1
     new-instance v4, Landroid/text/TextPaint;
 
     invoke-direct {v4, v3}, Landroid/text/TextPaint;-><init>(I)V
 
-    .line 674
+    .line 731
     invoke-static {v14}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v5
@@ -613,15 +643,15 @@
 
     const/high16 v7, 0x41880000    # 17.0f
 
-    .line 675
+    .line 732
     invoke-virtual {v4, v7}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 676
+    .line 733
     invoke-static {v11}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
     invoke-static {v11}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 677
+    .line 734
     invoke-virtual/range {p2 .. p2}, Ljava/lang/String;->length()I
 
     move-result v5
@@ -640,7 +670,7 @@
 
     const/high16 v6, 0x3f800000    # 1.0f
 
-    .line 678
+    .line 735
     invoke-virtual {v4, v5, v6}, Landroid/text/StaticLayout$Builder;->setLineSpacing(FF)Landroid/text/StaticLayout$Builder;
 
     move-result-object v4
@@ -655,7 +685,7 @@
 
     float-to-int v5, v12
 
-    .line 679
+    .line 736
     iget-object v8, v11, Lcom/vino/car3dwall/Notice;->label:Ljava/lang/String;
 
     if-nez v8, :cond_3
@@ -672,12 +702,12 @@
 
     sub-int v8, v5, v2
 
-    .line 680
+    .line 737
     invoke-static {v3, v8}, Ljava/lang/Math;->max(II)I
 
     move-result v3
 
-    .line 681
+    .line 738
     invoke-virtual {v4}, Landroid/text/StaticLayout;->getHeight()I
 
     move-result v8
@@ -692,7 +722,7 @@
 
     iput v8, v10, Lcom/vino/car3dwall/Announcements;->maxScroll:F
 
-    .line 682
+    .line 739
     iget v8, v10, Lcom/vino/car3dwall/Announcements;->scroll:F
 
     iget v9, v10, Lcom/vino/car3dwall/Announcements;->maxScroll:F
@@ -703,7 +733,7 @@
 
     iput v8, v10, Lcom/vino/car3dwall/Announcements;->scroll:F
 
-    .line 683
+    .line 740
     invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
 
     int-to-float v2, v2
@@ -714,23 +744,23 @@
 
     const/high16 v9, 0x43fa0000    # 500.0f
 
-    .line 684
+    .line 741
     invoke-virtual {v1, v8, v2, v9, v5}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
 
-    .line 685
+    .line 742
     iget v5, v10, Lcom/vino/car3dwall/Announcements;->scroll:F
 
     sub-float v5, v2, v5
 
     invoke-virtual {v1, v8, v5}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 686
+    .line 743
     invoke-virtual {v4, v1}, Landroid/text/StaticLayout;->draw(Landroid/graphics/Canvas;)V
 
-    .line 687
+    .line 744
     invoke-virtual {v1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 688
+    .line 745
     iget v5, v10, Lcom/vino/car3dwall/Announcements;->maxScroll:F
 
     cmpl-float v5, v5, v15
@@ -741,7 +771,7 @@
 
     int-to-float v5, v5
 
-    .line 689
+    .line 746
     invoke-virtual {v4}, Landroid/text/StaticLayout;->getHeight()I
 
     move-result v4
@@ -764,7 +794,7 @@
 
     sub-float/2addr v3, v4
 
-    .line 690
+    .line 747
     iget v5, v10, Lcom/vino/car3dwall/Announcements;->scroll:F
 
     mul-float/2addr v3, v5
@@ -775,7 +805,7 @@
 
     add-float/2addr v2, v3
 
-    .line 691
+    .line 748
     iget-object v3, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move-object v5, v3
@@ -792,7 +822,7 @@
 
     move-object v2, v5
 
-    .line 692
+    .line 749
     invoke-static {v14}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v5
@@ -801,16 +831,16 @@
 
     const/high16 v4, 0x3fc00000    # 1.5f
 
-    .line 691
+    .line 748
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 694
+    .line 751
     :cond_4
     iget-object v1, v11, Lcom/vino/car3dwall/Notice;->label:Ljava/lang/String;
 
     if-eqz v1, :cond_5
 
-    .line 695
+    .line 752
     new-instance v2, Landroid/graphics/RectF;
 
     const/high16 v1, 0x42940000    # 74.0f
@@ -821,7 +851,7 @@
 
     invoke-direct {v2, v8, v1, v9, v12}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 696
+    .line 753
     iget-object v1, v11, Lcom/vino/car3dwall/Notice;->label:Ljava/lang/String;
 
     const/high16 v3, 0x43b40000    # 360.0f
@@ -840,10 +870,10 @@
 
     move v5, v14
 
-    .line 697
+    .line 754
     invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawPrimaryButton(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;ZZ)V
 
-    .line 699
+    .line 756
     :cond_5
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->restore()V
 
@@ -853,7 +883,7 @@
 .method private drawArrowButton(Landroid/graphics/Canvas;Landroid/graphics/RectF;ZZZ)V
     .locals 13
 
-    .line 537
+    .line 594
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static/range {p5 .. p5}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -870,40 +900,40 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 538
+    .line 595
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 539
+    .line 596
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 540
+    .line 597
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v1, 0x40000000    # 2.0f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 541
+    .line 598
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 542
+    .line 599
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 543
+    .line 600
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     if-eqz p4, :cond_0
@@ -928,12 +958,12 @@
     :goto_0
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 544
+    .line 601
     invoke-virtual {p2}, Landroid/graphics/RectF;->centerX()F
 
     move-result v7
 
-    .line 545
+    .line 602
     invoke-virtual {p2}, Landroid/graphics/RectF;->centerY()F
 
     move-result p2
@@ -954,7 +984,7 @@
 
     sub-float v8, p2, v0
 
-    .line 547
+    .line 604
     iget-object v11, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v6, v10
@@ -975,7 +1005,7 @@
 
     add-float v7, v9, v2
 
-    .line 548
+    .line 605
     iget-object v11, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v6, v9
@@ -999,7 +1029,7 @@
 
     add-float v8, p2, v0
 
-    .line 550
+    .line 607
     iget-object v11, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v6, v10
@@ -1020,7 +1050,7 @@
 
     add-float v7, v9, v2
 
-    .line 551
+    .line 608
     iget-object v11, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v6, v9
@@ -1043,7 +1073,7 @@
 
     return-void
 
-    .line 1098
+    .line 1252
     :cond_0
     invoke-virtual {p3}, Landroid/graphics/RectF;->width()F
 
@@ -1073,21 +1103,21 @@
 
     move-result v0
 
-    .line 1099
+    .line 1253
     invoke-virtual {p3}, Landroid/graphics/RectF;->width()F
 
     move-result v1
 
     div-float/2addr v1, v0
 
-    .line 1100
+    .line 1254
     invoke-virtual {p3}, Landroid/graphics/RectF;->height()F
 
     move-result v2
 
     div-float/2addr v2, v0
 
-    .line 1101
+    .line 1255
     invoke-virtual {p2}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v0
@@ -1100,7 +1130,7 @@
 
     mul-float/2addr v0, v3
 
-    .line 1102
+    .line 1256
     invoke-virtual {p2}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v4
@@ -1111,7 +1141,7 @@
 
     mul-float/2addr v4, v3
 
-    .line 1103
+    .line 1257
     new-instance v3, Landroid/graphics/Rect;
 
     float-to-int v5, v0
@@ -1128,19 +1158,19 @@
 
     invoke-direct {v3, v5, v6, v0, v1}, Landroid/graphics/Rect;-><init>(IIII)V
 
-    .line 1104
+    .line 1258
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 1105
+    .line 1259
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setFilterBitmap(Z)V
 
-    .line 1106
+    .line 1260
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p2, v3, p3, v0}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
@@ -1151,12 +1181,12 @@
 .method private drawCloseIcon(Landroid/graphics/Canvas;FFFZ)V
     .locals 7
 
-    .line 872
+    .line 929
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 873
+    .line 930
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {p5}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -1165,33 +1195,33 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 874
+    .line 931
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p2, p3, p4, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 875
+    .line 932
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 876
+    .line 933
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v1, 0x40000000    # 2.0f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 877
+    .line 934
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 878
+    .line 935
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {p5}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
@@ -1212,14 +1242,14 @@
 
     add-float v4, p3, p4
 
-    .line 880
+    .line 937
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move-object v0, p1
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 881
+    .line 938
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v6, v3
@@ -1242,12 +1272,12 @@
 
     move-object/from16 v9, p2
 
-    .line 970
+    .line 1027
     iget-object v2, v9, Lcom/vino/car3dwall/Paints$Editor;->hsv:[F
 
     const/4 v10, 0x0
 
-    .line 971
+    .line 1028
     aget v3, v2, v10
 
     const/4 v4, 0x3
@@ -1270,12 +1300,12 @@
 
     move-result v18
 
-    .line 972
+    .line 1029
     iget-object v3, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v3}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 973
+    .line 1030
     iget-object v3, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     new-instance v12, Landroid/graphics/LinearGradient;
@@ -1296,7 +1326,7 @@
 
     invoke-virtual {v3, v12}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 974
+    .line 1031
     new-instance v3, Landroid/graphics/RectF;
 
     const/high16 v12, 0x41e00000    # 28.0f
@@ -1315,7 +1345,7 @@
 
     invoke-virtual {v1, v3, v8, v8, v7}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 975
+    .line 1032
     iget-object v3, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     new-instance v14, Landroid/graphics/LinearGradient;
@@ -1338,7 +1368,7 @@
 
     invoke-virtual {v3, v14}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 976
+    .line 1033
     new-instance v3, Landroid/graphics/RectF;
 
     invoke-direct {v3, v12, v4, v13, v6}, Landroid/graphics/RectF;-><init>(FFFF)V
@@ -1347,7 +1377,7 @@
 
     invoke-virtual {v1, v3, v8, v8, v4}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 977
+    .line 1034
     iget-object v3, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     new-instance v14, Landroid/graphics/LinearGradient;
@@ -1370,7 +1400,7 @@
 
     invoke-virtual {v3, v14}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 978
+    .line 1035
     new-instance v3, Landroid/graphics/RectF;
 
     const/high16 v4, 0x43840000    # 264.0f
@@ -1385,14 +1415,14 @@
 
     invoke-virtual {v1, v3, v4, v4, v7}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 979
+    .line 1036
     iget-object v3, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/4 v4, 0x0
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 980
+    .line 1037
     aget v3, v2, v11
 
     const/high16 v4, 0x43c20000    # 388.0f
@@ -1401,7 +1431,7 @@
 
     add-float/2addr v3, v12
 
-    .line 981
+    .line 1038
     aget v5, v2, v5
 
     const/high16 v7, 0x42cc0000    # 102.0f
@@ -1410,7 +1440,7 @@
 
     sub-float/2addr v6, v5
 
-    .line 982
+    .line 1039
     aget v2, v2, v10
 
     mul-float/2addr v2, v4
@@ -1421,35 +1451,35 @@
 
     add-float/2addr v2, v12
 
-    .line 983
+    .line 1040
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v5, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 984
+    .line 1041
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v5, 0x40a00000    # 5.0f
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 985
+    .line 1042
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v5, -0x5a000000
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 986
+    .line 1043
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v5, 0x41000000    # 8.0f
 
     invoke-virtual {v1, v3, v6, v5, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 987
+    .line 1044
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v7, 0x438b0000    # 278.0f
@@ -1458,38 +1488,38 @@
 
     invoke-virtual {v1, v2, v7, v14, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 988
+    .line 1045
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/4 v8, -0x1
 
     invoke-virtual {v4, v8}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 989
+    .line 1046
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v8, 0x40200000    # 2.5f
 
     invoke-virtual {v4, v8}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 990
+    .line 1047
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v3, v6, v5, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 991
+    .line 1048
     iget-object v3, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v2, v7, v14, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 992
+    .line 1049
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v3, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 993
+    .line 1050
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
@@ -1510,7 +1540,7 @@
 
     invoke-static/range {v1 .. v8}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 994
+    .line 1051
     invoke-virtual {v9}, Lcom/vino/car3dwall/Paints$Editor;->hex()Ljava/lang/String;
 
     move-result-object v15
@@ -1526,7 +1556,7 @@
 
     if-ge v7, v1, :cond_3
 
-    .line 996
+    .line 1053
     iget v1, v9, Lcom/vino/car3dwall/Paints$Editor;->cursor:I
 
     if-ne v7, v1, :cond_0
@@ -1538,7 +1568,7 @@
     :cond_0
     move v8, v10
 
-    .line 997
+    .line 1054
     :goto_1
     new-instance v1, Landroid/graphics/RectF;
 
@@ -1558,7 +1588,7 @@
 
     invoke-direct {v1, v5, v3, v4, v2}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 998
+    .line 1055
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     if-eqz v8, :cond_1
@@ -1587,7 +1617,7 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 999
+    .line 1056
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     add-int/lit8 v1, v7, 0x1
@@ -1610,7 +1640,7 @@
 
     if-eqz v8, :cond_2
 
-    .line 1000
+    .line 1057
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->accentInk(Z)I
 
     move-result v6
@@ -1635,7 +1665,7 @@
 
     move-object/from16 v1, p1
 
-    .line 999
+    .line 1056
     invoke-static/range {v1 .. v8}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     move/from16 v7, v16
@@ -1645,19 +1675,19 @@
     :cond_3
     move-object/from16 v1, p1
 
-    .line 1002
+    .line 1059
     new-instance v4, Landroid/graphics/RectF;
 
     const v5, 0x43a68000    # 333.0f
 
     invoke-direct {v4, v5, v3, v13, v2}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 1003
+    .line 1060
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v2}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 1004
+    .line 1061
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     iget-object v3, v9, Lcom/vino/car3dwall/Paints$Editor;->preview:Lcom/vino/car3dwall/Paints$Finish;
@@ -1670,12 +1700,12 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1005
+    .line 1062
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v4, v14, v14, v2}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1006
+    .line 1063
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     if-eqz p3, :cond_4
@@ -1703,7 +1733,7 @@
 
     if-ge v10, v1, :cond_5
 
-    .line 1008
+    .line 1065
     new-instance v3, Landroid/graphics/RectF;
 
     rem-int/lit8 v1, v10, 0x8
@@ -1736,7 +1766,7 @@
 
     invoke-direct {v3, v2, v5, v1, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 1010
+    .line 1067
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -1751,7 +1781,7 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 1011
+    .line 1068
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     add-int/lit8 v9, v10, 0x1
@@ -1770,7 +1800,7 @@
 
     move-result v5
 
-    .line 1012
+    .line 1069
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v7
@@ -1785,7 +1815,7 @@
 
     move-object/from16 v1, p1
 
-    .line 1011
+    .line 1068
     invoke-static/range {v1 .. v8}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     move v10, v9
@@ -1803,15 +1833,15 @@
 
     move/from16 v1, p2
 
-    .line 825
+    .line 882
     invoke-static {v1, v0}, Lcom/vino/car3dwall/HudLayout;->modal(FF)Landroid/graphics/RectF;
 
     move-result-object v1
 
-    .line 826
+    .line 883
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 827
+    .line 884
     iget v2, v1, Landroid/graphics/RectF;->left:F
 
     iget v1, v1, Landroid/graphics/RectF;->top:F
@@ -1820,12 +1850,12 @@
 
     invoke-virtual {v3, v2, v1}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 828
+    .line 885
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v12, v1, Lcom/vino/car3dwall/Desk;->night:Z
 
-    .line 829
+    .line 886
     iget-object v4, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     new-instance v5, Landroid/graphics/RectF;
@@ -1836,7 +1866,7 @@
 
     invoke-direct {v5, v1, v1, v2, v0}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 830
+    .line 887
     invoke-static {v12}, Lcom/vino/car3dwall/UiTheme;->cardElevated(Z)I
 
     move-result v7
@@ -1847,43 +1877,43 @@
 
     const/high16 v6, 0x41d00000    # 26.0f
 
-    .line 829
+    .line 886
     invoke-static/range {v3 .. v8}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 831
+    .line 888
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 832
+    .line 889
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 833
+    .line 890
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v1, 0x40000000    # 2.0f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 834
+    .line 891
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 835
+    .line 892
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 836
+    .line 893
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v12}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
@@ -1894,7 +1924,7 @@
 
     const/high16 v7, 0x42300000    # 44.0f
 
-    .line 837
+    .line 894
     iget-object v8, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v4, 0x42180000    # 38.0f
@@ -1907,7 +1937,7 @@
 
     const/high16 v7, 0x42480000    # 50.0f
 
-    .line 838
+    .line 895
     iget-object v8, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v4, 0x41e00000    # 28.0f
@@ -1918,7 +1948,7 @@
 
     invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 839
+    .line 896
     iget-object v4, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-static {v12}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
@@ -1951,15 +1981,15 @@
 
     move v8, v12
 
-    .line 840
+    .line 897
     invoke-direct/range {v3 .. v8}, Lcom/vino/car3dwall/Hud;->drawCloseIcon(Landroid/graphics/Canvas;FFFZ)V
 
-    .line 841
+    .line 898
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v1, v1, Lcom/vino/car3dwall/Desk;->state:Lcom/vino/car3dwall/CarState;
 
-    .line 842
+    .line 899
     const-string v2, "\u8f66\u51b5\u8ba2\u9605"
 
     const-string v3, "\u6709\u6548\u5b57\u6bb5"
@@ -1972,7 +2002,7 @@
 
     move-result-object v2
 
-    .line 843
+    .line 900
     invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
     invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
@@ -2003,7 +2033,7 @@
 
     move-result-object v13
 
-    .line 844
+    .line 901
     new-instance v5, Landroid/graphics/RectF;
 
     const/high16 v3, 0x43d30000    # 422.0f
@@ -2016,7 +2046,7 @@
 
     invoke-direct {v5, v6, v7, v3, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 845
+    .line 902
     iget-object v4, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v12}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -2050,7 +2080,7 @@
 
     add-float v7, v3, v4
 
-    .line 848
+    .line 905
     iget-object v4, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     aget-object v5, v2, v14
@@ -2073,7 +2103,7 @@
 
     invoke-static/range {v3 .. v11}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 849
+    .line 906
     iget-object v4, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     aget-object v5, v13, v14
@@ -2096,7 +2126,7 @@
 
     if-ge v14, v3, :cond_0
 
-    .line 850
+    .line 907
     iget-object v4, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v3, 0x41c00000    # 24.0f
@@ -2120,11 +2150,11 @@
 
     goto :goto_0
 
-    .line 852
+    .line 909
     :cond_1
     invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 858
+    .line 915
     invoke-static {v12}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
 
     move-result v10
@@ -2151,7 +2181,7 @@
 
     move v8, v12
 
-    .line 859
+    .line 916
     new-instance v5, Landroid/graphics/RectF;
 
     const/high16 v0, 0x43d20000    # 420.0f
@@ -2172,7 +2202,7 @@
 
     invoke-direct/range {v3 .. v8}, Lcom/vino/car3dwall/Hud;->drawPrimaryButton(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;ZZ)V
 
-    .line 861
+    .line 918
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->restore()V
 
     return-void
@@ -2185,19 +2215,19 @@
 
     move/from16 v1, p2
 
-    .line 289
+    .line 355
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v2, v2, Lcom/vino/car3dwall/Desk;->dockOrder:[I
 
     array-length v2, v2
 
-    .line 290
+    .line 356
     invoke-static {v1, v2}, Lcom/vino/car3dwall/HudLayout;->dock(FI)Landroid/graphics/RectF;
 
     move-result-object v5
 
-    .line 291
+    .line 357
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     if-eqz p3, :cond_0
@@ -2212,7 +2242,7 @@
     :goto_0
     move v7, v3
 
-    .line 292
+    .line 358
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->cardStroke(Z)I
 
     move-result v8
@@ -2221,7 +2251,7 @@
 
     move-object/from16 v3, p1
 
-    .line 291
+    .line 357
     invoke-static/range {v3 .. v8}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
     const/4 v3, 0x0
@@ -2229,19 +2259,19 @@
     :goto_1
     if-ge v3, v2, :cond_1
 
-    .line 294
+    .line 360
     invoke-static {v1, v2, v3}, Lcom/vino/car3dwall/HudLayout;->dockItem(FII)Landroid/graphics/RectF;
 
     move-result-object v4
 
-    .line 295
+    .line 361
     iget-object v5, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v5, v5, Lcom/vino/car3dwall/Desk;->dockOrder:[I
 
     aget v11, v5, v3
 
-    .line 296
+    .line 362
     iget-object v10, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v4}, Landroid/graphics/RectF;->centerX()F
@@ -2264,7 +2294,7 @@
 
     invoke-static/range {v9 .. v15}, Lcom/vino/car3dwall/UiTheme;->dockIcon(Landroid/graphics/Canvas;Landroid/graphics/Paint;IFFFI)V
 
-    .line 297
+    .line 363
     iget-object v10, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     sget-object v5, Lcom/vino/car3dwall/Desk;->DOCK_NAMES:[Ljava/lang/String;
@@ -2281,7 +2311,7 @@
 
     sub-float v13, v4, v5
 
-    .line 298
+    .line 364
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v15
@@ -2292,7 +2322,7 @@
 
     const/high16 v14, 0x41480000    # 12.5f
 
-    .line 297
+    .line 363
     invoke-static/range {v9 .. v16}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     add-int/lit8 v3, v3, 0x1
@@ -2306,12 +2336,12 @@
 .method private drawHome(Landroid/graphics/Canvas;F)V
     .locals 11
 
-    .line 237
+    .line 251
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v9, v0, Lcom/vino/car3dwall/Desk;->night:Z
 
-    .line 238
+    .line 252
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v0, v0, Lcom/vino/car3dwall/Desk;->showClock:Z
@@ -2324,25 +2354,25 @@
 
     if-eqz v0, :cond_3
 
-    .line 239
+    .line 253
     :cond_0
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v10
 
-    .line 240
+    .line 254
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v0, v0, Lcom/vino/car3dwall/Desk;->showClock:Z
 
     if-eqz v0, :cond_1
 
-    .line 241
+    .line 255
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     const/16 v1, 0xb
 
-    .line 242
+    .line 256
     invoke-virtual {v10, v1}, Ljava/util/Calendar;->get(I)I
 
     move-result v1
@@ -2365,14 +2395,14 @@
 
     move-result-object v1
 
-    .line 241
+    .line 255
     const-string v2, "%02d:%02d"
 
     invoke-static {v0, v2, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 243
+    .line 257
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
@@ -2395,7 +2425,7 @@
 
     invoke-static/range {v0 .. v8}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 245
+    .line 259
     :cond_1
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -2403,7 +2433,7 @@
 
     if-eqz v0, :cond_3
 
-    .line 246
+    .line 260
     sget-object v0, Ljava/util/Locale;->CHINA:Ljava/util/Locale;
 
     const/4 v1, 0x2
@@ -2420,7 +2450,7 @@
 
     const/4 v2, 0x5
 
-    .line 247
+    .line 261
     invoke-virtual {v10, v2}, Ljava/util/Calendar;->get(I)I
 
     move-result v2
@@ -2443,14 +2473,14 @@
 
     move-result-object v1
 
-    .line 246
+    .line 260
     const-string v2, "%d\u6708%d\u65e5 \u00b7 %s"
 
     invoke-static {v0, v2, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 248
+    .line 262
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
@@ -2469,7 +2499,7 @@
     :goto_0
     move v4, v0
 
-    .line 249
+    .line 263
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v6
@@ -2486,10 +2516,10 @@
 
     move-object v0, p1
 
-    .line 248
+    .line 262
     invoke-static/range {v0 .. v8}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 252
+    .line 266
     :cond_3
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -2497,24 +2527,35 @@
 
     if-eqz v1, :cond_4
 
-    .line 253
-    invoke-direct {p0, p1, p2, v9}, Lcom/vino/car3dwall/Hud;->drawStatusCard(Landroid/graphics/Canvas;FZ)V
+    .line 267
+    invoke-direct {p0, p1, v9}, Lcom/vino/car3dwall/Hud;->drawVehiclePill(Landroid/graphics/Canvas;Z)V
 
-    .line 255
+    .line 269
     :cond_4
+    iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-boolean v1, v1, Lcom/vino/car3dwall/Desk;->showWeather:Z
+
+    if-eqz v1, :cond_5
+
+    .line 270
+    invoke-direct {p0, p1, p2, v9}, Lcom/vino/car3dwall/Hud;->drawWeatherCard(Landroid/graphics/Canvas;FZ)V
+
+    .line 272
+    :cond_5
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v1, v1, Lcom/vino/car3dwall/Desk;->showDock:Z
 
-    if-eqz v1, :cond_5
+    if-eqz v1, :cond_6
 
-    .line 256
+    .line 273
     invoke-direct {p0, p1, p2, v9}, Lcom/vino/car3dwall/Hud;->drawDock(Landroid/graphics/Canvas;FZ)V
 
-    .line 257
+    .line 274
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 258
+    .line 275
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v2
@@ -2531,8 +2572,8 @@
 
     sget-object v8, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 257
-    const-string v2, "\u62d6\u52a8\u8f66\u8f86\u65cb\u8f6c \u00b7 \u8f7b\u89e6\u65f6\u949f\u6216 Dock \u6253\u5f00\u8bbe\u7f6e"
+    .line 274
+    const-string v2, "\u62d6\u52a8\u65cb\u8f6c \u00b7 \u8f7b\u89e6\u65f6\u949f\u6253\u5f00\u8bbe\u7f6e"
 
     const/high16 v3, 0x41e00000    # 28.0f
 
@@ -2546,13 +2587,13 @@
 
     return-void
 
-    .line 260
-    :cond_5
+    .line 277
+    :cond_6
     invoke-static {p2}, Lcom/vino/car3dwall/HudLayout;->fallbackSettings(F)Landroid/graphics/RectF;
 
     move-result-object v2
 
-    .line 261
+    .line 278
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->card(Z)I
@@ -2569,7 +2610,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 262
+    .line 279
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v2}, Landroid/graphics/RectF;->centerX()F
@@ -2600,12 +2641,12 @@
 
     move/from16 v10, p3
 
-    .line 455
+    .line 512
     invoke-static/range {p2 .. p2}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object v11
 
-    .line 456
+    .line 513
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
@@ -2634,7 +2675,7 @@
 
     add-float/2addr v5, v1
 
-    .line 457
+    .line 514
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v7
@@ -2649,10 +2690,10 @@
 
     move-object/from16 v1, p1
 
-    .line 456
+    .line 513
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 458
+    .line 515
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v1, v1, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
@@ -2676,12 +2717,12 @@
 
     move/from16 v13, p2
 
-    .line 460
+    .line 517
     invoke-static {v13, v12}, Lcom/vino/car3dwall/HudLayout;->swatchCell(FI)Landroid/graphics/RectF;
 
     move-result-object v1
 
-    .line 461
+    .line 518
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v2, v2, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
@@ -2701,7 +2742,7 @@
     :cond_0
     const/4 v2, 0x0
 
-    .line 462
+    .line 519
     :goto_1
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -2716,27 +2757,27 @@
     :cond_1
     const/4 v7, 0x0
 
-    .line 463
+    .line 520
     :goto_2
     invoke-virtual {v1}, Landroid/graphics/RectF;->centerX()F
 
     move-result v14
 
-    .line 464
+    .line 521
     invoke-virtual {v1}, Landroid/graphics/RectF;->centerY()F
 
     move-result v15
 
     if-eqz v2, :cond_2
 
-    .line 465
+    .line 522
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v1, v1, Lcom/vino/car3dwall/Desk;->custom:Lcom/vino/car3dwall/Paints$Finish;
 
     if-nez v1, :cond_2
 
-    .line 466
+    .line 523
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     new-instance v3, Landroid/graphics/RectF;
@@ -2753,7 +2794,7 @@
 
     invoke-direct {v3, v4, v5, v6, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 467
+    .line 524
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
 
     move-result v5
@@ -2764,15 +2805,15 @@
 
     move-object/from16 v1, p1
 
-    .line 466
+    .line 523
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 468
+    .line 525
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 469
+    .line 526
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
@@ -2781,14 +2822,14 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 470
+    .line 527
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v2, 0x40200000    # 2.5f
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 471
+    .line 528
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
@@ -2801,7 +2842,7 @@
 
     add-float v4, v14, v7
 
-    .line 472
+    .line 529
     iget-object v6, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v5, v15
@@ -2816,7 +2857,7 @@
 
     add-float v5, v15, v7
 
-    .line 473
+    .line 530
     iget-object v6, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v4, v14
@@ -2827,7 +2868,7 @@
 
     goto/16 :goto_7
 
-    .line 475
+    .line 532
     :cond_2
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -2851,7 +2892,7 @@
 
     if-eqz v7, :cond_4
 
-    .line 477
+    .line 534
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     new-instance v3, Landroid/graphics/RectF;
@@ -2868,7 +2909,7 @@
 
     invoke-direct {v3, v4, v5, v6, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 478
+    .line 535
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
 
     move-result v5
@@ -2879,7 +2920,7 @@
 
     move-object/from16 v1, p1
 
-    .line 477
+    .line 534
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->outline(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FIF)V
 
     goto :goto_4
@@ -2887,13 +2928,13 @@
     :cond_4
     move-object/from16 v1, p1
 
-    .line 480
+    .line 537
     :goto_4
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v2}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 481
+    .line 538
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v3, -0x1000000
@@ -2902,14 +2943,14 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 482
+    .line 539
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v3, 0x41980000    # 19.0f
 
     invoke-virtual {v1, v14, v15, v3, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 483
+    .line 540
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v4, v3
@@ -2948,7 +2989,7 @@
 
     if-eqz v7, :cond_7
 
-    .line 486
+    .line 543
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static/range {v16 .. v16}, Landroid/graphics/Color;->luminance(I)F
@@ -2998,7 +3039,7 @@
 
     move/from16 v13, p2
 
-    .line 490
+    .line 547
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     invoke-virtual {v2}, Lcom/vino/car3dwall/Desk;->customAllowed()Z
@@ -3007,19 +3048,19 @@
 
     if-eqz v2, :cond_9
 
-    .line 491
+    .line 548
     invoke-static {v13}, Lcom/vino/car3dwall/HudLayout;->customPaintButton(F)Landroid/graphics/RectF;
 
     move-result-object v2
 
-    .line 492
+    .line 549
     const-string v3, "\u81ea\u5b9a\u4e49\u8f66\u6f06"
 
     invoke-direct {v0, v1, v2, v3, v10}, Lcom/vino/car3dwall/Hud;->drawSecondaryAction(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;Z)V
 
     goto :goto_8
 
-    .line 494
+    .line 551
     :cond_9
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
@@ -3033,7 +3074,7 @@
 
     add-float/2addr v5, v3
 
-    .line 495
+    .line 552
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v7
@@ -3042,14 +3083,14 @@
 
     move-result-object v8
 
-    .line 494
+    .line 551
     const-string v3, "\u5f53\u524d\u8f66\u578b\u4f7f\u7528\u539f\u5382\u56fa\u5b9a\u8272"
 
     const/high16 v6, 0x41680000    # 14.5f
 
     invoke-static/range {v1 .. v8}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 497
+    .line 554
     :goto_8
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
@@ -3071,7 +3112,7 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->divider(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFI)V
 
-    .line 498
+    .line 555
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v1, v1, Lcom/vino/car3dwall/Desk;->plate:Ljava/lang/String;
@@ -3101,7 +3142,7 @@
     :goto_9
     const-string v1, "\u672a\u8bbe\u7f6e (DiLink)"
 
-    .line 499
+    .line 556
     :goto_a
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
@@ -3125,7 +3166,7 @@
 
     add-float/2addr v5, v1
 
-    .line 500
+    .line 557
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v7
@@ -3140,10 +3181,10 @@
 
     move-object/from16 v1, p1
 
-    .line 499
+    .line 556
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 501
+    .line 558
     invoke-static {v13}, Lcom/vino/car3dwall/HudLayout;->plateEditButton(F)Landroid/graphics/RectF;
 
     move-result-object v2
@@ -3152,7 +3193,7 @@
 
     invoke-direct {v0, v1, v2, v3, v10}, Lcom/vino/car3dwall/Hud;->drawSecondaryAction(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;Z)V
 
-    .line 502
+    .line 559
     invoke-static {v13}, Lcom/vino/car3dwall/HudLayout;->plateClearButton(F)Landroid/graphics/RectF;
 
     move-result-object v2
@@ -3161,7 +3202,7 @@
 
     invoke-direct {v0, v1, v2, v3, v10}, Lcom/vino/car3dwall/Hud;->drawSecondaryAction(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;Z)V
 
-    .line 503
+    .line 560
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     iget v3, v11, Landroid/graphics/RectF;->left:F
@@ -3180,7 +3221,7 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->divider(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFI)V
 
-    .line 504
+    .line 561
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
@@ -3197,7 +3238,7 @@
 
     add-float v5, v1, v3
 
-    .line 505
+    .line 562
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v7
@@ -3208,7 +3249,7 @@
 
     sget-object v9, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 504
+    .line 561
     const-string v3, "\u8f66\u578b \u00b7 "
 
     const/high16 v6, 0x41800000    # 16.0f
@@ -3217,7 +3258,7 @@
 
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 506
+    .line 563
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     sget-object v1, Lcom/vino/car3dwall/Desk;->SCENES:[Ljava/lang/String;
@@ -3236,7 +3277,7 @@
 
     aget-object v3, v3, v4
 
-    .line 507
+    .line 564
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v4, v4, Lcom/vino/car3dwall/Desk;->hd:Z
@@ -3281,7 +3322,7 @@
 
     add-float/2addr v5, v1
 
-    .line 508
+    .line 565
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v7
@@ -3296,10 +3337,10 @@
 
     move-object/from16 v1, p1
 
-    .line 506
+    .line 563
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 509
+    .line 566
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v4, v11, Landroid/graphics/RectF;->left:F
@@ -3310,7 +3351,7 @@
 
     add-float v5, v1, v3
 
-    .line 510
+    .line 567
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v7
@@ -3321,7 +3362,7 @@
 
     sget-object v9, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 509
+    .line 566
     const-string v3, "\u8f7b\u89e6\u8f66\u8eab\u53ef\u65cb\u8f6c\uff0c\u8fdb\u5165\u8f6e\u80ce\u89c6\u89d2\u53ef\u67e5\u770b\u80ce\u538b\u3002"
 
     const/high16 v6, 0x41600000    # 14.0f
@@ -3340,7 +3381,7 @@
 
     move-object/from16 v10, p2
 
-    .line 923
+    .line 980
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v1, v1, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
@@ -3351,7 +3392,7 @@
 
     move v12, v9
 
-    .line 924
+    .line 981
     :goto_0
     sget-object v1, Lcom/vino/car3dwall/PaintMaterial;->PRESETS:[Lcom/vino/car3dwall/PaintMaterial$Preset;
 
@@ -3359,27 +3400,27 @@
 
     if-ge v12, v1, :cond_2
 
-    .line 925
+    .line 982
     sget-object v1, Lcom/vino/car3dwall/PaintMaterial;->PRESETS:[Lcom/vino/car3dwall/PaintMaterial$Preset;
 
     aget-object v7, v1, v12
 
-    .line 926
+    .line 983
     invoke-virtual {v11, v7}, Lcom/vino/car3dwall/PaintMaterial;->matches(Lcom/vino/car3dwall/PaintMaterial$Preset;)Z
 
     move-result v8
 
-    .line 927
+    .line 984
     invoke-static {v12}, Lcom/vino/car3dwall/Paints$Editor;->presetCenter(I)F
 
     move-result v13
 
-    .line 928
+    .line 985
     invoke-static {}, Lcom/vino/car3dwall/Paints$Editor;->presetWidth()F
 
     move-result v1
 
-    .line 929
+    .line 986
     new-instance v3, Landroid/graphics/RectF;
 
     const/high16 v2, 0x3f000000    # 0.5f
@@ -3402,7 +3443,7 @@
 
     invoke-direct {v3, v2, v5, v1, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 930
+    .line 987
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     if-eqz v8, :cond_0
@@ -3429,14 +3470,14 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 931
+    .line 988
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget-object v3, v7, Lcom/vino/car3dwall/PaintMaterial$Preset;->name:Ljava/lang/String;
 
     if-eqz v8, :cond_1
 
-    .line 932
+    .line 989
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->accentInk(Z)I
 
     move-result v1
@@ -3463,7 +3504,7 @@
 
     move v4, v13
 
-    .line 931
+    .line 988
     invoke-static/range {v1 .. v8}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     add-int/lit8 v12, v12, 0x1
@@ -3473,7 +3514,7 @@
     :cond_2
     move v12, v9
 
-    .line 934
+    .line 991
     :goto_3
     sget-object v1, Lcom/vino/car3dwall/PaintMaterial;->CONTROLS:[Lcom/vino/car3dwall/PaintMaterial$Control;
 
@@ -3481,22 +3522,22 @@
 
     if-ge v12, v1, :cond_5
 
-    .line 935
+    .line 992
     sget-object v1, Lcom/vino/car3dwall/PaintMaterial;->CONTROLS:[Lcom/vino/car3dwall/PaintMaterial$Control;
 
     aget-object v13, v1, v12
 
-    .line 936
+    .line 993
     invoke-static {v12}, Lcom/vino/car3dwall/Paints$Editor;->sliderY(I)I
 
     move-result v1
 
-    .line 937
+    .line 994
     invoke-virtual {v11, v13}, Lcom/vino/car3dwall/PaintMaterial;->value(Lcom/vino/car3dwall/PaintMaterial$Control;)I
 
     move-result v14
 
-    .line 938
+    .line 995
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget-object v3, v13, Lcom/vino/car3dwall/PaintMaterial$Control;->label:Ljava/lang/String;
@@ -3507,7 +3548,7 @@
 
     sub-float v5, v15, v1
 
-    .line 939
+    .line 996
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v7
@@ -3524,14 +3565,14 @@
 
     move-object/from16 v1, p1
 
-    .line 938
+    .line 995
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
     const/16 v1, 0x64
 
     if-ne v14, v1, :cond_3
 
-    .line 940
+    .line 997
     const-string v1, "1.00"
 
     goto :goto_4
@@ -3556,10 +3597,10 @@
     :goto_4
     move-object v3, v1
 
-    .line 941
+    .line 998
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 942
+    .line 999
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
 
     move-result v7
@@ -3576,10 +3617,10 @@
 
     move-object/from16 v1, p1
 
-    .line 941
+    .line 998
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 943
+    .line 1000
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget-object v3, v13, Lcom/vino/car3dwall/PaintMaterial$Control;->low:Ljava/lang/String;
@@ -3588,7 +3629,7 @@
 
     add-float v5, v15, v1
 
-    .line 944
+    .line 1001
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v7
@@ -3605,15 +3646,15 @@
 
     move-object/from16 v1, p1
 
-    .line 943
+    .line 1000
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 945
+    .line 1002
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget-object v3, v13, Lcom/vino/car3dwall/PaintMaterial$Control;->high:Ljava/lang/String;
 
-    .line 946
+    .line 1003
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v7
@@ -3626,10 +3667,10 @@
 
     const/high16 v4, 0x43d00000    # 416.0f
 
-    .line 945
+    .line 1002
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 947
+    .line 1004
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     new-instance v3, Landroid/graphics/RectF;
@@ -3658,7 +3699,7 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 948
+    .line 1005
     invoke-virtual {v11, v13}, Lcom/vino/car3dwall/PaintMaterial;->fraction(Lcom/vino/car3dwall/PaintMaterial$Control;)F
 
     move-result v1
@@ -3673,7 +3714,7 @@
 
     if-lez v1, :cond_4
 
-    .line 951
+    .line 1008
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     new-instance v3, Landroid/graphics/RectF;
@@ -3697,13 +3738,13 @@
     :cond_4
     move-object/from16 v1, p1
 
-    .line 953
+    .line 1010
     :goto_5
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v2}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 954
+    .line 1011
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
@@ -3714,12 +3755,12 @@
 
     const/high16 v2, 0x41300000    # 11.0f
 
-    .line 955
+    .line 1012
     iget-object v3, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v13, v15, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 956
+    .line 1013
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->cardElevated(Z)I
@@ -3730,7 +3771,7 @@
 
     const/high16 v2, 0x40c00000    # 6.0f
 
-    .line 957
+    .line 1014
     iget-object v3, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v13, v15, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
@@ -3742,7 +3783,7 @@
     :cond_5
     move-object/from16 v1, p1
 
-    .line 959
+    .line 1016
     new-instance v3, Landroid/graphics/RectF;
 
     const/high16 v2, 0x41e00000    # 28.0f
@@ -3755,7 +3796,7 @@
 
     invoke-direct {v3, v2, v9, v4, v11}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 960
+    .line 1017
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     iget-boolean v4, v10, Lcom/vino/car3dwall/Paints$Editor;->comparing:Z
@@ -3782,7 +3823,7 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 961
+    .line 1018
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget-boolean v1, v10, Lcom/vino/car3dwall/Paints$Editor;->comparing:Z
@@ -3801,7 +3842,7 @@
 
     move-result v4
 
-    .line 962
+    .line 1019
     invoke-virtual {v3}, Landroid/graphics/RectF;->centerY()F
 
     move-result v5
@@ -3834,10 +3875,10 @@
 
     move-object/from16 v1, p1
 
-    .line 961
+    .line 1018
     invoke-static/range {v1 .. v8}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 963
+    .line 1020
     new-instance v3, Landroid/graphics/RectF;
 
     const/high16 v1, 0x437a0000    # 250.0f
@@ -3846,7 +3887,7 @@
 
     invoke-direct {v3, v1, v9, v2, v11}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 964
+    .line 1021
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -3861,7 +3902,7 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 965
+    .line 1022
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-virtual {v3}, Landroid/graphics/RectF;->centerX()F
@@ -3872,7 +3913,7 @@
 
     move-result v5
 
-    .line 966
+    .line 1023
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v7
@@ -3881,7 +3922,7 @@
 
     move-result-object v8
 
-    .line 965
+    .line 1022
     const-string v3, "\u91cd\u7f6e\u6750\u8d28"
 
     const/high16 v6, 0x41700000    # 15.0f
@@ -3894,21 +3935,21 @@
 .method private drawNoticeLayer(Landroid/graphics/Canvas;II)V
     .locals 11
 
-    .line 600
+    .line 657
     iget-boolean v4, p0, Lcom/vino/car3dwall/Hud;->viewer:Z
 
     invoke-static {p2, p3, v4}, Lcom/vino/car3dwall/Desk;->noticeScale(IIZ)F
 
     move-result v4
 
-    .line 601
+    .line 658
     iget-boolean v5, p0, Lcom/vino/car3dwall/Hud;->viewer:Z
 
     invoke-static {p2, p3, v5}, Lcom/vino/car3dwall/Desk;->noticeTop(IIZ)F
 
     move-result v3
 
-    .line 602
+    .line 659
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
     int-to-float v2, p2
@@ -3923,18 +3964,18 @@
 
     sub-float/2addr v2, v5
 
-    .line 603
+    .line 660
     invoke-virtual {p1, v2, v3}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 604
+    .line 661
     invoke-virtual {p1, v4, v4}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 605
+    .line 662
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v10, v2, Lcom/vino/car3dwall/Desk;->night:Z
 
-    .line 606
+    .line 663
     new-instance v3, Landroid/graphics/RectF;
 
     const v2, 0x4413c000    # 591.0f
@@ -3945,7 +3986,7 @@
 
     invoke-direct {v3, v5, v5, v2, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 607
+    .line 664
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->cardElevated(Z)I
@@ -3962,7 +4003,7 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 608
+    .line 665
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
@@ -3985,10 +4026,10 @@
 
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 609
+    .line 666
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 610
+    .line 667
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->warn(Z)I
 
     move-result v7
@@ -3999,7 +4040,7 @@
 
     sget-object v9, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 609
+    .line 666
     const-string v3, "\u4ec5\u9650\u505c\u8f66\u65f6\u4f7f\u7528\uff0c\u9a7e\u9a76\u8fc7\u7a0b\u4e2d\u8bf7\u52ff\u4f7f\u7528"
 
     const/high16 v5, 0x42ac0000    # 86.0f
@@ -4008,10 +4049,10 @@
 
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 611
+    .line 668
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 612
+    .line 669
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v7
@@ -4022,7 +4063,7 @@
 
     sget-object v9, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 611
+    .line 668
     const-string v3, "\u4ec5\u4f9b\u4e2a\u4eba\u4f53\u9a8c\uff0c\u8bf7\u52ff\u5546\u7528\u3002\u8f66\u51b5\u8bf7\u4ee5\u4eea\u8868\u4e3a\u51c6\u3002"
 
     const/high16 v5, 0x42f80000    # 124.0f
@@ -4031,10 +4072,10 @@
 
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 613
+    .line 670
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 614
+    .line 671
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v7
@@ -4045,17 +4086,17 @@
 
     sget-object v9, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 613
+    .line 670
     const-string v3, "\u82e5\u51fa\u73b0\u95ee\u9898\uff0c\u8bf7\u505c\u7528\u672c\u8f6f\u4ef6\u3002"
 
     const/high16 v5, 0x43180000    # 152.0f
 
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 615
+    .line 672
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 616
+    .line 673
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v7
@@ -4066,14 +4107,14 @@
 
     sget-object v9, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 615
+    .line 672
     const-string v3, "\u8f66\u8f86\u6a21\u578b\u6765\u6e90\u516c\u5f00\u7f51\u7edc\uff0c\u5982\u6709\u4fb5\u6743\uff0c\u8bf7\u8054\u7cfb\u5220\u9664"
 
     const/high16 v5, 0x43340000    # 180.0f
 
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 617
+    .line 674
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v5, 0x43480000    # 200.0f
@@ -4088,10 +4129,10 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->divider(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFI)V
 
-    .line 618
+    .line 675
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 619
+    .line 676
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v7
@@ -4102,7 +4143,7 @@
 
     sget-object v9, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 618
+    .line 675
     const-string v3, "\u4ec5\u8bfb\u53d6\u5df2\u6388\u6743\u8f66\u51b5\uff0c\u4e0d\u63a7\u5236\u8f66\u8f86\u3002"
 
     const/high16 v4, 0x42080000    # 34.0f
@@ -4113,10 +4154,10 @@
 
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 620
+    .line 677
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 621
+    .line 678
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v7
@@ -4127,7 +4168,7 @@
 
     sget-object v9, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 620
+    .line 677
     const-string v3, "\u540c\u610f\u540e\u5c06\u8054\u7f51\u83b7\u53d6\u516c\u544a\u5e76\u4e0a\u62a5\u90e8\u5206\u4f7f\u7528\u65e5\u5fd7\uff0c\u8bca\u65ad\u65e5\u5fd7\u9700\u53e6\u884c\u786e\u8ba4\u3002"
 
     const/high16 v5, 0x43760000    # 246.0f
@@ -4136,7 +4177,7 @@
 
     invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 622
+    .line 679
     sget-object v2, Lcom/vino/car3dwall/Desk;->AGREE:Landroid/graphics/RectF;
 
     const-string v3, "\u6211\u540c\u610f"
@@ -4149,7 +4190,7 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawPrimaryButton(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;ZZ)V
 
-    .line 623
+    .line 680
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
     return-void
@@ -4160,32 +4201,32 @@
 
     const/high16 v2, 0x440c0000    # 560.0f
 
-    .line 885
+    .line 942
     invoke-static {p2, v2}, Lcom/vino/car3dwall/HudLayout;->modal(FF)Landroid/graphics/RectF;
 
     move-result-object v3
 
-    .line 886
+    .line 943
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 887
+    .line 944
     iget v4, v3, Landroid/graphics/RectF;->left:F
 
     iget v3, v3, Landroid/graphics/RectF;->top:F
 
     invoke-virtual {p1, v4, v3}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 888
+    .line 945
     iget-object v3, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v10, v3, Lcom/vino/car3dwall/Desk;->night:Z
 
-    .line 889
+    .line 946
     iget-object v3, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v11, v3, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
-    .line 890
+    .line 947
     iget-object v3, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move-object v4, v3
@@ -4198,7 +4239,7 @@
 
     invoke-direct {v3, v5, v5, v6, v2}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 891
+    .line 948
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->cardElevated(Z)I
 
     move-result v5
@@ -4213,10 +4254,10 @@
 
     move-object v1, p1
 
-    .line 890
+    .line 947
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 892
+    .line 949
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-static {v10}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
@@ -4249,12 +4290,12 @@
 
     move v5, v10
 
-    .line 893
+    .line 950
     invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawCloseIcon(Landroid/graphics/Canvas;FFFZ)V
 
     move v9, v5
 
-    .line 894
+    .line 951
     new-instance v2, Landroid/graphics/RectF;
 
     const v0, 0x43b08000    # 353.0f
@@ -4267,7 +4308,7 @@
 
     invoke-direct {v2, v3, v4, v0, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 895
+    .line 952
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -4282,7 +4323,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 896
+    .line 953
     new-instance v2, Landroid/graphics/RectF;
 
     iget-boolean v0, v11, Lcom/vino/car3dwall/Paints$Editor;->night:Z
@@ -4312,7 +4353,7 @@
 
     invoke-direct {v2, v0, v4, v1, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 897
+    .line 954
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->selected(Z)I
@@ -4327,10 +4368,10 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 898
+    .line 955
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 899
+    .line 956
     iget-boolean v0, v11, Lcom/vino/car3dwall/Paints$Editor;->night:Z
 
     if-eqz v0, :cond_2
@@ -4353,7 +4394,7 @@
 
     move-result-object v7
 
-    .line 898
+    .line 955
     const-string v2, "\u767d\u5929"
 
     const/high16 v3, 0x436d0000    # 237.0f
@@ -4366,10 +4407,10 @@
 
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 900
+    .line 957
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 901
+    .line 958
     iget-boolean v0, v11, Lcom/vino/car3dwall/Paints$Editor;->night:Z
 
     if-eqz v0, :cond_3
@@ -4392,7 +4433,7 @@
 
     move-result-object v7
 
-    .line 900
+    .line 957
     const-string v2, "\u591c\u95f4"
 
     const v3, 0x439c8000    # 313.0f
@@ -4405,7 +4446,7 @@
 
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 902
+    .line 959
     new-instance v2, Landroid/graphics/RectF;
 
     const/high16 v0, 0x43d00000    # 416.0f
@@ -4418,7 +4459,7 @@
 
     invoke-direct {v2, v3, v4, v0, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 903
+    .line 960
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -4433,7 +4474,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 904
+    .line 961
     iget-boolean v0, v11, Lcom/vino/car3dwall/Paints$Editor;->material:Z
 
     const/high16 v1, 0x42f60000    # 123.0f
@@ -4462,7 +4503,7 @@
     :goto_3
     move-object v2, v0
 
-    .line 905
+    .line 962
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->selected(Z)I
@@ -4477,10 +4518,10 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 906
+    .line 963
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 907
+    .line 964
     iget-boolean v0, v11, Lcom/vino/car3dwall/Paints$Editor;->material:Z
 
     if-eqz v0, :cond_5
@@ -4503,7 +4544,7 @@
 
     move-result-object v7
 
-    .line 906
+    .line 963
     const-string v2, "\u989c\u8272"
 
     const/high16 v3, 0x42fc0000    # 126.0f
@@ -4516,10 +4557,10 @@
 
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 908
+    .line 965
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 909
+    .line 966
     iget-boolean v0, v11, Lcom/vino/car3dwall/Paints$Editor;->material:Z
 
     if-eqz v0, :cond_6
@@ -4542,7 +4583,7 @@
 
     move-result-object v7
 
-    .line 908
+    .line 965
     const-string v2, "\u6750\u8d28"
 
     const/high16 v3, 0x439f0000    # 318.0f
@@ -4555,21 +4596,21 @@
 
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 910
+    .line 967
     iget-boolean v1, v11, Lcom/vino/car3dwall/Paints$Editor;->material:Z
 
     if-eqz v1, :cond_7
 
-    .line 911
+    .line 968
     invoke-direct {p0, p1, v11, v9}, Lcom/vino/car3dwall/Hud;->drawMaterialEditor(Landroid/graphics/Canvas;Lcom/vino/car3dwall/Paints$Editor;Z)V
 
     goto :goto_6
 
-    .line 913
+    .line 970
     :cond_7
     invoke-direct {p0, p1, v11, v9}, Lcom/vino/car3dwall/Hud;->drawColorEditor(Landroid/graphics/Canvas;Lcom/vino/car3dwall/Paints$Editor;Z)V
 
-    .line 915
+    .line 972
     :goto_6
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
@@ -4587,7 +4628,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 916
+    .line 973
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     sget-object v0, Lcom/vino/car3dwall/Desk;->PAINT_CANCEL:Landroid/graphics/RectF;
@@ -4602,7 +4643,7 @@
 
     move-result v4
 
-    .line 917
+    .line 974
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v6
@@ -4611,7 +4652,7 @@
 
     move-result-object v7
 
-    .line 916
+    .line 973
     const-string v2, "\u53d6\u6d88"
 
     const/high16 v5, 0x41840000    # 16.5f
@@ -4620,7 +4661,7 @@
 
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 918
+    .line 975
     sget-object v2, Lcom/vino/car3dwall/Desk;->PAINT_SAVE:Landroid/graphics/RectF;
 
     const-string v3, "\u4fdd\u5b58\u8f66\u6f06"
@@ -4635,7 +4676,7 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawPrimaryButton(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;ZZ)V
 
-    .line 919
+    .line 976
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
     return-void
@@ -4648,27 +4689,27 @@
 
     move/from16 v2, p2
 
-    .line 1017
+    .line 1074
     invoke-static {v2, v1}, Lcom/vino/car3dwall/HudLayout;->modal(FF)Landroid/graphics/RectF;
 
     move-result-object v2
 
-    .line 1018
+    .line 1075
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 1019
+    .line 1076
     iget v3, v2, Landroid/graphics/RectF;->left:F
 
     iget v2, v2, Landroid/graphics/RectF;->top:F
 
     invoke-virtual {p1, v3, v2}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 1020
+    .line 1077
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v2, v2, Lcom/vino/car3dwall/Desk;->night:Z
 
-    .line 1021
+    .line 1078
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     new-instance v6, Landroid/graphics/RectF;
@@ -4679,7 +4720,7 @@
 
     invoke-direct {v6, v3, v3, v7, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 1022
+    .line 1079
     invoke-static {v2}, Lcom/vino/car3dwall/UiTheme;->cardElevated(Z)I
 
     move-result v8
@@ -4692,10 +4733,10 @@
 
     move-object v4, p1
 
-    .line 1021
+    .line 1078
     invoke-static/range {v4 .. v9}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 1023
+    .line 1080
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-static {v2}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
@@ -4730,12 +4771,12 @@
 
     move-object v1, p1
 
-    .line 1024
+    .line 1081
     invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawCloseIcon(Landroid/graphics/Canvas;FFFZ)V
 
     move v1, v5
 
-    .line 1025
+    .line 1082
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v2, v2, Lcom/vino/car3dwall/Desk;->draft:Ljava/lang/String;
@@ -4763,7 +4804,7 @@
 
     if-ge v12, v4, :cond_5
 
-    .line 1027
+    .line 1084
     new-instance v6, Landroid/graphics/RectF;
 
     int-to-float v4, v12
@@ -4786,7 +4827,7 @@
 
     invoke-direct {v6, v5, v8, v4, v7}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 1028
+    .line 1085
     iget-object v4, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget v4, v4, Lcom/vino/car3dwall/Desk;->cursor:I
@@ -4798,7 +4839,7 @@
     :cond_1
     move v13, v3
 
-    .line 1029
+    .line 1086
     :goto_2
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
@@ -4826,14 +4867,14 @@
 
     invoke-static/range {v4 .. v9}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 1030
+    .line 1087
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v4
 
     if-ge v12, v4, :cond_4
 
-    .line 1031
+    .line 1088
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     add-int/lit8 v4, v12, 0x1
@@ -4852,7 +4893,7 @@
 
     if-eqz v13, :cond_3
 
-    .line 1032
+    .line 1089
     invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->accentInk(Z)I
 
     move-result v6
@@ -4877,7 +4918,7 @@
 
     move-object v4, p1
 
-    .line 1031
+    .line 1088
     invoke-static/range {v4 .. v11}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     :cond_4
@@ -4885,7 +4926,7 @@
 
     goto :goto_1
 
-    .line 1035
+    .line 1092
     :cond_5
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -4895,7 +4936,7 @@
 
     move v10, v3
 
-    .line 1036
+    .line 1093
     :goto_5
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
@@ -4903,10 +4944,10 @@
 
     if-ge v10, v4, :cond_7
 
-    .line 1037
+    .line 1094
     rem-int/lit8 v4, v10, 0x7
 
-    .line 1038
+    .line 1095
     div-int/lit8 v5, v10, 0x7
 
     int-to-float v4, v4
@@ -4941,7 +4982,7 @@
 
     goto :goto_6
 
-    .line 1042
+    .line 1099
     :cond_6
     new-instance v7, Landroid/graphics/RectF;
 
@@ -4951,7 +4992,7 @@
 
     invoke-direct {v7, v4, v5, v8, v6}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 1043
+    .line 1100
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->card(Z)I
@@ -4970,7 +5011,7 @@
 
     invoke-static/range {v4 .. v9}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 1044
+    .line 1101
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     add-int/lit8 v12, v10, 0x1
@@ -4987,7 +5028,7 @@
 
     move-result v8
 
-    .line 1045
+    .line 1102
     invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v10
@@ -5002,19 +5043,19 @@
 
     move-object v4, p1
 
-    .line 1044
+    .line 1101
     invoke-static/range {v4 .. v11}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     move v10, v12
 
     goto :goto_5
 
-    .line 1047
+    .line 1104
     :cond_7
     :goto_6
     sget-object v6, Lcom/vino/car3dwall/Desk;->PLATE_CANCEL:Landroid/graphics/RectF;
 
-    .line 1048
+    .line 1105
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -5029,7 +5070,7 @@
 
     invoke-static/range {v4 .. v9}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 1049
+    .line 1106
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-virtual {v6}, Landroid/graphics/RectF;->centerX()F
@@ -5040,7 +5081,7 @@
 
     move-result v8
 
-    .line 1050
+    .line 1107
     invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v10
@@ -5049,14 +5090,14 @@
 
     move-result-object v11
 
-    .line 1049
+    .line 1106
     const-string v6, "\u53d6\u6d88"
 
     const/high16 v9, 0x41880000    # 17.0f
 
     invoke-static/range {v4 .. v11}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 1051
+    .line 1108
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v2, v2, Lcom/vino/car3dwall/Desk;->draft:Ljava/lang/String;
@@ -5084,7 +5125,7 @@
     :cond_8
     move v4, v3
 
-    .line 1052
+    .line 1109
     :goto_7
     sget-object v2, Lcom/vino/car3dwall/Desk;->PLATE_SAVE:Landroid/graphics/RectF;
 
@@ -5098,7 +5139,7 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawPrimaryButton(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;ZZ)V
 
-    .line 1053
+    .line 1110
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
     return-void
@@ -5107,7 +5148,7 @@
 .method private drawPrimaryButton(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;ZZ)V
     .locals 14
 
-    .line 590
+    .line 647
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     if-eqz p4, :cond_0
@@ -5136,7 +5177,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 591
+    .line 648
     iget-object v7, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-virtual/range {p2 .. p2}, Landroid/graphics/RectF;->centerX()F
@@ -5149,7 +5190,7 @@
 
     if-eqz p4, :cond_1
 
-    .line 592
+    .line 649
     invoke-static/range {p5 .. p5}, Lcom/vino/car3dwall/UiTheme;->accentInk(Z)I
 
     move-result v0
@@ -5174,7 +5215,7 @@
 
     move-object/from16 v8, p3
 
-    .line 591
+    .line 648
     invoke-static/range {v6 .. v13}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     return-void
@@ -5189,27 +5230,27 @@
 
     move/from16 v1, p2
 
-    .line 704
+    .line 761
     invoke-static {v1, v6}, Lcom/vino/car3dwall/HudLayout;->modal(FF)Landroid/graphics/RectF;
 
     move-result-object v1
 
-    .line 705
+    .line 762
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 706
+    .line 763
     iget v2, v1, Landroid/graphics/RectF;->left:F
 
     iget v1, v1, Landroid/graphics/RectF;->top:F
 
     invoke-virtual {p1, v2, v1}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 707
+    .line 764
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v7, v1, Lcom/vino/car3dwall/Desk;->night:Z
 
-    .line 708
+    .line 765
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     new-instance v2, Landroid/graphics/RectF;
@@ -5220,7 +5261,7 @@
 
     invoke-direct {v2, v3, v3, v4, v6}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 709
+    .line 766
     invoke-static {v7}, Lcom/vino/car3dwall/UiTheme;->cardElevated(Z)I
 
     move-result v4
@@ -5231,7 +5272,7 @@
 
     const/high16 v3, 0x41d00000    # 26.0f
 
-    .line 708
+    .line 765
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
     const/high16 v3, 0x42300000    # 44.0f
@@ -5246,19 +5287,19 @@
 
     move v5, v7
 
-    .line 710
+    .line 767
     invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawCloseIcon(Landroid/graphics/Canvas;FFFZ)V
 
     move-object v0, v1
 
     move v8, v5
 
-    .line 711
+    .line 768
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v9, v1, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
-    .line 712
+    .line 769
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v1, v1, Lcom/vino/car3dwall/Desk;->diagnostics:Z
@@ -5273,15 +5314,15 @@
 
     if-eqz v1, :cond_0
 
-    .line 713
+    .line 770
     invoke-direct {p0, p1, v9, v8, v6}, Lcom/vino/car3dwall/Hud;->drawUploadPage(Landroid/graphics/Canvas;Lcom/vino/car3dwall/Reports;ZF)V
 
-    .line 714
+    .line 771
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
     return-void
 
-    .line 721
+    .line 778
     :cond_0
     iget-object v1, v9, Lcom/vino/car3dwall/Reports;->page:Lcom/vino/car3dwall/Reports$Page;
 
@@ -5289,14 +5330,14 @@
 
     move-result v10
 
-    .line 722
+    .line 779
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v1, v1, Lcom/vino/car3dwall/Desk;->diagnostics:Z
 
     xor-int/lit8 v1, v1, 0x1
 
-    .line 723
+    .line 780
     sget-object v2, Lcom/vino/car3dwall/Hud$1;->$SwitchMap$com$vino$car3dwall$Reports$Page:[I
 
     iget-object v3, v9, Lcom/vino/car3dwall/Reports;->page:Lcom/vino/car3dwall/Reports$Page;
@@ -5317,28 +5358,28 @@
 
     packed-switch v2, :pswitch_data_0
 
-    .line 767
+    .line 824
     const-string v2, "\u8bf7\u7a0d\u5019"
 
     goto/16 :goto_4
 
-    .line 764
+    .line 821
     :pswitch_0
     const-string v2, "\u6b63\u5728\u4e0a\u4f20\u2026"
 
     goto/16 :goto_4
 
-    .line 760
+    .line 817
     :pswitch_1
     const-string v2, "\u6b63\u5728\u6574\u7406\u65e5\u5fd7\u2026"
 
     goto/16 :goto_4
 
-    .line 753
+    .line 810
     :pswitch_2
     iget-object v5, v9, Lcom/vino/car3dwall/Reports;->detail:Ljava/lang/String;
 
-    .line 756
+    .line 813
     const-string v2, "\u4e0a\u4f20\u6210\u529f"
 
     const-string v1, "\u8bca\u65ad\u7f16\u53f7"
@@ -5351,7 +5392,7 @@
 
     goto :goto_3
 
-    .line 747
+    .line 804
     :pswitch_3
     iget-object v2, v9, Lcom/vino/car3dwall/Reports;->detail:Ljava/lang/String;
 
@@ -5373,7 +5414,7 @@
 
     goto :goto_2
 
-    .line 743
+    .line 800
     :pswitch_4
     iget-object v2, v9, Lcom/vino/car3dwall/Reports;->detail:Ljava/lang/String;
 
@@ -5392,7 +5433,7 @@
 
     goto :goto_1
 
-    .line 739
+    .line 796
     :pswitch_5
     iget-object v2, v9, Lcom/vino/car3dwall/Reports;->detail:Ljava/lang/String;
 
@@ -5419,7 +5460,7 @@
 
     goto :goto_6
 
-    .line 735
+    .line 792
     :pswitch_6
     iget-object v2, v9, Lcom/vino/car3dwall/Reports;->detail:Ljava/lang/String;
 
@@ -5435,7 +5476,7 @@
 
     move-result-object v2
 
-    .line 737
+    .line 794
     const-string v3, "\u53d1\u73b0\u65b0\u7248\u672c"
 
     const-string v4, "\u524d\u5f80\u4e0b\u8f7d"
@@ -5451,7 +5492,7 @@
 
     goto :goto_6
 
-    .line 730
+    .line 787
     :pswitch_7
     iget-object v2, v9, Lcom/vino/car3dwall/Reports;->detail:Ljava/lang/String;
 
@@ -5467,7 +5508,7 @@
 
     move-result-object v2
 
-    .line 732
+    .line 789
     const-string v3, "\u5df2\u662f\u6700\u65b0\u7248\u672c"
 
     move-object v12, v2
@@ -5478,7 +5519,7 @@
 
     goto :goto_5
 
-    .line 727
+    .line 784
     :pswitch_8
     const-string v2, "\u6b63\u5728\u68c0\u67e5\u66f4\u65b0\u2026"
 
@@ -5493,7 +5534,7 @@
     :goto_6
     if-eqz v1, :cond_5
 
-    .line 771
+    .line 828
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-static {v8}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
@@ -5512,14 +5553,14 @@
 
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 772
+    .line 829
     invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
     if-nez v0, :cond_4
 
-    .line 773
+    .line 830
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-static {v8}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
@@ -5542,7 +5583,7 @@
 
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 775
+    .line 832
     :cond_4
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
@@ -5566,7 +5607,7 @@
 
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 776
+    .line 833
     new-instance v2, Landroid/graphics/RectF;
 
     const v0, 0x43bd8000    # 379.0f
@@ -5579,7 +5620,7 @@
 
     invoke-direct {v2, v3, v4, v0, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 777
+    .line 834
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v8}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -5596,7 +5637,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 778
+    .line 835
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-virtual {v2}, Landroid/graphics/RectF;->centerX()F
@@ -5607,7 +5648,7 @@
 
     move-result v4
 
-    .line 779
+    .line 836
     invoke-static {v8}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
 
     move-result v6
@@ -5616,14 +5657,14 @@
 
     move-result-object v7
 
-    .line 778
+    .line 835
     const-string v2, "\u9879\u76ee\u4e3b\u9875\uff1abyd-mycar"
 
     const/high16 v5, 0x41700000    # 15.0f
 
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 780
+    .line 837
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v4, 0x438a0000    # 276.0f
@@ -5638,10 +5679,10 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->divider(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFI)V
 
-    .line 781
+    .line 838
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 782
+    .line 839
     invoke-static {v8}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v6
@@ -5650,7 +5691,7 @@
 
     move-result-object v7
 
-    .line 781
+    .line 838
     const-string v2, "\u8f66\u8f86\u6a21\u578b\u6765\u6e90\u516c\u5f00\u7f51\u7edc\uff0c\u5982\u6709\u4fb5\u6743\uff0c\u8bf7\u8054\u7cfb\u5220\u9664\u3002"
 
     const/high16 v3, 0x435e0000    # 222.0f
@@ -5663,7 +5704,7 @@
 
     goto/16 :goto_9
 
-    .line 784
+    .line 841
     :cond_5
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
@@ -5685,14 +5726,14 @@
 
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 785
+    .line 842
     invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
     if-nez v0, :cond_6
 
-    .line 786
+    .line 843
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-static {v8}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
@@ -5715,7 +5756,7 @@
 
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 788
+    .line 845
     :cond_6
     invoke-virtual {v13}, Ljava/lang/String;->isEmpty()Z
 
@@ -5723,7 +5764,7 @@
 
     if-nez v0, :cond_9
 
-    .line 789
+    .line 846
     iget-object v0, v9, Lcom/vino/car3dwall/Reports;->page:Lcom/vino/car3dwall/Reports$Page;
 
     invoke-virtual {v0}, Lcom/vino/car3dwall/Reports$Page;->name()Ljava/lang/String;
@@ -5748,10 +5789,10 @@
     :goto_7
     move v5, v0
 
-    .line 790
+    .line 847
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 791
+    .line 848
     invoke-static {v8}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
 
     move-result v6
@@ -5792,14 +5833,14 @@
 
     move-object v0, p1
 
-    .line 790
+    .line 847
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     :cond_9
     :goto_9
     if-eqz v10, :cond_a
 
-    .line 795
+    .line 852
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v2, Lcom/vino/car3dwall/Desk;->UPLOAD_CANCEL:Landroid/graphics/RectF;
@@ -5816,7 +5857,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 796
+    .line 853
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     sget-object v0, Lcom/vino/car3dwall/Desk;->UPLOAD_CANCEL:Landroid/graphics/RectF;
@@ -5831,7 +5872,7 @@
 
     move-result v4
 
-    .line 797
+    .line 854
     invoke-static {v8}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v6
@@ -5840,7 +5881,7 @@
 
     move-result-object v7
 
-    .line 796
+    .line 853
     const-string v2, "\u53d6\u6d88"
 
     const/high16 v5, 0x41880000    # 17.0f
@@ -5849,7 +5890,7 @@
 
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 798
+    .line 855
     sget-object v2, Lcom/vino/car3dwall/Desk;->UPLOAD_SEND:Landroid/graphics/RectF;
 
     const/4 v4, 0x1
@@ -5871,7 +5912,7 @@
 
     move-object v3, v11
 
-    .line 800
+    .line 857
     sget-object v2, Lcom/vino/car3dwall/Desk;->REPORT_DONE:Landroid/graphics/RectF;
 
     const/4 v4, 0x1
@@ -5882,7 +5923,7 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawPrimaryButton(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;ZZ)V
 
-    .line 802
+    .line 859
     :goto_a
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
@@ -5913,12 +5954,12 @@
 
     move/from16 v11, p3
 
-    .line 383
+    .line 440
     invoke-static {v10}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object v12
 
-    .line 384
+    .line 441
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v4, v12, Landroid/graphics/RectF;->left:F
@@ -5929,7 +5970,7 @@
 
     add-float v5, v1, v3
 
-    .line 385
+    .line 442
     invoke-static {v11}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v7
@@ -5940,7 +5981,7 @@
 
     sget-object v9, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 384
+    .line 441
     const-string v3, "\u52a8\u6001\u58c1\u7eb8"
 
     const/high16 v6, 0x41700000    # 15.0f
@@ -5953,7 +5994,7 @@
 
     move v9, v13
 
-    .line 386
+    .line 443
     :goto_0
     sget-object v1, Lcom/vino/car3dwall/Desk;->SCENES:[Ljava/lang/String;
 
@@ -5963,12 +6004,12 @@
 
     if-ge v9, v1, :cond_5
 
-    .line 387
+    .line 444
     invoke-static {v10, v9}, Lcom/vino/car3dwall/HudLayout;->wallpaperCard(FI)Landroid/graphics/RectF;
 
     move-result-object v3
 
-    .line 388
+    .line 445
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget v1, v1, Lcom/vino/car3dwall/Desk;->theme:I
@@ -5980,7 +6021,7 @@
     :cond_0
     move v14, v13
 
-    .line 389
+    .line 446
     :goto_1
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
@@ -5996,12 +6037,12 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 390
+    .line 447
     invoke-direct {v0, v9, v11}, Lcom/vino/car3dwall/Hud;->thumb(IZ)Landroid/graphics/Bitmap;
 
     move-result-object v2
 
-    .line 391
+    .line 448
     new-instance v4, Landroid/graphics/RectF;
 
     iget v5, v3, Landroid/graphics/RectF;->left:F
@@ -6018,38 +6059,38 @@
 
     invoke-direct {v4, v5, v6, v7, v8}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 392
+    .line 449
     invoke-virtual {v1}, Landroid/graphics/Canvas;->save()I
 
-    .line 393
+    .line 450
     new-instance v5, Landroid/graphics/Path;
 
     invoke-direct {v5}, Landroid/graphics/Path;-><init>()V
 
-    .line 394
+    .line 451
     sget-object v6, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
 
     const/high16 v7, 0x41a00000    # 20.0f
 
     invoke-virtual {v5, v3, v7, v7, v6}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
 
-    .line 395
+    .line 452
     invoke-virtual {v1, v5}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
     if-eqz v2, :cond_1
 
-    .line 397
+    .line 454
     invoke-direct {v0, v1, v2, v4}, Lcom/vino/car3dwall/Hud;->drawCenterCrop(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;Landroid/graphics/RectF;)V
 
     goto :goto_2
 
-    .line 399
+    .line 456
     :cond_1
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v2}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 400
+    .line 457
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v11}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -6058,18 +6099,18 @@
 
     invoke-virtual {v2, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 401
+    .line 458
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v4, v2}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 403
+    .line 460
     :goto_2
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v2}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 404
+    .line 461
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     if-eqz v11, :cond_2
@@ -6084,15 +6125,15 @@
     :goto_3
     invoke-virtual {v2, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 405
+    .line 462
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v4, v2}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 406
+    .line 463
     invoke-virtual {v1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 407
+    .line 464
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/4 v5, 0x0
@@ -6105,7 +6146,7 @@
 
     move-object v15, v3
 
-    .line 408
+    .line 465
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     sget-object v1, Lcom/vino/car3dwall/Desk;->SCENES:[Ljava/lang/String;
@@ -6124,7 +6165,7 @@
 
     if-eqz v14, :cond_3
 
-    .line 409
+    .line 466
     invoke-static {v11}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
 
     move-result v1
@@ -6147,12 +6188,12 @@
 
     move-object/from16 v1, p1
 
-    .line 408
+    .line 465
     invoke-static/range {v1 .. v8}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     if-eqz v14, :cond_4
 
-    .line 411
+    .line 468
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v11}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
@@ -6169,12 +6210,12 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->outline(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FIF)V
 
-    .line 412
+    .line 469
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v2}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 413
+    .line 470
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v11}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
@@ -6183,7 +6224,7 @@
 
     invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 414
+    .line 471
     iget v2, v3, Landroid/graphics/RectF;->right:F
 
     const/high16 v4, 0x41880000    # 17.0f
@@ -6200,7 +6241,7 @@
 
     invoke-virtual {v1, v2, v5, v6, v7}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 415
+    .line 472
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     iget v5, v3, Landroid/graphics/RectF;->right:F
@@ -6228,7 +6269,7 @@
     :cond_4
     move-object v3, v15
 
-    .line 417
+    .line 474
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v11}, Lcom/vino/car3dwall/UiTheme;->cardStroke(Z)I
@@ -6248,7 +6289,7 @@
 
     goto/16 :goto_0
 
-    .line 420
+    .line 477
     :cond_5
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
@@ -6260,7 +6301,7 @@
 
     add-float v5, v1, v3
 
-    .line 421
+    .line 478
     invoke-static {v11}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v7
@@ -6271,7 +6312,7 @@
 
     sget-object v9, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 420
+    .line 477
     const-string v3, "\u663c\u591c\u6a21\u5f0f"
 
     const/high16 v6, 0x41700000    # 15.0f
@@ -6282,7 +6323,7 @@
 
     const/high16 v1, 0x43680000    # 232.0f
 
-    .line 422
+    .line 479
     invoke-static {v10, v1}, Lcom/vino/car3dwall/HudLayout;->bottomSeg(FF)Landroid/graphics/RectF;
 
     move-result-object v2
@@ -6301,7 +6342,7 @@
 
     move-object v9, v0
 
-    .line 423
+    .line 480
     iget-object v1, v9, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v3, v12, Landroid/graphics/RectF;->left:F
@@ -6312,7 +6353,7 @@
 
     add-float v4, v0, v2
 
-    .line 424
+    .line 481
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v6
@@ -6323,7 +6364,7 @@
 
     sget-object v8, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 423
+    .line 480
     const-string v2, "\u6e32\u67d3\u753b\u8d28"
 
     const/high16 v5, 0x41700000    # 15.0f
@@ -6334,7 +6375,7 @@
 
     const/high16 v0, 0x43a10000    # 322.0f
 
-    .line 425
+    .line 482
     invoke-static {v10, v0}, Lcom/vino/car3dwall/HudLayout;->bottomSeg(FF)Landroid/graphics/RectF;
 
     move-result-object v2
@@ -6347,7 +6388,7 @@
 
     move-result-object v3
 
-    .line 426
+    .line 483
     iget-object v0, v9, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v0, v0, Lcom/vino/car3dwall/Desk;->hd:Z
@@ -6360,10 +6401,10 @@
 
     move-object v0, v9
 
-    .line 425
+    .line 482
     invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawSegmented(Landroid/graphics/Canvas;Landroid/graphics/RectF;[Ljava/lang/String;IZ)V
 
-    .line 427
+    .line 484
     iget-object v1, v9, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v3, v12, Landroid/graphics/RectF;->left:F
@@ -6374,7 +6415,7 @@
 
     add-float v4, v0, v2
 
-    .line 428
+    .line 485
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v6
@@ -6385,7 +6426,7 @@
 
     sget-object v8, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 427
+    .line 484
     const-string v2, "\u5e73\u8861\u6a21\u5f0f\u7701\u7535\uff1b\u9ad8\u6e05\u6a21\u5f0f\u542f\u7528\u8d85\u91c7\u6837\u3002"
 
     const/high16 v5, 0x41580000    # 13.5f
@@ -6394,12 +6435,12 @@
 
     invoke-static/range {v0 .. v8}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 429
+    .line 486
     invoke-static {v10}, Lcom/vino/car3dwall/HudLayout;->applyWallpaper(F)Landroid/graphics/RectF;
 
     move-result-object v2
 
-    .line 430
+    .line 487
     iget-object v0, v9, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v0, v0, Lcom/vino/car3dwall/Desk;->choose:Ljava/lang/Runnable;
@@ -6408,13 +6449,13 @@
 
     move v13, v14
 
-    .line 431
+    .line 488
     :cond_6
     iget-object v1, v9, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     if-eqz v13, :cond_7
 
-    .line 432
+    .line 489
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
 
     move-result v0
@@ -6435,10 +6476,10 @@
 
     move-object/from16 v0, p1
 
-    .line 431
+    .line 488
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 433
+    .line 490
     iget-object v1, v9, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     if-eqz v13, :cond_8
@@ -6450,7 +6491,7 @@
     :cond_8
     const-string v0, "\u5df2\u4f5c\u4e3a\u52a8\u6001\u58c1\u7eb8\u8fd0\u884c"
 
-    .line 434
+    .line 491
     :goto_7
     invoke-virtual {v2}, Landroid/graphics/RectF;->centerX()F
 
@@ -6462,7 +6503,7 @@
 
     if-eqz v13, :cond_9
 
-    .line 435
+    .line 492
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->accentInk(Z)I
 
     move-result v2
@@ -6487,7 +6528,7 @@
 
     move-object/from16 v0, p1
 
-    .line 433
+    .line 490
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     return-void
@@ -6498,7 +6539,7 @@
 
     move-object/from16 v0, p0
 
-    .line 574
+    .line 631
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static/range {p4 .. p4}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -6517,7 +6558,7 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 575
+    .line 632
     iget-object v8, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v1, v3, Landroid/graphics/RectF;->left:F
@@ -6534,7 +6575,7 @@
 
     add-float v11, v1, v2
 
-    .line 576
+    .line 633
     invoke-static/range {p4 .. p4}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v13
@@ -6551,43 +6592,43 @@
 
     move-object/from16 v9, p3
 
-    .line 575
+    .line 632
     invoke-static/range {v7 .. v15}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 577
+    .line 634
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 578
+    .line 635
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 579
+    .line 636
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v2, 0x40000000    # 2.0f
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 580
+    .line 637
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v4, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v1, v4}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 581
+    .line 638
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v4, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v1, v4}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 582
+    .line 639
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static/range {p4 .. p4}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
@@ -6596,14 +6637,14 @@
 
     invoke-virtual {v1, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 583
+    .line 640
     iget v1, v3, Landroid/graphics/RectF;->right:F
 
     const/high16 v4, 0x41c00000    # 24.0f
 
     sub-float/2addr v1, v4
 
-    .line 584
+    .line 641
     invoke-virtual {v3}, Landroid/graphics/RectF;->centerY()F
 
     move-result v11
@@ -6618,14 +6659,14 @@
 
     add-float v10, v1, v2
 
-    .line 585
+    .line 642
     iget-object v12, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-virtual/range {v7 .. v12}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
     add-float v1, v11, v3
 
-    .line 586
+    .line 643
     iget-object v12, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v7, v10
@@ -6648,7 +6689,7 @@
 .method private drawSecondaryRect(Landroid/graphics/Canvas;FFFFLjava/lang/String;IIZ)V
     .locals 6
 
-    .line 866
+    .line 923
     new-instance v2, Landroid/graphics/RectF;
 
     add-float/2addr p4, p2
@@ -6657,7 +6698,7 @@
 
     invoke-direct {v2, p2, p3, p4, p5}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 867
+    .line 924
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v3, 0x41700000    # 15.0f
@@ -6670,7 +6711,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 868
+    .line 925
     iget-object p2, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     invoke-virtual {v2}, Landroid/graphics/RectF;->centerX()F
@@ -6705,7 +6746,7 @@
 
     move/from16 v8, p4
 
-    .line 439
+    .line 496
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static/range {p5 .. p5}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -6722,7 +6763,7 @@
 
     invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 440
+    .line 497
     invoke-virtual {v3}, Landroid/graphics/RectF;->width()F
 
     move-result v1
@@ -6735,12 +6776,12 @@
 
     if-ltz v8, :cond_0
 
-    .line 441
+    .line 498
     array-length v2, v7
 
     if-ge v8, v2, :cond_0
 
-    .line 442
+    .line 499
     new-instance v11, Landroid/graphics/RectF;
 
     iget v2, v3, Landroid/graphics/RectF;->left:F
@@ -6777,7 +6818,7 @@
 
     invoke-direct {v11, v2, v5, v6, v9}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 444
+    .line 501
     iget-object v10, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static/range {p5 .. p5}, Lcom/vino/car3dwall/UiTheme;->selected(Z)I
@@ -6795,13 +6836,13 @@
     :cond_0
     const/4 v2, 0x0
 
-    .line 446
+    .line 503
     :goto_0
     array-length v4, v7
 
     if-ge v2, v4, :cond_3
 
-    .line 447
+    .line 504
     iget v4, v3, Landroid/graphics/RectF;->left:F
 
     int-to-float v5, v2
@@ -6814,7 +6855,7 @@
 
     add-float v12, v4, v5
 
-    .line 448
+    .line 505
     iget-object v10, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     aget-object v11, v7, v2
@@ -6825,7 +6866,7 @@
 
     if-ne v2, v8, :cond_1
 
-    .line 449
+    .line 506
     invoke-static/range {p5 .. p5}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
 
     move-result v4
@@ -6842,7 +6883,7 @@
 
     if-ne v2, v8, :cond_2
 
-    .line 450
+    .line 507
     invoke-static {}, Lcom/vino/car3dwall/UiTheme;->medium()Landroid/graphics/Typeface;
 
     move-result-object v4
@@ -6861,7 +6902,7 @@
 
     move-object/from16 v9, p1
 
-    .line 448
+    .line 505
     invoke-static/range {v9 .. v16}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     add-int/lit8 v2, v2, 0x1
@@ -6875,17 +6916,17 @@
 .method private drawSettings(Landroid/graphics/Canvas;F)V
     .locals 13
 
-    .line 336
+    .line 393
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v9, v0, Lcom/vino/car3dwall/Desk;->night:Z
 
-    .line 337
+    .line 394
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 338
+    .line 395
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->scrim(Z)I
@@ -6896,7 +6937,7 @@
 
     const/high16 v4, 0x44340000    # 720.0f
 
-    .line 339
+    .line 396
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/4 v1, 0x0
@@ -6911,12 +6952,12 @@
 
     move v10, v3
 
-    .line 340
+    .line 397
     invoke-static {p2}, Lcom/vino/car3dwall/HudLayout;->drawer(F)Landroid/graphics/RectF;
 
     move-result-object v2
 
-    .line 341
+    .line 398
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->cardElevated(Z)I
@@ -6931,7 +6972,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 342
+    .line 399
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v0, v2, Landroid/graphics/RectF;->left:F
@@ -6946,7 +6987,7 @@
 
     add-float v4, v0, v2
 
-    .line 343
+    .line 400
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v6
@@ -6957,7 +6998,7 @@
 
     sget-object v8, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 342
+    .line 399
     const-string v2, "\u58c1\u7eb8\u4e0e\u684c\u9762"
 
     const/high16 v5, 0x41c80000    # 25.0f
@@ -6966,12 +7007,12 @@
 
     invoke-static/range {v0 .. v8}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 344
+    .line 401
     invoke-static {p2}, Lcom/vino/car3dwall/HudLayout;->closeRect(F)Landroid/graphics/RectF;
 
     move-result-object v2
 
-    .line 345
+    .line 402
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->track(Z)I
@@ -6984,33 +7025,33 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 346
+    .line 403
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 347
+    .line 404
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 348
+    .line 405
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     const/high16 v1, 0x40000000    # 2.0f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 349
+    .line 406
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 350
+    .line 407
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
@@ -7019,12 +7060,12 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 351
+    .line 408
     invoke-virtual {v2}, Landroid/graphics/RectF;->centerX()F
 
     move-result v0
 
-    .line 352
+    .line 409
     invoke-virtual {v2}, Landroid/graphics/RectF;->centerY()F
 
     move-result v1
@@ -7041,7 +7082,7 @@
 
     add-float/2addr v4, v1
 
-    .line 353
+    .line 410
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v1, v3
@@ -7052,7 +7093,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 354
+    .line 411
     iget-object v5, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     move v0, v3
@@ -7065,7 +7106,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 355
+    .line 412
     const-string v0, "\u7ec4\u4ef6"
 
     const-string v1, "\u7cfb\u7edf"
@@ -7089,12 +7130,12 @@
 
     if-ge v12, v1, :cond_4
 
-    .line 357
+    .line 414
     invoke-static {p2, v12}, Lcom/vino/car3dwall/HudLayout;->tabRect(FI)Landroid/graphics/RectF;
 
     move-result-object v2
 
-    .line 358
+    .line 415
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget v1, v1, Lcom/vino/car3dwall/Desk;->tab:I
@@ -7111,7 +7152,7 @@
     :goto_1
     if-eqz v6, :cond_1
 
-    .line 360
+    .line 417
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->selected(Z)I
@@ -7126,7 +7167,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 362
+    .line 419
     :cond_1
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
@@ -7144,7 +7185,7 @@
 
     if-eqz v6, :cond_2
 
-    .line 363
+    .line 420
     invoke-static {v9}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
 
     move-result v0
@@ -7179,14 +7220,14 @@
 
     move-object v0, p1
 
-    .line 362
+    .line 419
     invoke-static/range {v0 .. v7}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     add-int/lit8 v12, v12, 0x1
 
     goto :goto_0
 
-    .line 365
+    .line 422
     :cond_4
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -7202,234 +7243,251 @@
 
     if-eq v2, v0, :cond_5
 
-    .line 377
+    .line 434
     invoke-direct {p0, p1, p2, v9}, Lcom/vino/car3dwall/Hud;->drawSceneTab(Landroid/graphics/Canvas;FZ)V
 
     return-void
 
-    .line 373
+    .line 430
     :cond_5
     invoke-direct {p0, p1, p2, v9}, Lcom/vino/car3dwall/Hud;->drawSystemTab(Landroid/graphics/Canvas;FZ)V
 
     return-void
 
-    .line 370
+    .line 427
     :cond_6
     invoke-direct {p0, p1, p2, v9}, Lcom/vino/car3dwall/Hud;->drawWidgetsTab(Landroid/graphics/Canvas;FZ)V
 
     return-void
 
-    .line 367
+    .line 424
     :cond_7
     invoke-direct {p0, p1, p2, v9}, Lcom/vino/car3dwall/Hud;->drawLookTab(Landroid/graphics/Canvas;FZ)V
 
     return-void
 .end method
 
-.method private drawStatusCard(Landroid/graphics/Canvas;FZ)V
-    .locals 16
+.method private drawSnowIcon(Landroid/graphics/Canvas;FFFI)V
+    .locals 9
 
-    move-object/from16 v0, p0
+    .line 340
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    .line 272
-    invoke-static/range {p2 .. p2}, Lcom/vino/car3dwall/HudLayout;->statusRect(F)Landroid/graphics/RectF;
+    invoke-static {v0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    move-result-object v3
+    .line 341
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    .line 273
-    iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
+    sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
-    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->card(Z)I
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    move-result v5
+    .line 342
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->cardStroke(Z)I
+    const v1, 0x400ccccd    # 2.2f
 
-    move-result v6
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    const/high16 v4, 0x41b00000    # 22.0f
+    .line 343
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    move-object/from16 v1, p1
+    sget-object v2, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
-    invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
+    invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 274
-    iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+    .line 344
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    iget-object v1, v1, Lcom/vino/car3dwall/Desk;->state:Lcom/vino/car3dwall/CarState;
+    invoke-virtual {v0, p5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 275
-    invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+    const/4 p5, 0x0
 
-    .line 276
-    invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+    :goto_0
+    const/4 v0, 0x3
 
-    .line 277
-    invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+    if-ge p5, v0, :cond_0
 
-    invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+    int-to-double v2, p5
 
-    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
+    const-wide v4, 0x400921fb54442d18L    # Math.PI
 
-    move-result v1
+    mul-double/2addr v2, v4
 
-    .line 278
-    iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
+    const-wide/high16 v4, 0x4008000000000000L    # 3.0
 
-    invoke-static {v2}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
+    div-double/2addr v2, v4
 
-    .line 279
-    iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
+    .line 347
+    invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
 
-    invoke-virtual {v2, v1}, Landroid/graphics/Paint;->setColor(I)V
+    move-result-wide v4
 
-    .line 280
-    iget v1, v3, Landroid/graphics/RectF;->left:F
+    double-to-float v0, v4
 
-    const/high16 v2, 0x41c00000    # 24.0f
+    mul-float/2addr v0, p4
 
-    add-float/2addr v1, v2
+    .line 348
+    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
 
-    iget v4, v3, Landroid/graphics/RectF;->top:F
+    move-result-wide v2
 
-    const/high16 v5, 0x42080000    # 34.0f
+    double-to-float v2, v2
 
-    add-float/2addr v4, v5
+    mul-float/2addr v2, p4
 
-    const/high16 v5, 0x40900000    # 4.5f
+    sub-float v4, p2, v0
 
-    iget-object v6, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
+    sub-float v5, p3, v2
 
-    move-object/from16 v7, p1
+    add-float v6, p2, v0
 
-    invoke-virtual {v7, v1, v4, v5, v6}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    add-float v7, p3, v2
 
-    .line 281
-    iget-object v8, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
+    .line 349
+    iget-object v8, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    iget v1, v3, Landroid/graphics/RectF;->left:F
+    move-object v3, p1
 
-    const/high16 v4, 0x42180000    # 38.0f
+    invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    add-float v10, v1, v4
+    add-int/lit8 p5, p5, 0x1
 
-    iget v1, v3, Landroid/graphics/RectF;->top:F
+    goto :goto_0
 
-    const/high16 v4, 0x42200000    # 40.0f
+    :cond_0
+    move-object v3, p1
 
-    add-float v11, v1, v4
+    .line 351
+    iget-object p1, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
+    invoke-virtual {v3, p2, p3, v1, p1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    move-result v13
+    return-void
+.end method
 
-    invoke-static {}, Lcom/vino/car3dwall/UiTheme;->medium()Landroid/graphics/Typeface;
+.method private drawSunIcon(Landroid/graphics/Canvas;FFFI)V
+    .locals 10
 
-    move-result-object v14
+    .line 324
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    sget-object v15, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
+    invoke-static {v0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    const-string v9, "\u8f66\u51b5\u79bb\u7ebf"
+    .line 325
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    const/high16 v12, 0x41800000    # 16.0f
+    sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
-    invoke-static/range {v7 .. v15}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 282
-    iget-object v8, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
+    .line 326
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    iget v1, v3, Landroid/graphics/RectF;->left:F
+    const v1, 0x400ccccd    # 2.2f
 
-    const/high16 v5, 0x41a00000    # 20.0f
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    add-float v9, v1, v5
+    .line 327
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    iget v1, v3, Landroid/graphics/RectF;->right:F
+    sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
-    sub-float v10, v1, v5
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    iget v1, v3, Landroid/graphics/RectF;->top:F
+    .line 328
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    const/high16 v5, 0x42680000    # 58.0f
+    invoke-virtual {v0, p5}, Landroid/graphics/Paint;->setColor(I)V
 
-    add-float v11, v1, v5
+    const p5, 0x3f0ccccd    # 0.55f
 
-    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->divider(Z)I
+    mul-float/2addr p5, p4
 
-    move-result v12
+    .line 329
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
-    invoke-static/range {v7 .. v12}, Lcom/vino/car3dwall/UiTheme;->divider(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFI)V
+    invoke-virtual {p1, p2, p3, p5, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 283
-    iget-object v8, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
+    const/4 p5, 0x0
 
-    iget v1, v3, Landroid/graphics/RectF;->left:F
+    :goto_0
+    const/16 v0, 0x8
 
-    add-float v10, v1, v2
+    if-ge p5, v0, :cond_0
 
-    iget v1, v3, Landroid/graphics/RectF;->top:F
+    int-to-double v0, p5
 
-    const/high16 v2, 0x42a40000    # 82.0f
+    const-wide v2, 0x400921fb54442d18L    # Math.PI
 
-    add-float v11, v1, v2
+    mul-double/2addr v0, v2
 
-    const/high16 v12, 0x41880000    # 17.0f
+    const-wide/high16 v2, 0x4010000000000000L    # 4.0
 
-    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
+    div-double/2addr v0, v2
 
-    move-result v13
+    .line 332
+    invoke-static {v0, v1}, Ljava/lang/Math;->cos(D)D
 
-    const/4 v9, 0x1
+    move-result-wide v2
 
-    invoke-static/range {v7 .. v13}, Lcom/vino/car3dwall/UiTheme;->dockIcon(Landroid/graphics/Canvas;Landroid/graphics/Paint;IFFFI)V
+    double-to-float v2, v2
 
-    .line 284
-    iget-object v8, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
+    .line 333
+    invoke-static {v0, v1}, Ljava/lang/Math;->sin(D)D
 
-    iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+    move-result-wide v0
 
-    invoke-virtual {v1}, Lcom/vino/car3dwall/Desk;->sceneStatusText()Ljava/lang/String;
+    double-to-float v0, v0
 
-    move-result-object v9
+    mul-float/2addr v2, p4
 
-    iget v1, v3, Landroid/graphics/RectF;->left:F
+    const v1, 0x3f5c28f6    # 0.86f
 
-    add-float v10, v1, v4
+    mul-float v3, v2, v1
 
-    iget v1, v3, Landroid/graphics/RectF;->top:F
+    add-float v5, p2, v3
 
-    const/high16 v2, 0x42ae0000    # 87.0f
+    mul-float/2addr v0, p4
 
-    add-float v11, v1, v2
+    mul-float/2addr v1, v0
 
-    .line 285
-    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
+    add-float v6, p3, v1
 
-    move-result v13
+    const v1, 0x3f9c28f6    # 1.22f
 
-    invoke-static {}, Lcom/vino/car3dwall/UiTheme;->regular()Landroid/graphics/Typeface;
+    mul-float/2addr v2, v1
 
-    move-result-object v14
+    add-float v7, p2, v2
 
-    sget-object v15, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
+    mul-float/2addr v0, v1
 
-    const/high16 v12, 0x41700000    # 15.0f
+    add-float v8, p3, v0
 
-    .line 284
-    invoke-static/range {v7 .. v15}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+    .line 334
+    iget-object v9, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
+    move-object v4, p1
+
+    invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+
+    add-int/lit8 p5, p5, 0x1
+
+    goto :goto_0
+
+    :cond_0
     return-void
 .end method
 
 .method private drawSystemTab(Landroid/graphics/Canvas;FZ)V
     .locals 13
 
-    .line 556
+    .line 613
     invoke-static {p2}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object v11
 
-    .line 557
+    .line 614
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v4, v11, Landroid/graphics/RectF;->left:F
@@ -7440,7 +7498,7 @@
 
     add-float v5, v1, v3
 
-    .line 558
+    .line 615
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v7
@@ -7451,7 +7509,7 @@
 
     sget-object v9, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 557
+    .line 614
     const-string v3, "\u5e27\u7387\u7b56\u7565"
 
     const/high16 v6, 0x41700000    # 15.0f
@@ -7462,7 +7520,7 @@
 
     const/high16 v1, 0x42080000    # 34.0f
 
-    .line 559
+    .line 616
     invoke-static {p2, v1}, Lcom/vino/car3dwall/HudLayout;->bottomSeg(FF)Landroid/graphics/RectF;
 
     move-result-object v2
@@ -7489,7 +7547,7 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawSegmented(Landroid/graphics/Canvas;Landroid/graphics/RectF;[Ljava/lang/String;IZ)V
 
-    .line 560
+    .line 617
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v3, v11, Landroid/graphics/RectF;->left:F
@@ -7500,7 +7558,7 @@
 
     add-float v4, v0, v2
 
-    .line 561
+    .line 618
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v6
@@ -7511,7 +7569,7 @@
 
     sget-object v8, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 560
+    .line 617
     const-string v2, "\u96e8\u96ea\u7c92\u5b50"
 
     const/high16 v5, 0x41700000    # 15.0f
@@ -7522,7 +7580,7 @@
 
     const/high16 v0, 0x42ec0000    # 118.0f
 
-    .line 562
+    .line 619
     invoke-static {p2, v0}, Lcom/vino/car3dwall/HudLayout;->bottomSeg(FF)Landroid/graphics/RectF;
 
     move-result-object v2
@@ -7551,7 +7609,7 @@
 
     move v12, v5
 
-    .line 563
+    .line 620
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v3, v11, Landroid/graphics/RectF;->left:F
@@ -7562,7 +7620,7 @@
 
     add-float v4, v0, v2
 
-    .line 564
+    .line 621
     invoke-static {v12}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v6
@@ -7573,7 +7631,7 @@
 
     sget-object v8, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 563
+    .line 620
     const-string v2, "\u81ea\u52a8\uff1a\u4ea4\u4e92\u65f6 60fps\uff0c\u9759\u6b62\u65f6 30fps\uff1b\u7c92\u5b50\u6863\u4f4d\u5f71\u54cd GPU \u8d1f\u8f7d\u3002"
 
     const/high16 v5, 0x41500000    # 13.0f
@@ -7582,7 +7640,7 @@
 
     invoke-static/range {v0 .. v8}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 565
+    .line 622
     invoke-static {p2}, Lcom/vino/car3dwall/HudLayout;->updateButton(F)Landroid/graphics/RectF;
 
     move-result-object v1
@@ -7591,7 +7649,7 @@
 
     invoke-direct {p0, p1, v1, v2, v12}, Lcom/vino/car3dwall/Hud;->drawSecondaryAction(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;Z)V
 
-    .line 566
+    .line 623
     invoke-static {p2}, Lcom/vino/car3dwall/HudLayout;->diagnosticsButton(F)Landroid/graphics/RectF;
 
     move-result-object v1
@@ -7600,7 +7658,7 @@
 
     invoke-direct {p0, p1, v1, v2, v12}, Lcom/vino/car3dwall/Hud;->drawSecondaryAction(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;Z)V
 
-    .line 567
+    .line 624
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v3, v11, Landroid/graphics/RectF;->left:F
@@ -7611,7 +7669,7 @@
 
     sub-float v4, v2, v10
 
-    .line 568
+    .line 625
     invoke-static {v12}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v6
@@ -7622,14 +7680,14 @@
 
     sget-object v8, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 567
+    .line 624
     const-string v2, "\u5c0f\u8fea\u684c\u9762 \u00b7 v0.1.6"
 
     const/high16 v5, 0x41600000    # 14.0f
 
     invoke-static/range {v0 .. v8}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 569
+    .line 626
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v3, v11, Landroid/graphics/RectF;->right:F
@@ -7638,7 +7696,7 @@
 
     sub-float v4, v0, v10
 
-    .line 570
+    .line 627
     invoke-static {v12}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v6
@@ -7649,7 +7707,7 @@
 
     sget-object v8, Landroid/graphics/Paint$Align;->RIGHT:Landroid/graphics/Paint$Align;
 
-    .line 569
+    .line 626
     const-string v2, "com.kriszu"
 
     move-object v0, p1
@@ -7659,22 +7717,258 @@
     return-void
 .end method
 
+.method private drawTyreOverlays(II)V
+    .locals 13
+
+    .line 1118
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-boolean v0, v0, Lcom/vino/car3dwall/Desk;->showTyreLabels:Z
+
+    if-eqz v0, :cond_6
+
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget v0, v0, Lcom/vino/car3dwall/Desk;->tyreLabelCount:I
+
+    if-gtz v0, :cond_0
+
+    goto/16 :goto_2
+
+    .line 1121
+    :cond_0
+    invoke-static {p1, p2}, Lcom/vino/car3dwall/HudLayout;->scale(II)F
+
+    move-result v0
+
+    const/16 v1, 0xbe2
+
+    .line 1122
+    invoke-static {v1}, Landroid/opengl/GLES30;->glEnable(I)V
+
+    const/16 v2, 0x303
+
+    const/4 v3, 0x1
+
+    .line 1123
+    invoke-static {v3, v2}, Landroid/opengl/GLES30;->glBlendFunc(II)V
+
+    .line 1124
+    iget-object v2, p0, Lcom/vino/car3dwall/Hud;->gl:Lcom/vino/car3dwall/GL$Program;
+
+    invoke-virtual {v2}, Lcom/vino/car3dwall/GL$Program;->use()V
+
+    const/4 v2, 0x0
+
+    move v3, v2
+
+    .line 1125
+    :goto_0
+    iget-object v4, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget v4, v4, Lcom/vino/car3dwall/Desk;->tyreLabelCount:I
+
+    if-ge v3, v4, :cond_5
+
+    const/4 v4, 0x4
+
+    if-ge v3, v4, :cond_5
+
+    .line 1126
+    iget-object v5, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-object v5, v5, Lcom/vino/car3dwall/Desk;->tyreVisible:[Z
+
+    aget-boolean v5, v5, v3
+
+    if-nez v5, :cond_1
+
+    goto/16 :goto_1
+
+    .line 1127
+    :cond_1
+    iget-object v5, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-object v5, v5, Lcom/vino/car3dwall/Desk;->tyreWheel:[I
+
+    aget v5, v5, v3
+
+    if-ltz v5, :cond_4
+
+    const/4 v6, 0x3
+
+    if-le v5, v6, :cond_2
+
+    goto :goto_1
+
+    .line 1129
+    :cond_2
+    invoke-direct {p0, v5}, Lcom/vino/car3dwall/Hud;->tyreLabelText(I)Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 1130
+    invoke-direct {p0, v3, v5, v0}, Lcom/vino/car3dwall/Hud;->ensureTyreTexture(ILjava/lang/String;F)V
+
+    .line 1131
+    iget-object v5, p0, Lcom/vino/car3dwall/Hud;->tyreTex:[I
+
+    aget v5, v5, v3
+
+    if-nez v5, :cond_3
+
+    goto :goto_1
+
+    .line 1132
+    :cond_3
+    iget-object v5, p0, Lcom/vino/car3dwall/Hud;->tyreW:[I
+
+    aget v5, v5, v3
+
+    .line 1133
+    iget-object v6, p0, Lcom/vino/car3dwall/Hud;->tyreH:[I
+
+    aget v6, v6, v3
+
+    .line 1134
+    iget-object v7, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-object v7, v7, Lcom/vino/car3dwall/Desk;->tyreX:[F
+
+    aget v7, v7, v3
+
+    int-to-float v8, v5
+
+    const/high16 v9, 0x3f000000    # 0.5f
+
+    mul-float/2addr v9, v8
+
+    sub-float/2addr v7, v9
+
+    .line 1135
+    iget-object v9, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-object v9, v9, Lcom/vino/car3dwall/Desk;->tyreY:[F
+
+    aget v9, v9, v3
+
+    int-to-float v10, v6
+
+    const/high16 v11, 0x40c00000    # 6.0f
+
+    mul-float v12, v0, v11
+
+    sub-float v12, v10, v12
+
+    sub-float/2addr v9, v12
+
+    sub-int v5, p1, v5
+
+    int-to-float v5, v5
+
+    sub-float/2addr v5, v11
+
+    .line 1136
+    invoke-static {v5, v7}, Ljava/lang/Math;->min(FF)F
+
+    move-result v5
+
+    invoke-static {v11, v5}, Ljava/lang/Math;->max(FF)F
+
+    move-result v5
+
+    sub-int v6, p2, v6
+
+    int-to-float v6, v6
+
+    sub-float/2addr v6, v11
+
+    .line 1137
+    invoke-static {v6, v9}, Ljava/lang/Math;->min(FF)F
+
+    move-result v6
+
+    invoke-static {v11, v6}, Ljava/lang/Math;->max(FF)F
+
+    move-result v6
+
+    .line 1138
+    iget-object v7, p0, Lcom/vino/car3dwall/Hud;->tyreTex:[I
+
+    aget v7, v7, v3
+
+    const/16 v9, 0xde1
+
+    invoke-static {v9, v7}, Landroid/opengl/GLES30;->glBindTexture(II)V
+
+    .line 1139
+    iget-object v7, p0, Lcom/vino/car3dwall/Hud;->gl:Lcom/vino/car3dwall/GL$Program;
+
+    const-string v9, "rect"
+
+    invoke-virtual {v7, v9}, Lcom/vino/car3dwall/GL$Program;->u(Ljava/lang/String;)I
+
+    move-result v7
+
+    int-to-float v9, p1
+
+    div-float/2addr v5, v9
+
+    int-to-float v11, p2
+
+    div-float/2addr v6, v11
+
+    div-float/2addr v8, v9
+
+    div-float/2addr v10, v11
+
+    invoke-static {v7, v5, v6, v8, v10}, Landroid/opengl/GLES30;->glUniform4f(IFFFF)V
+
+    .line 1140
+    iget-object v5, p0, Lcom/vino/car3dwall/Hud;->gl:Lcom/vino/car3dwall/GL$Program;
+
+    const-string v6, "opacity"
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    invoke-virtual {v5, v6, v7}, Lcom/vino/car3dwall/GL$Program;->scalar(Ljava/lang/String;F)V
+
+    const/4 v5, 0x5
+
+    .line 1141
+    invoke-static {v5, v2, v4}, Landroid/opengl/GLES30;->glDrawArrays(III)V
+
+    :cond_4
+    :goto_1
+    add-int/lit8 v3, v3, 0x1
+
+    goto/16 :goto_0
+
+    .line 1143
+    :cond_5
+    invoke-static {v1}, Landroid/opengl/GLES30;->glDisable(I)V
+
+    :cond_6
+    :goto_2
+    return-void
+.end method
+
 .method private drawTyres(Landroid/graphics/Canvas;F)V
     .locals 17
 
     move-object/from16 v0, p0
 
-    .line 303
+    .line 369
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v1, v1, Lcom/vino/car3dwall/Desk;->night:Z
 
-    .line 304
+    .line 370
     new-instance v4, Landroid/graphics/RectF;
 
-    const/high16 v2, 0x43bc0000    # 376.0f
+    const/high16 v2, 0x43be0000    # 380.0f
 
-    const/high16 v3, 0x44020000    # 520.0f
+    const/high16 v3, 0x43a50000    # 330.0f
 
     const/high16 v5, 0x41e00000    # 28.0f
 
@@ -7682,7 +7976,7 @@
 
     invoke-direct {v4, v5, v6, v2, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 305
+    .line 371
     iget-object v3, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->card(Z)I
@@ -7699,7 +7993,7 @@
 
     invoke-static/range {v2 .. v7}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 306
+    .line 372
     iget-object v9, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v2, v4, Landroid/graphics/RectF;->left:F
@@ -7714,7 +8008,7 @@
 
     add-float v12, v2, v5
 
-    .line 307
+    .line 373
     invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v14
@@ -7725,7 +8019,7 @@
 
     sget-object v16, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 306
+    .line 372
     const-string v10, "\u80ce\u538b\u76d1\u6d4b"
 
     const/high16 v13, 0x41b00000    # 22.0f
@@ -7734,7 +8028,33 @@
 
     invoke-static/range {v8 .. v16}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 308
+    .line 375
+    iget-object v2, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-boolean v2, v2, Lcom/vino/car3dwall/Desk;->showTyreLabels:Z
+
+    if-nez v2, :cond_0
+
+    .line 376
+    const-string v2, "\u80ce\u538b\u6807\u6ce8\u5df2\u5173\u95ed\uff0c\u53ef\u5728\u201c\u7ec4\u4ef6\u201d\u4e2d\u91cd\u65b0\u5f00\u542f\u3002"
+
+    goto :goto_0
+
+    .line 377
+    :cond_0
+    iget-object v2, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-object v2, v2, Lcom/vino/car3dwall/Desk;->state:Lcom/vino/car3dwall/CarState;
+
+    invoke-static {v2}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 380
+    const-string v2, "\u7b49\u5f85\u8bfb\u53d6\u80ce\u538b\uff1b\u6570\u503c\u5c06\u76f4\u63a5\u663e\u793a\u5728\u8f6e\u80ce\u4e0a\u3002"
+
+    :goto_0
+    move-object v10, v2
+
+    .line 382
     iget-object v9, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v2, v4, Landroid/graphics/RectF;->left:F
@@ -7743,11 +8063,11 @@
 
     iget v2, v4, Landroid/graphics/RectF;->top:F
 
-    const/high16 v5, 0x42800000    # 64.0f
+    const/high16 v5, 0x428c0000    # 70.0f
 
     add-float v12, v2, v5
 
-    .line 309
+    .line 383
     invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v14
@@ -7758,278 +8078,44 @@
 
     sget-object v16, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 308
-    const-string v10, "\u62d6\u52a8\u8f66\u8f86\u6216\u8f6e\u80ce\u67e5\u770b"
+    const/high16 v13, 0x41680000    # 14.5f
+
+    move-object/from16 v8, p1
+
+    .line 382
+    invoke-static/range {v8 .. v16}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+
+    .line 384
+    iget-object v9, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
+
+    iget v2, v4, Landroid/graphics/RectF;->left:F
+
+    add-float v11, v2, v3
+
+    iget v2, v4, Landroid/graphics/RectF;->top:F
+
+    const/high16 v3, 0x42c40000    # 98.0f
+
+    add-float v12, v2, v3
+
+    .line 385
+    invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
+
+    move-result v14
+
+    invoke-static {}, Lcom/vino/car3dwall/UiTheme;->regular()Landroid/graphics/Typeface;
+
+    move-result-object v15
+
+    sget-object v16, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
+
+    .line 384
+    const-string v10, "\u62d6\u52a8\u8f66\u8f86\u65cb\u8f6c\u53ef\u67e5\u770b\u53e6\u4e00\u4fa7\u8f6e\u80ce"
 
     const/high16 v13, 0x41600000    # 14.0f
 
     invoke-static/range {v8 .. v16}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 310
-    const-string v2, "\u5de6\u540e"
-
-    const-string v5, "\u53f3\u540e"
-
-    const-string v6, "\u5de6\u524d"
-
-    const-string v7, "\u53f3\u524d"
-
-    filled-new-array {v6, v7, v2, v5}, [Ljava/lang/String;
-
-    move-result-object v2
-
-    .line 311
-    iget-object v5, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
-
-    iget-object v5, v5, Lcom/vino/car3dwall/Desk;->state:Lcom/vino/car3dwall/CarState;
-
-    const/4 v6, 0x0
-
-    :goto_0
-    const/4 v7, 0x4
-
-    if-ge v6, v7, :cond_7
-
-    .line 313
-    iget v7, v4, Landroid/graphics/RectF;->top:F
-
-    const/high16 v8, 0x42a80000    # 84.0f
-
-    add-float/2addr v7, v8
-
-    int-to-float v8, v6
-
-    const/high16 v9, 0x42580000    # 54.0f
-
-    mul-float/2addr v8, v9
-
-    add-float/2addr v7, v8
-
-    .line 314
-    iget-object v9, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
-
-    aget-object v10, v2, v6
-
-    iget v8, v4, Landroid/graphics/RectF;->left:F
-
-    add-float v11, v8, v3
-
-    const/high16 v8, 0x41c00000    # 24.0f
-
-    add-float v12, v7, v8
-
-    .line 315
-    invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
-
-    move-result v14
-
-    invoke-static {}, Lcom/vino/car3dwall/UiTheme;->regular()Landroid/graphics/Typeface;
-
-    move-result-object v15
-
-    sget-object v16, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
-
-    const/high16 v13, 0x41800000    # 16.0f
-
-    move-object/from16 v8, p1
-
-    .line 314
-    invoke-static/range {v8 .. v16}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
-
-    .line 317
-    invoke-virtual {v5, v6}, Lcom/vino/car3dwall/CarState;->hasPressure(I)Z
-
-    move-result v8
-
-    if-nez v8, :cond_1
-
-    invoke-virtual {v5, v6}, Lcom/vino/car3dwall/CarState;->hasTemperature(I)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_0
-
-    goto :goto_2
-
-    .line 322
-    :cond_0
-    const-string v8, "\u6682\u65e0\u6570\u636e"
-
-    :goto_1
-    move-object v10, v8
-
-    goto :goto_4
-
-    .line 318
-    :cond_1
-    :goto_2
-    invoke-virtual {v5, v6}, Lcom/vino/car3dwall/CarState;->hasPressure(I)Z
-
-    move-result v8
-
-    const-string v9, "--"
-
-    if-eqz v8, :cond_2
-
-    sget-object v8, Ljava/util/Locale;->US:Ljava/util/Locale;
-
-    iget-object v10, v5, Lcom/vino/car3dwall/CarState;->pressure:[F
-
-    aget v10, v10, v6
-
-    invoke-static {v10}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
-
-    move-result-object v10
-
-    filled-new-array {v10}, [Ljava/lang/Object;
-
-    move-result-object v10
-
-    const-string v11, "%.1f bar"
-
-    invoke-static {v8, v11, v10}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v8
-
-    goto :goto_3
-
-    :cond_2
-    move-object v8, v9
-
-    .line 319
-    :goto_3
-    invoke-virtual {v5, v6}, Lcom/vino/car3dwall/CarState;->hasTemperature(I)Z
-
-    move-result v10
-
-    if-eqz v10, :cond_3
-
-    sget-object v9, Ljava/util/Locale;->US:Ljava/util/Locale;
-
-    iget-object v10, v5, Lcom/vino/car3dwall/CarState;->temperature:[F
-
-    aget v10, v10, v6
-
-    invoke-static {v10}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
-
-    move-result-object v10
-
-    filled-new-array {v10}, [Ljava/lang/Object;
-
-    move-result-object v10
-
-    const-string v11, "%.0f\u00b0C"
-
-    invoke-static {v9, v11, v10}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v9
-
-    .line 320
-    :cond_3
-    new-instance v10, Ljava/lang/StringBuilder;
-
-    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v8, "  \u00b7  "
-
-    invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v10, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v8
-
-    goto :goto_1
-
-    .line 324
-    :goto_4
-    iget-object v9, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
-
-    iget v8, v4, Landroid/graphics/RectF;->right:F
-
-    sub-float v11, v8, v3
-
-    .line 325
-    invoke-virtual {v5, v6}, Lcom/vino/car3dwall/CarState;->hasPressure(I)Z
-
-    move-result v8
-
-    if-nez v8, :cond_5
-
-    invoke-virtual {v5, v6}, Lcom/vino/car3dwall/CarState;->hasTemperature(I)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_4
-
-    goto :goto_5
-
-    :cond_4
-    invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
-
-    move-result v8
-
-    goto :goto_6
-
-    :cond_5
-    :goto_5
-    invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
-
-    move-result v8
-
-    :goto_6
-    move v14, v8
-
-    .line 326
-    invoke-static {}, Lcom/vino/car3dwall/UiTheme;->medium()Landroid/graphics/Typeface;
-
-    move-result-object v15
-
-    sget-object v16, Landroid/graphics/Paint$Align;->RIGHT:Landroid/graphics/Paint$Align;
-
-    const/high16 v13, 0x41800000    # 16.0f
-
-    move-object/from16 v8, p1
-
-    .line 324
-    invoke-static/range {v8 .. v16}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
-
-    const/4 v8, 0x3
-
-    if-ge v6, v8, :cond_6
-
-    .line 327
-    iget-object v9, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
-
-    iget v8, v4, Landroid/graphics/RectF;->left:F
-
-    add-float v10, v8, v3
-
-    iget v8, v4, Landroid/graphics/RectF;->right:F
-
-    sub-float v11, v8, v3
-
-    const/high16 v8, 0x42280000    # 42.0f
-
-    add-float v12, v7, v8
-
-    invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->divider(Z)I
-
-    move-result v13
-
-    move-object/from16 v8, p1
-
-    invoke-static/range {v8 .. v13}, Lcom/vino/car3dwall/UiTheme;->divider(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFI)V
-
-    :cond_6
-    add-int/lit8 v6, v6, 0x1
-
-    goto/16 :goto_0
-
-    :cond_7
     return-void
 .end method
 
@@ -8038,19 +8124,19 @@
 
     move-object/from16 v0, p0
 
-    .line 806
+    .line 863
     invoke-virtual/range {p2 .. p2}, Lcom/vino/car3dwall/Reports;->preparedArchive()Lcom/vino/car3dwall/Journal$Archive;
 
     move-result-object v1
 
-    .line 807
+    .line 864
     invoke-virtual/range {p2 .. p2}, Lcom/vino/car3dwall/Reports;->prompt()Lcom/vino/car3dwall/UploadConfirmation;
 
     move-result-object v2
 
     iput-object v2, v0, Lcom/vino/car3dwall/Hud;->confirmation:Lcom/vino/car3dwall/UploadConfirmation;
 
-    .line 808
+    .line 865
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     if-nez v1, :cond_0
@@ -8065,7 +8151,7 @@
     :goto_0
     move-object v5, v2
 
-    .line 809
+    .line 866
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v9
@@ -8082,15 +8168,15 @@
 
     move-object/from16 v3, p1
 
-    .line 808
+    .line 865
     invoke-static/range {v3 .. v10}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
     if-eqz v1, :cond_1
 
-    .line 811
+    .line 868
     iget-object v12, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    .line 812
+    .line 869
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v17
@@ -8099,7 +8185,7 @@
 
     move-result-object v18
 
-    .line 811
+    .line 868
     const-string v13, "\u5305\u542b\u8bbe\u5907\u3001\u6027\u80fd\u3001\u6388\u6743\u72b6\u6001\u53ca\u9519\u8bef\u8bb0\u5f55"
 
     const/high16 v14, 0x435e0000    # 222.0f
@@ -8112,7 +8198,7 @@
 
     invoke-static/range {v11 .. v18}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 813
+    .line 870
     iget-object v1, v1, Lcom/vino/car3dwall/Journal$Archive;->gzip:[B
 
     array-length v1, v1
@@ -8121,7 +8207,7 @@
 
     div-int/lit16 v1, v1, 0x400
 
-    .line 814
+    .line 871
     iget-object v12, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -8140,7 +8226,7 @@
 
     move-result-object v13
 
-    .line 815
+    .line 872
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
     move-result v17
@@ -8153,10 +8239,10 @@
 
     const/high16 v16, 0x41700000    # 15.0f
 
-    .line 814
+    .line 871
     invoke-static/range {v11 .. v18}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 817
+    .line 874
     :cond_1
     iget-object v12, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
@@ -8174,7 +8260,7 @@
 
     invoke-static/range {v11 .. v16}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    .line 818
+    .line 875
     iget-object v12, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     sget-object v1, Lcom/vino/car3dwall/Desk;->UPLOAD_CANCEL:Landroid/graphics/RectF;
@@ -8189,7 +8275,7 @@
 
     move-result v15
 
-    .line 819
+    .line 876
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
     move-result v17
@@ -8198,14 +8284,14 @@
 
     move-result-object v18
 
-    .line 818
+    .line 875
     const-string v13, "\u53d6\u6d88"
 
     const/high16 v16, 0x41880000    # 17.0f
 
     invoke-static/range {v11 .. v18}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
 
-    .line 820
+    .line 877
     sget-object v2, Lcom/vino/car3dwall/Desk;->UPLOAD_SEND:Landroid/graphics/RectF;
 
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->confirmation:Lcom/vino/car3dwall/UploadConfirmation;
@@ -8241,32 +8327,393 @@
     return-void
 .end method
 
+.method private drawVehiclePill(Landroid/graphics/Canvas;Z)V
+    .locals 10
+
+    .line 289
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    invoke-virtual {v0}, Lcom/vino/car3dwall/Desk;->vehicleStatusText()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 290
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
+
+    invoke-static {v0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
+
+    .line 291
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
+
+    const/high16 v1, 0x41700000    # 15.0f
+
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
+
+    .line 292
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
+
+    invoke-static {}, Lcom/vino/car3dwall/UiTheme;->medium()Landroid/graphics/Typeface;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
+
+    .line 293
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
+
+    invoke-virtual {v0, v3}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
+
+    move-result v0
+
+    const/high16 v1, 0x42400000    # 48.0f
+
+    add-float/2addr v0, v1
+
+    const/high16 v1, 0x43160000    # 150.0f
+
+    invoke-static {v1, v0}, Ljava/lang/Math;->max(FF)F
+
+    move-result v0
+
+    .line 294
+    iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-boolean v1, v1, Lcom/vino/car3dwall/Desk;->showClock:Z
+
+    if-nez v1, :cond_1
+
+    iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-boolean v1, v1, Lcom/vino/car3dwall/Desk;->showDate:Z
+
+    if-eqz v1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/high16 v1, 0x42940000    # 74.0f
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    const/high16 v1, 0x43300000    # 176.0f
+
+    .line 295
+    :goto_1
+    new-instance v6, Landroid/graphics/RectF;
+
+    const/high16 v2, 0x42000000    # 32.0f
+
+    add-float/2addr v0, v2
+
+    add-float v4, v1, v2
+
+    invoke-direct {v6, v2, v1, v0, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    .line 296
+    iget-object v5, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
+
+    invoke-static {p2}, Lcom/vino/car3dwall/UiTheme;->card(Z)I
+
+    move-result v8
+
+    invoke-static {p2}, Lcom/vino/car3dwall/UiTheme;->cardStroke(Z)I
+
+    move-result v9
+
+    const/high16 v7, 0x41800000    # 16.0f
+
+    move-object v4, p1
+
+    invoke-static/range {v4 .. v9}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
+
+    move-object v1, v4
+
+    .line 297
+    iget-object p1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-object p1, p1, Lcom/vino/car3dwall/Desk;->state:Lcom/vino/car3dwall/CarState;
+
+    .line 298
+    invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {p2}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
+
+    move-result p1
+
+    .line 299
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
+
+    invoke-static {v0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
+
+    .line 300
+    iget-object v0, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
+
+    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColor(I)V
+
+    .line 301
+    iget p1, v6, Landroid/graphics/RectF;->left:F
+
+    const/high16 v0, 0x41900000    # 18.0f
+
+    add-float/2addr p1, v0
+
+    invoke-virtual {v6}, Landroid/graphics/RectF;->centerY()F
+
+    move-result v0
+
+    const/high16 v2, 0x40800000    # 4.0f
+
+    iget-object v4, p0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, p1, v0, v2, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    .line 302
+    iget-object v2, p0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
+
+    iget p1, v6, Landroid/graphics/RectF;->left:F
+
+    const/high16 v0, 0x41f00000    # 30.0f
+
+    add-float v4, p1, v0
+
+    invoke-virtual {v6}, Landroid/graphics/RectF;->centerY()F
+
+    move-result p1
+
+    const/high16 v0, 0x40a00000    # 5.0f
+
+    add-float v5, p1, v0
+
+    .line 303
+    invoke-static {p2}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
+
+    move-result v7
+
+    invoke-static {}, Lcom/vino/car3dwall/UiTheme;->medium()Landroid/graphics/Typeface;
+
+    move-result-object v8
+
+    sget-object v9, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
+
+    const/high16 v6, 0x41700000    # 15.0f
+
+    .line 302
+    invoke-static/range {v1 .. v9}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+
+    return-void
+.end method
+
+.method private drawWeatherCard(Landroid/graphics/Canvas;FZ)V
+    .locals 16
+
+    move-object/from16 v0, p0
+
+    .line 308
+    invoke-static/range {p2 .. p2}, Lcom/vino/car3dwall/HudLayout;->statusRect(F)Landroid/graphics/RectF;
+
+    move-result-object v3
+
+    .line 309
+    iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
+
+    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->card(Z)I
+
+    move-result v5
+
+    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->cardStroke(Z)I
+
+    move-result v6
+
+    const/high16 v4, 0x41b00000    # 22.0f
+
+    move-object/from16 v1, p1
+
+    invoke-static/range {v1 .. v6}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
+
+    move-object v6, v3
+
+    .line 310
+    iget v1, v6, Landroid/graphics/RectF;->left:F
+
+    const/high16 v2, 0x42180000    # 38.0f
+
+    add-float/2addr v2, v1
+
+    .line 311
+    invoke-virtual {v6}, Landroid/graphics/RectF;->centerY()F
+
+    move-result v1
+
+    const/high16 v7, 0x40000000    # 2.0f
+
+    sub-float v3, v1, v7
+
+    .line 312
+    iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget v1, v1, Lcom/vino/car3dwall/Desk;->theme:I
+
+    const/4 v4, 0x2
+
+    if-ne v1, v4, :cond_0
+
+    const/high16 v4, 0x41700000    # 15.0f
+
+    .line 313
+    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
+
+    move-result v5
+
+    move-object/from16 v1, p1
+
+    invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawSnowIcon(Landroid/graphics/Canvas;FFFI)V
+
+    goto :goto_1
+
+    .line 315
+    :cond_0
+    iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget v1, v1, Lcom/vino/car3dwall/Desk;->theme:I
+
+    const/4 v4, 0x1
+
+    if-ne v1, v4, :cond_1
+
+    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->warn(Z)I
+
+    move-result v1
+
+    goto :goto_0
+
+    :cond_1
+    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
+
+    move-result v1
+
+    :goto_0
+    move v5, v1
+
+    const/high16 v4, 0x41600000    # 14.0f
+
+    move-object/from16 v1, p1
+
+    invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawSunIcon(Landroid/graphics/Canvas;FFFI)V
+
+    .line 317
+    :goto_1
+    iget-object v8, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
+
+    iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    invoke-virtual {v1}, Lcom/vino/car3dwall/Desk;->weatherTitle()Ljava/lang/String;
+
+    move-result-object v9
+
+    iget v1, v6, Landroid/graphics/RectF;->left:F
+
+    const/high16 v2, 0x42880000    # 68.0f
+
+    add-float v10, v1, v2
+
+    invoke-virtual {v6}, Landroid/graphics/RectF;->centerY()F
+
+    move-result v1
+
+    sub-float v11, v1, v7
+
+    .line 318
+    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
+
+    move-result v13
+
+    invoke-static {}, Lcom/vino/car3dwall/UiTheme;->medium()Landroid/graphics/Typeface;
+
+    move-result-object v14
+
+    sget-object v15, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
+
+    const/high16 v12, 0x41a00000    # 20.0f
+
+    move-object/from16 v7, p1
+
+    .line 317
+    invoke-static/range {v7 .. v15}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+
+    .line 319
+    iget-object v8, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
+
+    iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    invoke-virtual {v1}, Lcom/vino/car3dwall/Desk;->sceneStatusText()Ljava/lang/String;
+
+    move-result-object v9
+
+    iget v1, v6, Landroid/graphics/RectF;->left:F
+
+    add-float v10, v1, v2
+
+    invoke-virtual {v6}, Landroid/graphics/RectF;->centerY()F
+
+    move-result v1
+
+    const/high16 v2, 0x41b80000    # 23.0f
+
+    add-float v11, v1, v2
+
+    .line 320
+    invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
+
+    move-result v13
+
+    invoke-static {}, Lcom/vino/car3dwall/UiTheme;->regular()Landroid/graphics/Typeface;
+
+    move-result-object v14
+
+    sget-object v15, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
+
+    const/high16 v12, 0x41580000    # 13.5f
+
+    .line 319
+    invoke-static/range {v7 .. v15}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+
+    return-void
+.end method
+
 .method private drawWidgetsTab(Landroid/graphics/Canvas;FZ)V
-    .locals 30
+    .locals 32
 
     move-object/from16 v0, p0
 
     move/from16 v6, p2
 
-    .line 514
+    .line 571
     invoke-static {v6}, Lcom/vino/car3dwall/HudLayout;->content(F)Landroid/graphics/RectF;
 
     move-result-object v1
 
-    .line 515
-    const-string v2, "\u8f66\u51b5\u4e0e\u573a\u666f\u72b6\u6001"
+    .line 572
+    const-string v11, "\u5e95\u90e8 Dock"
 
-    const-string v3, "\u5e95\u90e8 Dock"
+    const-string v12, "\u80ce\u538b\u6807\u6ce8\uff08\u663e\u793a\u5728\u8f6e\u80ce\u4e0a\uff09"
 
-    const-string v4, "\u65f6\u949f"
+    const-string v7, "\u65f6\u949f"
 
-    const-string v5, "\u65e5\u671f"
+    const-string v8, "\u65e5\u671f"
 
-    filled-new-array {v4, v5, v2, v3}, [Ljava/lang/String;
+    const-string v9, "\u8f66\u51b5\u72b6\u6001"
+
+    const-string v10, "\u53f3\u4e0a\u89d2\u5929\u6c14"
+
+    filled-new-array/range {v7 .. v12}, [Ljava/lang/String;
 
     move-result-object v2
 
-    .line 516
+    .line 573
     iget-object v3, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v3, v3, Lcom/vino/car3dwall/Desk;->showClock:Z
@@ -8281,94 +8728,112 @@
 
     iget-object v7, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
-    iget-boolean v7, v7, Lcom/vino/car3dwall/Desk;->showDock:Z
+    iget-boolean v7, v7, Lcom/vino/car3dwall/Desk;->showWeather:Z
 
-    const/4 v8, 0x4
+    iget-object v8, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
-    new-array v9, v8, [Z
+    iget-boolean v8, v8, Lcom/vino/car3dwall/Desk;->showDock:Z
 
-    const/4 v10, 0x0
+    iget-object v9, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
-    aput-boolean v3, v9, v10
+    iget-boolean v9, v9, Lcom/vino/car3dwall/Desk;->showTyreLabels:Z
 
-    const/4 v11, 0x1
+    const/4 v10, 0x6
 
-    aput-boolean v4, v9, v11
+    new-array v11, v10, [Z
+
+    const/4 v12, 0x0
+
+    aput-boolean v3, v11, v12
+
+    const/4 v13, 0x1
+
+    aput-boolean v4, v11, v13
 
     const/4 v3, 0x2
 
-    aput-boolean v5, v9, v3
+    aput-boolean v5, v11, v3
 
     const/4 v3, 0x3
 
-    aput-boolean v7, v9, v3
+    aput-boolean v7, v11, v3
 
-    move v3, v10
+    const/4 v3, 0x4
+
+    aput-boolean v8, v11, v3
+
+    const/4 v3, 0x5
+
+    aput-boolean v9, v11, v3
+
+    move v3, v12
 
     :goto_0
     const/high16 v7, 0x40a00000    # 5.0f
 
-    if-ge v3, v8, :cond_0
+    if-ge v3, v10, :cond_0
 
-    .line 518
+    .line 575
     invoke-static {v6, v3}, Lcom/vino/car3dwall/HudLayout;->widgetRow(FI)Landroid/graphics/RectF;
 
     move-result-object v4
 
-    .line 519
-    iget-object v13, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
+    .line 576
+    iget-object v15, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    aget-object v14, v2, v3
+    aget-object v16, v2, v3
 
-    iget v15, v4, Landroid/graphics/RectF;->left:F
+    iget v5, v4, Landroid/graphics/RectF;->left:F
 
     invoke-virtual {v4}, Landroid/graphics/RectF;->centerY()F
 
     move-result v4
 
-    add-float v16, v4, v7
+    add-float v18, v4, v7
 
-    .line 520
+    .line 577
     invoke-static/range {p3 .. p3}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
-    move-result v18
+    move-result v20
 
     invoke-static {}, Lcom/vino/car3dwall/UiTheme;->regular()Landroid/graphics/Typeface;
 
-    move-result-object v19
+    move-result-object v21
 
-    sget-object v20, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
+    sget-object v22, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    const/high16 v17, 0x41800000    # 16.0f
+    const/high16 v19, 0x41800000    # 16.0f
 
-    move-object/from16 v12, p1
+    move-object/from16 v14, p1
 
-    .line 519
-    invoke-static/range {v12 .. v20}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+    move/from16 v17, v5
 
-    .line 521
+    .line 576
+    invoke-static/range {v14 .. v22}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+
+    .line 578
     iget-object v4, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     invoke-static {v6, v3}, Lcom/vino/car3dwall/HudLayout;->widgetSwitch(FI)Landroid/graphics/RectF;
 
     move-result-object v5
 
-    aget-boolean v7, v9, v3
+    aget-boolean v7, v11, v3
 
-    move/from16 v13, p3
+    move/from16 v8, p3
 
-    invoke-static {v12, v4, v5, v7, v13}, Lcom/vino/car3dwall/UiTheme;->toggle(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;ZZ)V
+    invoke-static {v14, v4, v5, v7, v8}, Lcom/vino/car3dwall/UiTheme;->toggle(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;ZZ)V
 
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
     :cond_0
-    move-object/from16 v12, p1
+    move-object/from16 v14, p1
 
-    move/from16 v13, p3
+    move/from16 v8, p3
 
-    .line 523
+    .line 580
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->p:Landroid/graphics/Paint;
 
     iget v3, v1, Landroid/graphics/RectF;->left:F
@@ -8377,62 +8842,62 @@
 
     iget v5, v1, Landroid/graphics/RectF;->top:F
 
-    const/high16 v8, 0x43740000    # 244.0f
+    const/high16 v9, 0x43920000    # 292.0f
 
-    add-float v25, v5, v8
+    add-float v27, v5, v9
 
-    invoke-static {v13}, Lcom/vino/car3dwall/UiTheme;->divider(Z)I
+    invoke-static {v8}, Lcom/vino/car3dwall/UiTheme;->divider(Z)I
 
-    move-result v26
+    move-result v28
 
-    move-object/from16 v22, v2
+    move-object/from16 v24, v2
 
-    move/from16 v23, v3
+    move/from16 v25, v3
 
-    move/from16 v24, v4
+    move/from16 v26, v4
 
-    move-object/from16 v21, v12
+    move-object/from16 v23, v14
 
-    invoke-static/range {v21 .. v26}, Lcom/vino/car3dwall/UiTheme;->divider(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFI)V
+    invoke-static/range {v23 .. v28}, Lcom/vino/car3dwall/UiTheme;->divider(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFI)V
 
-    .line 524
+    .line 581
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
     iget v3, v1, Landroid/graphics/RectF;->left:F
 
     iget v1, v1, Landroid/graphics/RectF;->top:F
 
-    const/high16 v4, 0x43840000    # 264.0f
+    const/high16 v4, 0x439c0000    # 312.0f
 
-    add-float v25, v1, v4
+    add-float v27, v1, v4
 
-    .line 525
-    invoke-static {v13}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
+    .line 582
+    invoke-static {v8}, Lcom/vino/car3dwall/UiTheme;->muted(Z)I
 
-    move-result v27
+    move-result v29
 
     invoke-static {}, Lcom/vino/car3dwall/UiTheme;->medium()Landroid/graphics/Typeface;
 
-    move-result-object v28
+    move-result-object v30
 
-    sget-object v29, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
+    sget-object v31, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    .line 524
-    const-string v23, "Dock \u6392\u5e8f"
+    .line 581
+    const-string v25, "Dock \u6392\u5e8f"
 
-    const/high16 v26, 0x41700000    # 15.0f
+    const/high16 v28, 0x41700000    # 15.0f
 
-    move-object/from16 v21, p1
+    move-object/from16 v23, p1
 
-    move-object/from16 v22, v2
+    move-object/from16 v24, v2
 
-    move/from16 v24, v3
+    move/from16 v26, v3
 
-    invoke-static/range {v21 .. v29}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+    invoke-static/range {v23 .. v31}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    move v8, v10
+    move v9, v12
 
-    .line 526
+    .line 583
     :goto_1
     iget-object v1, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -8440,17 +8905,17 @@
 
     array-length v1, v1
 
-    if-ge v8, v1, :cond_3
+    if-ge v9, v1, :cond_3
 
-    .line 527
-    invoke-static {v6, v8}, Lcom/vino/car3dwall/HudLayout;->dockOrderRow(FI)Landroid/graphics/RectF;
+    .line 584
+    invoke-static {v6, v9}, Lcom/vino/car3dwall/HudLayout;->dockOrderRow(FI)Landroid/graphics/RectF;
 
     move-result-object v1
 
-    .line 528
+    .line 585
     iget-object v2, v0, Lcom/vino/car3dwall/Hud;->tp:Landroid/graphics/Paint;
 
-    add-int/lit8 v9, v8, 0x1
+    add-int/lit8 v10, v9, 0x1
 
     sget-object v3, Lcom/vino/car3dwall/Desk;->DOCK_NAMES:[Ljava/lang/String;
 
@@ -8458,7 +8923,7 @@
 
     iget-object v4, v4, Lcom/vino/car3dwall/Desk;->dockOrder:[I
 
-    aget v4, v4, v8
+    aget v4, v4, v9
 
     aget-object v3, v3, v4
 
@@ -8466,7 +8931,7 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v4, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     const-string v5, ".  "
 
@@ -8476,63 +8941,63 @@
 
     invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v23
+    move-result-object v25
 
     iget v3, v1, Landroid/graphics/RectF;->left:F
 
-    .line 529
+    .line 586
     invoke-virtual {v1}, Landroid/graphics/RectF;->centerY()F
 
     move-result v1
 
-    add-float v25, v1, v7
+    add-float v27, v1, v7
 
-    invoke-static {v13}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
+    invoke-static {v8}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
 
-    move-result v27
+    move-result v29
 
     invoke-static {}, Lcom/vino/car3dwall/UiTheme;->regular()Landroid/graphics/Typeface;
 
-    move-result-object v28
+    move-result-object v30
 
-    sget-object v29, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
+    sget-object v31, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
-    const/high16 v26, 0x41700000    # 15.0f
+    const/high16 v28, 0x41700000    # 15.0f
 
-    move-object/from16 v21, p1
+    move-object/from16 v23, p1
 
-    move-object/from16 v22, v2
+    move-object/from16 v24, v2
 
-    move/from16 v24, v3
+    move/from16 v26, v3
 
-    .line 528
-    invoke-static/range {v21 .. v29}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+    .line 585
+    invoke-static/range {v23 .. v31}, Lcom/vino/car3dwall/UiTheme;->text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 530
-    invoke-static {v6, v8, v11}, Lcom/vino/car3dwall/HudLayout;->dockOrderButton(FIZ)Landroid/graphics/RectF;
+    .line 587
+    invoke-static {v6, v9, v13}, Lcom/vino/car3dwall/HudLayout;->dockOrderButton(FIZ)Landroid/graphics/RectF;
 
     move-result-object v2
 
-    if-lez v8, :cond_1
+    if-lez v9, :cond_1
 
-    move v4, v11
+    move v4, v13
 
     goto :goto_2
 
     :cond_1
-    move v4, v10
+    move v4, v12
 
     :goto_2
     const/4 v3, 0x1
 
     move-object/from16 v1, p1
 
-    move v5, v13
+    move v5, v8
 
     invoke-direct/range {v0 .. v5}, Lcom/vino/car3dwall/Hud;->drawArrowButton(Landroid/graphics/Canvas;Landroid/graphics/RectF;ZZZ)V
 
-    .line 531
-    invoke-static {v6, v8, v10}, Lcom/vino/car3dwall/HudLayout;->dockOrderButton(FIZ)Landroid/graphics/RectF;
+    .line 588
+    invoke-static {v6, v9, v12}, Lcom/vino/car3dwall/HudLayout;->dockOrderButton(FIZ)Landroid/graphics/RectF;
 
     move-result-object v2
 
@@ -8542,16 +9007,16 @@
 
     array-length v1, v1
 
-    sub-int/2addr v1, v11
+    sub-int/2addr v1, v13
 
-    if-ge v8, v1, :cond_2
+    if-ge v9, v1, :cond_2
 
-    move v4, v11
+    move v4, v13
 
     goto :goto_3
 
     :cond_2
-    move v4, v10
+    move v4, v12
 
     :goto_3
     const/4 v3, 0x0
@@ -8564,13 +9029,379 @@
 
     move-object/from16 v0, p0
 
-    move/from16 v13, p3
+    move/from16 v8, p3
 
-    move v8, v9
+    move v9, v10
 
     goto :goto_1
 
     :cond_3
+    return-void
+.end method
+
+.method private ensureTyreTexture(ILjava/lang/String;F)V
+    .locals 22
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p2
+
+    const/high16 v2, 0x42c80000    # 100.0f
+
+    mul-float v2, v2, p3
+
+    .line 1164
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result v2
+
+    iget-object v3, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-boolean v3, v3, Lcom/vino/car3dwall/Desk;->night:Z
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v5, "|"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 1165
+    iget-object v3, v0, Lcom/vino/car3dwall/Hud;->tyreCache:[Ljava/lang/String;
+
+    aget-object v3, v3, p1
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_0
+
+    iget-object v3, v0, Lcom/vino/car3dwall/Hud;->tyreTex:[I
+
+    aget v3, v3, p1
+
+    if-eqz v3, :cond_0
+
+    return-void
+
+    .line 1168
+    :cond_0
+    iget-object v3, v0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-boolean v3, v3, Lcom/vino/car3dwall/Desk;->night:Z
+
+    const/high16 v4, 0x41680000    # 14.5f
+
+    mul-float v10, p3, v4
+
+    .line 1170
+    new-instance v4, Landroid/text/TextPaint;
+
+    const/4 v13, 0x1
+
+    invoke-direct {v4, v13}, Landroid/text/TextPaint;-><init>(I)V
+
+    .line 1171
+    invoke-static {}, Lcom/vino/car3dwall/UiTheme;->medium()Landroid/graphics/Typeface;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Landroid/text/TextPaint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
+
+    .line 1172
+    invoke-virtual {v4, v10}, Landroid/text/TextPaint;->setTextSize(F)V
+
+    const/high16 v5, 0x42080000    # 34.0f
+
+    mul-float v14, p3, v5
+
+    const/high16 v5, 0x41400000    # 12.0f
+
+    mul-float v5, v5, p3
+
+    const/high16 v6, 0x43820000    # 260.0f
+
+    mul-float v6, v6, p3
+
+    .line 1177
+    invoke-virtual {v4, v1}, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
+
+    move-result v7
+
+    cmpl-float v7, v7, v6
+
+    if-lez v7, :cond_1
+
+    .line 1178
+    invoke-static {}, Lcom/vino/car3dwall/UiTheme;->medium()Landroid/graphics/Typeface;
+
+    move-result-object v7
+
+    invoke-direct {v0, v1, v6, v10, v7}, Lcom/vino/car3dwall/Hud;->truncate(Ljava/lang/String;FFLandroid/graphics/Typeface;)Ljava/lang/String;
+
+    move-result-object v1
+
+    :cond_1
+    move-object v7, v1
+
+    const/high16 v1, 0x42fc0000    # 126.0f
+
+    mul-float v1, v1, p3
+
+    .line 1180
+    invoke-virtual {v4, v7}, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
+
+    move-result v4
+
+    const/high16 v6, 0x40000000    # 2.0f
+
+    mul-float/2addr v5, v6
+
+    add-float/2addr v4, v5
+
+    invoke-static {v1, v4}, Ljava/lang/Math;->max(FF)F
+
+    move-result v1
+
+    float-to-double v4, v1
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->ceil(D)D
+
+    move-result-wide v4
+
+    double-to-int v1, v4
+
+    const/high16 v4, 0x41c00000    # 24.0f
+
+    mul-float v4, v4, p3
+
+    add-float/2addr v4, v14
+
+    float-to-double v4, v4
+
+    .line 1181
+    invoke-static {v4, v5}, Ljava/lang/Math;->ceil(D)D
+
+    move-result-wide v4
+
+    double-to-int v4, v4
+
+    .line 1182
+    sget-object v5, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-static {v1, v4, v5}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object v15
+
+    .line 1183
+    new-instance v5, Landroid/graphics/Canvas;
+
+    invoke-direct {v5, v15}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    .line 1184
+    new-instance v6, Landroid/graphics/Paint;
+
+    invoke-direct {v6, v13}, Landroid/graphics/Paint;-><init>(I)V
+
+    .line 1185
+    new-instance v8, Landroid/graphics/RectF;
+
+    int-to-float v9, v1
+
+    const/4 v11, 0x0
+
+    invoke-direct {v8, v11, v11, v9, v14}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    const/high16 v11, 0x3f000000    # 0.5f
+
+    mul-float v19, v14, v11
+
+    .line 1186
+    invoke-static {v3}, Lcom/vino/car3dwall/UiTheme;->cardElevated(Z)I
+
+    move-result v20
+
+    invoke-static {v3}, Lcom/vino/car3dwall/UiTheme;->cardStroke(Z)I
+
+    move-result v21
+
+    move-object/from16 v16, v5
+
+    move-object/from16 v17, v6
+
+    move-object/from16 v18, v8
+
+    invoke-static/range {v16 .. v21}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
+
+    mul-float v8, v9, v11
+
+    .line 1187
+    invoke-static {v3}, Lcom/vino/car3dwall/UiTheme;->ink(Z)I
+
+    move-result v11
+
+    invoke-static {}, Lcom/vino/car3dwall/UiTheme;->medium()Landroid/graphics/Typeface;
+
+    move-result-object v12
+
+    move/from16 v9, v19
+
+    invoke-static/range {v5 .. v12}, Lcom/vino/car3dwall/UiTheme;->centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
+
+    .line 1188
+    invoke-static {v6}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
+
+    .line 1189
+    sget-object v5, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v6, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    const v5, 0x3fe66666    # 1.8f
+
+    mul-float v5, v5, p3
+
+    const/high16 v7, 0x3fc00000    # 1.5f
+
+    .line 1190
+    invoke-static {v7, v5}, Ljava/lang/Math;->max(FF)F
+
+    move-result v5
+
+    invoke-virtual {v6, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    .line 1191
+    sget-object v5, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
+
+    invoke-virtual {v6, v5}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
+
+    .line 1192
+    invoke-static {v3}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
+
+    move-result v5
+
+    const/16 v7, 0xcc
+
+    invoke-direct {v0, v5, v7}, Lcom/vino/car3dwall/Hud;->blendAlpha(II)I
+
+    move-result v5
+
+    invoke-virtual {v6, v5}, Landroid/graphics/Paint;->setColor(I)V
+
+    int-to-float v5, v4
+
+    const/high16 v7, 0x40c00000    # 6.0f
+
+    mul-float v7, v7, p3
+
+    sub-float/2addr v5, v7
+
+    const/high16 v7, 0x40800000    # 4.0f
+
+    mul-float v7, v7, p3
+
+    sub-float v18, v5, v7
+
+    move/from16 v17, v8
+
+    move-object/from16 v19, v16
+
+    move/from16 v16, v14
+
+    move-object/from16 v14, v19
+
+    move-object/from16 v19, v6
+
+    move-object v6, v15
+
+    move v15, v8
+
+    .line 1195
+    invoke-virtual/range {v14 .. v19}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+
+    move-object/from16 v8, v19
+
+    .line 1196
+    invoke-static {v8}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
+
+    .line 1197
+    invoke-static {v3}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
+
+    move-result v9
+
+    invoke-virtual {v8, v9}, Landroid/graphics/Paint;->setColor(I)V
+
+    .line 1198
+    invoke-virtual {v14, v15, v5, v7, v8}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    .line 1199
+    invoke-static {v3}, Lcom/vino/car3dwall/UiTheme;->cardElevated(Z)I
+
+    move-result v3
+
+    invoke-virtual {v8, v3}, Landroid/graphics/Paint;->setColor(I)V
+
+    const v3, 0x3fcccccd    # 1.6f
+
+    mul-float v3, v3, p3
+
+    .line 1200
+    invoke-virtual {v14, v15, v5, v3, v8}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    .line 1201
+    iget-object v3, v0, Lcom/vino/car3dwall/Hud;->tyreTex:[I
+
+    aget v3, v3, p1
+
+    const/4 v5, 0x0
+
+    if-eqz v3, :cond_2
+
+    .line 1202
+    filled-new-array {v3}, [I
+
+    move-result-object v3
+
+    invoke-static {v13, v3, v5}, Landroid/opengl/GLES30;->glDeleteTextures(I[II)V
+
+    .line 1204
+    :cond_2
+    iget-object v3, v0, Lcom/vino/car3dwall/Hud;->tyreTex:[I
+
+    invoke-static {v6, v5, v5}, Lcom/vino/car3dwall/GL;->bitmap(Landroid/graphics/Bitmap;ZZ)I
+
+    move-result v5
+
+    aput v5, v3, p1
+
+    .line 1205
+    iget-object v3, v0, Lcom/vino/car3dwall/Hud;->tyreW:[I
+
+    aput v1, v3, p1
+
+    .line 1206
+    iget-object v1, v0, Lcom/vino/car3dwall/Hud;->tyreH:[I
+
+    aput v4, v1, p1
+
+    .line 1207
+    iget-object v1, v0, Lcom/vino/car3dwall/Hud;->tyreCache:[Ljava/lang/String;
+
+    aput-object v2, v1, p1
+
     return-void
 .end method
 
@@ -8582,14 +9413,14 @@
         }
     .end annotation
 
-    .line 89
+    .line 100
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    .line 90
+    .line 101
     const-string p1, "plate.png"
 
     invoke-virtual {p0, p1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
@@ -8602,7 +9433,7 @@
 
     return-object p0
 
-    .line 92
+    .line 103
     :cond_0
     const-string v0, "green.png"
 
@@ -8614,7 +9445,7 @@
 
     move-result-object v0
 
-    .line 93
+    .line 104
     const-string v1, "letters.png"
 
     invoke-virtual {p0, v1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
@@ -8625,7 +9456,7 @@
 
     move-result-object p0
 
-    .line 94
+    .line 105
     sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     const/4 v2, 0x1
@@ -8634,17 +9465,17 @@
 
     move-result-object v1
 
-    .line 95
+    .line 106
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 96
+    .line 107
     new-instance v0, Landroid/graphics/Canvas;
 
     invoke-direct {v0, v1}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
 
     const/16 v2, 0x8
 
-    .line 97
+    .line 108
     new-array v3, v2, [I
 
     fill-array-data v3, :array_0
@@ -8654,7 +9485,7 @@
     :goto_0
     if-ge v4, v2, :cond_2
 
-    .line 99
+    .line 110
     const-string v5, "\u4eac\u6d25\u6caa\u6e1d\u5180\u8c6b\u4e91\u8fbd\u9ed1\u6e58\u7696\u9c81\u65b0\u82cf\u6d59\u8d63\u9102\u6842\u7518\u664b\u8499\u9655\u5409\u95fd\u8d35\u7ca4\u9752\u85cf\u5ddd\u5b81\u743cABCDEFGHJKLMNPQRSTUVWXYZ0123456789"
 
     invoke-virtual {p1, v4}, Ljava/lang/String;->charAt(I)C
@@ -8669,30 +9500,30 @@
 
     goto :goto_1
 
-    .line 101
+    .line 112
     :cond_1
     rem-int/lit8 v6, v5, 0x8
 
     mul-int/lit16 v6, v6, 0x80
 
-    .line 102
+    .line 113
     div-int/lit8 v5, v5, 0x8
 
     mul-int/lit16 v5, v5, 0xc8
 
-    .line 103
+    .line 114
     aget v7, v3, v4
 
     const/4 v8, 0x2
 
     mul-int/2addr v7, v8
 
-    .line 104
+    .line 115
     new-instance v9, Landroid/graphics/Paint;
 
     invoke-direct {v9, v8}, Landroid/graphics/Paint;-><init>(I)V
 
-    .line 105
+    .line 116
     new-instance v8, Landroid/graphics/Rect;
 
     add-int/lit16 v10, v6, 0x80
@@ -8720,7 +9551,7 @@
 
     goto :goto_0
 
-    .line 108
+    .line 119
     :cond_2
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->recycle()V
 
@@ -8742,7 +9573,7 @@
 .method private renderLayer(III)V
     .locals 3
 
-    .line 179
+    .line 193
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->layer:Landroid/graphics/Bitmap;
 
     const/4 v1, 0x0
@@ -8763,7 +9594,7 @@
 
     if-eq v0, p2, :cond_2
 
-    .line 180
+    .line 194
     :cond_0
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->layer:Landroid/graphics/Bitmap;
 
@@ -8771,7 +9602,7 @@
 
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 181
+    .line 195
     :cond_1
     sget-object v0, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
@@ -8781,16 +9612,16 @@
 
     iput-object v0, p0, Lcom/vino/car3dwall/Hud;->layer:Landroid/graphics/Bitmap;
 
-    .line 182
+    .line 196
     iput-object v1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
-    .line 184
+    .line 198
     :cond_2
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     if-nez v0, :cond_3
 
-    .line 185
+    .line 199
     new-instance v0, Landroid/graphics/Canvas;
 
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->layer:Landroid/graphics/Bitmap;
@@ -8801,102 +9632,102 @@
 
     goto :goto_0
 
-    .line 187
+    .line 201
     :cond_3
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->layer:Landroid/graphics/Bitmap;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Canvas;->setBitmap(Landroid/graphics/Bitmap;)V
 
-    .line 189
+    .line 203
     :goto_0
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Canvas;->setMatrix(Landroid/graphics/Matrix;)V
 
-    .line 190
+    .line 204
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->layer:Landroid/graphics/Bitmap;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/Bitmap;->eraseColor(I)V
 
-    .line 191
+    .line 205
     invoke-static {p1, p2}, Lcom/vino/car3dwall/HudLayout;->scale(II)F
 
     move-result v0
 
-    .line 192
+    .line 206
     invoke-static {p1, p2}, Lcom/vino/car3dwall/HudLayout;->vw(II)F
 
     move-result v1
 
     packed-switch p3, :pswitch_data_0
 
-    .line 226
+    .line 240
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-virtual {p1, v0, v0}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 227
+    .line 241
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-direct {p0, p1, v1}, Lcom/vino/car3dwall/Hud;->drawHome(Landroid/graphics/Canvas;F)V
 
     return-void
 
-    .line 221
+    .line 235
     :pswitch_0
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-virtual {p1, v0, v0}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 222
+    .line 236
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-direct {p0, p1, v1}, Lcom/vino/car3dwall/Hud;->drawPlateCard(Landroid/graphics/Canvas;F)V
 
     return-void
 
-    .line 217
+    .line 231
     :pswitch_1
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-virtual {p1, v0, v0}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 218
+    .line 232
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-direct {p0, p1, v1}, Lcom/vino/car3dwall/Hud;->drawPaintCard(Landroid/graphics/Canvas;F)V
 
     return-void
 
-    .line 213
+    .line 227
     :pswitch_2
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-virtual {p1, v0, v0}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 214
+    .line 228
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-direct {p0, p1, v1}, Lcom/vino/car3dwall/Hud;->drawDiagnosticsCard(Landroid/graphics/Canvas;F)V
 
     return-void
 
-    .line 209
+    .line 223
     :pswitch_3
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-virtual {p1, v0, v0}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 210
+    .line 224
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-direct {p0, p1, v1}, Lcom/vino/car3dwall/Hud;->drawReportCard(Landroid/graphics/Canvas;F)V
 
     return-void
 
-    .line 206
+    .line 220
     :pswitch_4
     iget-object p3, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
@@ -8904,7 +9735,7 @@
 
     return-void
 
-    .line 203
+    .line 217
     :pswitch_5
     iget-object p3, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
@@ -8912,26 +9743,26 @@
 
     return-void
 
-    .line 199
+    .line 213
     :pswitch_6
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-virtual {p1, v0, v0}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 200
+    .line 214
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-direct {p0, p1, v1}, Lcom/vino/car3dwall/Hud;->drawTyres(Landroid/graphics/Canvas;F)V
 
     return-void
 
-    .line 195
+    .line 209
     :pswitch_7
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-virtual {p1, v0, v0}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 196
+    .line 210
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->c:Landroid/graphics/Canvas;
 
     invoke-direct {p0, p1, v1}, Lcom/vino/car3dwall/Hud;->drawSettings(Landroid/graphics/Canvas;F)V
@@ -8954,7 +9785,7 @@
 .method private resolveMode(Z)I
     .locals 2
 
-    .line 166
+    .line 180
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean v0, v0, Lcom/vino/car3dwall/Desk;->agreed:Z
@@ -8965,7 +9796,7 @@
 
     return p1
 
-    .line 167
+    .line 181
     :cond_0
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -8987,7 +9818,7 @@
 
     return p1
 
-    .line 168
+    .line 182
     :cond_1
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -9009,7 +9840,7 @@
 
     return p1
 
-    .line 169
+    .line 183
     :cond_2
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -9021,7 +9852,7 @@
 
     return p1
 
-    .line 170
+    .line 184
     :cond_3
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -9033,7 +9864,7 @@
 
     return p1
 
-    .line 171
+    .line 185
     :cond_4
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -9045,7 +9876,7 @@
 
     return p1
 
-    .line 172
+    .line 186
     :cond_5
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -9072,7 +9903,7 @@
 
     return p1
 
-    .line 174
+    .line 188
     :cond_7
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -9103,7 +9934,7 @@
 
     add-int/2addr v0, p2
 
-    .line 1073
+    .line 1227
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->thumbs:[Landroid/graphics/Bitmap;
 
     aget-object v1, v1, v0
@@ -9112,7 +9943,7 @@
 
     return-object v1
 
-    .line 1074
+    .line 1228
     :cond_0
     invoke-static {p1, p2}, Lcom/vino/car3dwall/Desk;->image(IZ)Ljava/lang/String;
 
@@ -9120,7 +9951,7 @@
 
     const/4 p2, 0x0
 
-    .line 1076
+    .line 1230
     :try_start_0
     new-instance v1, Landroid/graphics/BitmapFactory$Options;
 
@@ -9128,10 +9959,10 @@
 
     const/4 v2, 0x1
 
-    .line 1077
+    .line 1231
     iput-boolean v2, v1, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
-    .line 1078
+    .line 1232
     iget-object v3, p0, Lcom/vino/car3dwall/Hud;->assets:Landroid/content/res/AssetManager;
 
     invoke-virtual {v3, p1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
@@ -9140,7 +9971,7 @@
     :try_end_0
     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 1079
+    .line 1233
     :try_start_1
     invoke-static {v3, p2, v1}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
     :try_end_1
@@ -9148,11 +9979,11 @@
 
     if-eqz v3, :cond_1
 
-    .line 1080
+    .line 1234
     :try_start_2
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
 
-    .line 1082
+    .line 1236
     :cond_1
     :goto_0
     iget v3, v1, Landroid/graphics/BitmapFactory$Options;->outWidth:I
@@ -9173,16 +10004,16 @@
 
     goto :goto_2
 
-    .line 1085
+    .line 1239
     :cond_2
     new-instance v1, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v1}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 1086
+    .line 1240
     iput v2, v1, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
 
-    .line 1087
+    .line 1241
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->assets:Landroid/content/res/AssetManager;
 
     invoke-virtual {v2, p1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
@@ -9191,7 +10022,7 @@
     :try_end_2
     .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
 
-    .line 1088
+    .line 1242
     :try_start_3
     iget-object v2, p0, Lcom/vino/car3dwall/Hud;->thumbs:[Landroid/graphics/Bitmap;
 
@@ -9205,7 +10036,7 @@
 
     if-eqz p1, :cond_6
 
-    .line 1089
+    .line 1243
     :try_start_4
     invoke-virtual {p1}, Ljava/io/InputStream;->close()V
     :try_end_4
@@ -9218,7 +10049,7 @@
 
     if-eqz p1, :cond_3
 
-    .line 1087
+    .line 1241
     :try_start_5
     invoke-virtual {p1}, Ljava/io/InputStream;->close()V
     :try_end_5
@@ -9249,7 +10080,7 @@
 
     if-eqz v3, :cond_5
 
-    .line 1078
+    .line 1232
     :try_start_7
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
     :try_end_7
@@ -9269,13 +10100,13 @@
     :try_end_8
     .catch Ljava/io/IOException; {:try_start_8 .. :try_end_8} :catch_0
 
-    .line 1091
+    .line 1245
     :catch_0
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->thumbs:[Landroid/graphics/Bitmap;
 
     aput-object p2, p1, v0
 
-    .line 1093
+    .line 1247
     :cond_6
     :goto_4
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->thumbs:[Landroid/graphics/Bitmap;
@@ -9288,22 +10119,22 @@
 .method private truncate(Ljava/lang/String;FFLandroid/graphics/Typeface;)Ljava/lang/String;
     .locals 2
 
-    .line 1065
+    .line 1219
     new-instance v0, Landroid/text/TextPaint;
 
     const/4 v1, 0x1
 
     invoke-direct {v0, v1}, Landroid/text/TextPaint;-><init>(I)V
 
-    .line 1066
+    .line 1220
     invoke-virtual {v0, p4}, Landroid/text/TextPaint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 1067
+    .line 1221
     invoke-virtual {v0, p3}, Landroid/text/TextPaint;->setTextSize(F)V
 
     if-nez p1, :cond_0
 
-    .line 1068
+    .line 1222
     const-string p1, ""
 
     :cond_0
@@ -9320,10 +10151,160 @@
     return-object p1
 .end method
 
+.method private tyreLabelText(I)Ljava/lang/String;
+    .locals 5
+
+    .line 1147
+    const-string v0, "\u5de6\u540e"
+
+    const-string v1, "\u53f3\u540e"
+
+    const-string v2, "\u5de6\u524d"
+
+    const-string v3, "\u53f3\u524d"
+
+    filled-new-array {v2, v3, v0, v1}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 1148
+    iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+
+    iget-object v1, v1, Lcom/vino/car3dwall/Desk;->state:Lcom/vino/car3dwall/CarState;
+
+    .line 1150
+    invoke-virtual {v1, p1}, Lcom/vino/car3dwall/CarState;->hasPressure(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    .line 1151
+    sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    iget-object v3, v1, Lcom/vino/car3dwall/CarState;->pressure:[F
+
+    aget v3, v3, p1
+
+    invoke-static {v3}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v3
+
+    filled-new-array {v3}, [Ljava/lang/Object;
+
+    move-result-object v3
+
+    const-string v4, "%.1f bar"
+
+    invoke-static {v2, v4, v3}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 1152
+    invoke-virtual {v1, p1}, Lcom/vino/car3dwall/CarState;->hasTemperature(I)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
+    .line 1153
+    sget-object v3, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    iget-object v1, v1, Lcom/vino/car3dwall/CarState;->temperature:[F
+
+    aget v1, v1, p1
+
+    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v1
+
+    filled-new-array {v1}, [Ljava/lang/Object;
+
+    move-result-object v1
+
+    const-string v4, " \u00b7 %.0f\u00b0C"
+
+    invoke-static {v3, v4, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    goto :goto_0
+
+    .line 1155
+    :cond_0
+    invoke-virtual {v1, p1}, Lcom/vino/car3dwall/CarState;->hasTemperature(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    .line 1156
+    sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    iget-object v1, v1, Lcom/vino/car3dwall/CarState;->temperature:[F
+
+    aget v1, v1, p1
+
+    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v1
+
+    filled-new-array {v1}, [Ljava/lang/Object;
+
+    move-result-object v1
+
+    const-string v3, "%.0f\u00b0C"
+
+    invoke-static {v2, v3, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    goto :goto_0
+
+    .line 1158
+    :cond_1
+    const-string v2, "\u6682\u65e0\u80ce\u538b"
+
+    .line 1160
+    :cond_2
+    :goto_0
+    aget-object p1, v0, p1
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, "  "
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
 .method private weekDay(I)Ljava/lang/String;
     .locals 7
 
-    .line 267
+    .line 284
     const-string v5, "\u5468\u4e94"
 
     const-string v6, "\u5468\u516d"
@@ -9346,7 +10327,7 @@
 
     const/4 v1, 0x6
 
-    .line 268
+    .line 285
     invoke-static {v1, p1}, Ljava/lang/Math;->min(II)I
 
     move-result p1
@@ -9365,14 +10346,14 @@
 
 # virtual methods
 .method close()V
-    .locals 5
+    .locals 7
 
-    .line 74
+    .line 78
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->gl:Lcom/vino/car3dwall/GL$Program;
 
     invoke-virtual {v0}, Lcom/vino/car3dwall/GL$Program;->close()V
 
-    .line 75
+    .line 79
     iget v0, p0, Lcom/vino/car3dwall/Hud;->tex:I
 
     filled-new-array {v0}, [I
@@ -9385,82 +10366,122 @@
 
     invoke-static {v1, v0, v2}, Landroid/opengl/GLES30;->glDeleteTextures(I[II)V
 
-    .line 76
+    .line 80
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->layer:Landroid/graphics/Bitmap;
+
+    const/4 v3, 0x0
 
     if-eqz v0, :cond_0
 
-    .line 77
+    .line 81
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
 
-    const/4 v0, 0x0
+    .line 82
+    iput-object v3, p0, Lcom/vino/car3dwall/Hud;->layer:Landroid/graphics/Bitmap;
 
-    .line 78
-    iput-object v0, p0, Lcom/vino/car3dwall/Hud;->layer:Landroid/graphics/Bitmap;
-
-    .line 80
+    .line 84
     :cond_0
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->thumbs:[Landroid/graphics/Bitmap;
 
-    array-length v1, v0
+    array-length v4, v0
 
-    move v3, v2
+    move v5, v2
 
     :goto_0
-    if-ge v3, v1, :cond_2
+    if-ge v5, v4, :cond_2
 
-    aget-object v4, v0, v3
+    aget-object v6, v0, v5
 
-    if-eqz v4, :cond_1
+    if-eqz v6, :cond_1
 
-    .line 81
-    invoke-virtual {v4}, Landroid/graphics/Bitmap;->recycle()V
+    .line 85
+    invoke-virtual {v6}, Landroid/graphics/Bitmap;->recycle()V
 
     :cond_1
-    add-int/lit8 v3, v3, 0x1
+    add-int/lit8 v5, v5, 0x1
 
     goto :goto_0
 
-    .line 83
+    .line 87
     :cond_2
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->platePreviews:[Landroid/graphics/Bitmap;
 
-    array-length v1, v0
+    array-length v4, v0
+
+    move v5, v2
 
     :goto_1
-    if-ge v2, v1, :cond_4
+    if-ge v5, v4, :cond_4
 
-    aget-object v3, v0, v2
+    aget-object v6, v0, v5
 
-    if-eqz v3, :cond_3
+    if-eqz v6, :cond_3
 
-    .line 84
-    invoke-virtual {v3}, Landroid/graphics/Bitmap;->recycle()V
+    .line 88
+    invoke-virtual {v6}, Landroid/graphics/Bitmap;->recycle()V
 
     :cond_3
-    add-int/lit8 v2, v2, 0x1
+    add-int/lit8 v5, v5, 0x1
 
     goto :goto_1
 
     :cond_4
+    move v0, v2
+
+    .line 90
+    :goto_2
+    iget-object v4, p0, Lcom/vino/car3dwall/Hud;->tyreTex:[I
+
+    array-length v5, v4
+
+    if-ge v0, v5, :cond_6
+
+    .line 91
+    aget v4, v4, v0
+
+    if-eqz v4, :cond_5
+
+    .line 92
+    filled-new-array {v4}, [I
+
+    move-result-object v4
+
+    invoke-static {v1, v4, v2}, Landroid/opengl/GLES30;->glDeleteTextures(I[II)V
+
+    .line 93
+    iget-object v4, p0, Lcom/vino/car3dwall/Hud;->tyreTex:[I
+
+    aput v2, v4, v0
+
+    .line 95
+    :cond_5
+    iget-object v4, p0, Lcom/vino/car3dwall/Hud;->tyreCache:[Ljava/lang/String;
+
+    aput-object v3, v4, v0
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_2
+
+    :cond_6
     return-void
 .end method
 
 .method draw(IIZZ)V
-    .locals 5
+    .locals 6
 
-    .line 125
+    .line 136
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     monitor-enter v0
 
-    .line 126
+    .line 137
     :try_start_0
     invoke-direct {p0, p4}, Lcom/vino/car3dwall/Hud;->resolveMode(Z)I
 
     move-result p4
 
-    .line 127
+    .line 138
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v1, v1, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
@@ -9480,22 +10501,22 @@
 
     if-ne p4, v1, :cond_1
 
-    .line 132
+    .line 143
     iput v1, p0, Lcom/vino/car3dwall/Hud;->mode:I
 
-    .line 133
+    .line 144
     iget-object p1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget p1, p1, Lcom/vino/car3dwall/Desk;->revision:I
 
     iput p1, p0, Lcom/vino/car3dwall/Hud;->revision:I
 
-    .line 134
+    .line 145
     monitor-exit v0
 
     return-void
 
-    .line 136
+    .line 147
     :cond_1
     iget v1, p0, Lcom/vino/car3dwall/Hud;->tex:I
 
@@ -9503,7 +10524,7 @@
 
     invoke-static {v2, v1}, Landroid/opengl/GLES30;->glBindTexture(II)V
 
-    .line 137
+    .line 148
     iget v1, p0, Lcom/vino/car3dwall/Hud;->mode:I
 
     const/4 v3, 0x0
@@ -9530,32 +10551,32 @@
 
     if-eq v1, p2, :cond_4
 
-    .line 140
+    .line 151
     :cond_2
     iput p1, p0, Lcom/vino/car3dwall/Hud;->viewW:I
 
-    .line 141
+    .line 152
     iput p2, p0, Lcom/vino/car3dwall/Hud;->viewH:I
 
-    .line 142
+    .line 153
     iput p4, p0, Lcom/vino/car3dwall/Hud;->mode:I
 
-    .line 143
+    .line 154
     iget-object p4, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget p4, p4, Lcom/vino/car3dwall/Desk;->revision:I
 
     iput p4, p0, Lcom/vino/car3dwall/Hud;->revision:I
 
-    .line 144
+    .line 155
     iput-boolean p3, p0, Lcom/vino/car3dwall/Hud;->viewer:Z
 
     const/4 p3, 0x0
 
-    .line 145
+    .line 156
     iput-object p3, p0, Lcom/vino/car3dwall/Hud;->confirmation:Lcom/vino/car3dwall/UploadConfirmation;
 
-    .line 146
+    .line 157
     iget-object p3, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-boolean p3, p3, Lcom/vino/car3dwall/Desk;->agreed:Z
@@ -9564,111 +10585,125 @@
 
     const/4 p3, 0x3
 
-    .line 147
+    .line 158
     iput p3, p0, Lcom/vino/car3dwall/Hud;->mode:I
 
-    .line 149
+    .line 160
     :cond_3
     iget p3, p0, Lcom/vino/car3dwall/Hud;->mode:I
 
     invoke-direct {p0, p1, p2, p3}, Lcom/vino/car3dwall/Hud;->renderLayer(III)V
 
-    .line 150
-    iget p1, p0, Lcom/vino/car3dwall/Hud;->tex:I
+    .line 161
+    iget p3, p0, Lcom/vino/car3dwall/Hud;->tex:I
 
-    invoke-static {v2, p1}, Landroid/opengl/GLES30;->glBindTexture(II)V
+    invoke-static {v2, p3}, Landroid/opengl/GLES30;->glBindTexture(II)V
 
-    .line 151
-    iget-object p1, p0, Lcom/vino/car3dwall/Hud;->layer:Landroid/graphics/Bitmap;
+    .line 162
+    iget-object p3, p0, Lcom/vino/car3dwall/Hud;->layer:Landroid/graphics/Bitmap;
 
-    invoke-static {v2, v3, p1, v3}, Landroid/opengl/GLUtils;->texImage2D(IILandroid/graphics/Bitmap;I)V
+    invoke-static {v2, v3, p3, v3}, Landroid/opengl/GLUtils;->texImage2D(IILandroid/graphics/Bitmap;I)V
 
-    .line 153
+    .line 164
     :cond_4
-    iget p1, p0, Lcom/vino/car3dwall/Hud;->mode:I
+    iget p3, p0, Lcom/vino/car3dwall/Hud;->mode:I
 
-    const/4 p2, 0x1
+    const/4 p4, 0x1
 
-    const/4 p3, 0x0
+    const/4 v1, 0x0
 
-    const/high16 p4, 0x3f800000    # 1.0f
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    if-ne p1, p2, :cond_5
+    if-ne p3, p4, :cond_5
 
-    iget-object p1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
+    iget-object p3, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
-    iget p1, p1, Lcom/vino/car3dwall/Desk;->reveal:F
+    iget p3, p3, Lcom/vino/car3dwall/Desk;->reveal:F
 
-    invoke-static {p4, p1}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v2, p3}, Ljava/lang/Math;->min(FF)F
 
-    move-result p1
+    move-result p3
 
-    invoke-static {p3, p1}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v1, p3}, Ljava/lang/Math;->max(FF)F
 
-    move-result p1
+    move-result p3
 
     goto :goto_0
 
     :cond_5
-    move p1, p4
+    move p3, v2
 
     :goto_0
-    const v1, 0x3a83126f    # 0.001f
+    const v4, 0x3a83126f    # 0.001f
 
-    cmpg-float v1, p1, v1
+    cmpg-float v4, p3, v4
 
-    if-gtz v1, :cond_6
+    if-gtz v4, :cond_6
 
-    .line 154
+    .line 165
     monitor-exit v0
 
     return-void
 
-    .line 155
+    .line 166
     :cond_6
-    iget-object v1, p0, Lcom/vino/car3dwall/Hud;->gl:Lcom/vino/car3dwall/GL$Program;
+    iget-object v4, p0, Lcom/vino/car3dwall/Hud;->gl:Lcom/vino/car3dwall/GL$Program;
 
-    invoke-virtual {v1}, Lcom/vino/car3dwall/GL$Program;->use()V
+    invoke-virtual {v4}, Lcom/vino/car3dwall/GL$Program;->use()V
 
-    const/16 v1, 0xbe2
+    const/16 v4, 0xbe2
 
-    .line 156
-    invoke-static {v1}, Landroid/opengl/GLES30;->glEnable(I)V
+    .line 167
+    invoke-static {v4}, Landroid/opengl/GLES30;->glEnable(I)V
 
-    const/16 v2, 0x303
+    const/16 v5, 0x303
 
-    .line 157
-    invoke-static {p2, v2}, Landroid/opengl/GLES30;->glBlendFunc(II)V
+    .line 168
+    invoke-static {p4, v5}, Landroid/opengl/GLES30;->glBlendFunc(II)V
 
-    .line 158
-    iget-object p2, p0, Lcom/vino/car3dwall/Hud;->gl:Lcom/vino/car3dwall/GL$Program;
+    .line 169
+    iget-object p4, p0, Lcom/vino/car3dwall/Hud;->gl:Lcom/vino/car3dwall/GL$Program;
 
-    const-string v2, "rect"
+    const-string v5, "rect"
 
-    invoke-virtual {p2, v2}, Lcom/vino/car3dwall/GL$Program;->u(Ljava/lang/String;)I
+    invoke-virtual {p4, v5}, Lcom/vino/car3dwall/GL$Program;->u(Ljava/lang/String;)I
 
-    move-result p2
+    move-result p4
 
-    invoke-static {p2, p3, p3, p4, p4}, Landroid/opengl/GLES30;->glUniform4f(IFFFF)V
+    invoke-static {p4, v1, v1, v2, v2}, Landroid/opengl/GLES30;->glUniform4f(IFFFF)V
 
-    .line 159
-    iget-object p2, p0, Lcom/vino/car3dwall/Hud;->gl:Lcom/vino/car3dwall/GL$Program;
+    .line 170
+    iget-object p4, p0, Lcom/vino/car3dwall/Hud;->gl:Lcom/vino/car3dwall/GL$Program;
 
-    const-string p3, "opacity"
+    const-string v1, "opacity"
 
-    invoke-virtual {p2, p3, p1}, Lcom/vino/car3dwall/GL$Program;->scalar(Ljava/lang/String;F)V
+    invoke-virtual {p4, v1, p3}, Lcom/vino/car3dwall/GL$Program;->scalar(Ljava/lang/String;F)V
 
-    const/4 p1, 0x5
+    const/4 p3, 0x5
 
-    const/4 p2, 0x4
+    const/4 p4, 0x4
 
-    .line 160
-    invoke-static {p1, v3, p2}, Landroid/opengl/GLES30;->glDrawArrays(III)V
+    .line 171
+    invoke-static {p3, v3, p4}, Landroid/opengl/GLES30;->glDrawArrays(III)V
 
-    .line 161
-    invoke-static {v1}, Landroid/opengl/GLES30;->glDisable(I)V
+    .line 172
+    invoke-static {v4}, Landroid/opengl/GLES30;->glDisable(I)V
 
-    .line 162
+    .line 173
+    iget p3, p0, Lcom/vino/car3dwall/Hud;->mode:I
+
+    if-eqz p3, :cond_7
+
+    const/4 p4, 0x2
+
+    if-ne p3, p4, :cond_8
+
+    .line 174
+    :cond_7
+    invoke-direct {p0, p1, p2}, Lcom/vino/car3dwall/Hud;->drawTyreOverlays(II)V
+
+    .line 176
+    :cond_8
     monitor-exit v0
 
     return-void
@@ -9686,7 +10721,7 @@
 .method presented(J)V
     .locals 2
 
-    .line 113
+    .line 124
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v0, v0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
@@ -9695,7 +10730,7 @@
 
     goto :goto_0
 
-    .line 114
+    .line 125
     :cond_0
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
@@ -9707,15 +10742,15 @@
 
     if-eqz v0, :cond_1
 
-    .line 115
+    .line 126
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->reported:Lcom/vino/car3dwall/Notice;
 
     if-eq v0, v1, :cond_1
 
-    .line 116
+    .line 127
     iput-object v0, p0, Lcom/vino/car3dwall/Hud;->reported:Lcom/vino/car3dwall/Notice;
 
-    .line 117
+    .line 128
     iget-object v1, p0, Lcom/vino/car3dwall/Hud;->d:Lcom/vino/car3dwall/Desk;
 
     iget-object v1, v1, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
@@ -9724,7 +10759,7 @@
 
     invoke-virtual {v1, v0}, Lcom/vino/car3dwall/Announcements;->presented(Lcom/vino/car3dwall/Notice;)V
 
-    .line 119
+    .line 130
     :cond_1
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->confirmation:Lcom/vino/car3dwall/UploadConfirmation;
 
@@ -9740,7 +10775,7 @@
 
     if-lez v0, :cond_2
 
-    .line 120
+    .line 131
     iget-object v0, p0, Lcom/vino/car3dwall/Hud;->confirmation:Lcom/vino/car3dwall/UploadConfirmation;
 
     invoke-virtual {v0, p1, p2}, Lcom/vino/car3dwall/UploadConfirmation;->presented(J)V
