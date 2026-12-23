@@ -1,29 +1,35 @@
-PYTHON ?= python3
 VERSION := $(shell sed -n 's/^versionName=//p' version.properties)
 APK := release/kriszu-$(VERSION).apk
+GRADLEW := ./gradlew
 
-.PHONY: test test-host hygiene build verify reference version clean
+.PHONY: test test-unit test-layout build verify hygiene reference clean
 
-test: test-host
+test: test-unit test-layout
 
-test-host:
-	./tools/test_maintained.sh
-	$(PYTHON) -m unittest discover -s tools -p 'test_*.py'
+test-unit:
+	$(GRADLEW) :app:testDebugUnitTest
 
-version:
-	$(PYTHON) tools/sync_version.py
-
-hygiene: version
-	$(PYTHON) tools/ci_hygiene.py
+test-layout:
+	./tools/test_host.sh
 
 build:
-	./tools/build.py
+	$(GRADLEW) :app:assembleRelease
+	mkdir -p release
+	cp app/build/outputs/apk/release/app-release.apk $(APK)
+	@echo "Built $(APK)"
 
 verify:
-	$(PYTHON) tools/verify_release.py $(APK) --json verification/release-check.json
+	$(GRADLEW) :app:assembleRelease
+	mkdir -p release
+	cp app/build/outputs/apk/release/app-release.apk $(APK)
+	python3 tools/verify_release.py $(APK) --json verification/release-check.json
+
+hygiene:
+	python3 tools/ci_hygiene.py
 
 reference:
 	./tools/export_reference.sh
 
 clean:
-	rm -rf build maintained/generated reference-source
+	$(GRADLEW) clean
+	rm -rf build release reference-source verification/release-check.json

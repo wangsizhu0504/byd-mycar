@@ -1,25 +1,27 @@
-# 贡献与开发规范
+# 贡献指南
 
-这是要安装到车机的完整产品，不是展示 demo。提交前请遵守以下规范，详细版本见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
+小迪桌面是安装到车机的完整产品，所有改动必须遵守以下开发规范。
 
-## 快速门禁
+## 提交前门禁
 
 ```bash
-./tools/test_maintained.sh
+./gradlew :app:testDebugUnitTest
+./tools/test_host.sh
 python3 -m unittest discover -s tools -p 'test_*.py'
-./tools/build.py
-./tools/verify_release.py release/kriszu-$(sed -n 's/^versionName=//p' version.properties).apk --json verification/release-check.json
+./gradlew :app:assembleRelease
+make verify
 python3 tools/ci_hygiene.py
 ```
 
 ## 仓库纪律
 
-- **不提交** `release/`、`dist/`、`build/`、`*.apk`、`*.aab`、`*.idsig`、`reference-source/`、`maintained/generated/`、Java 生成的 Smali、`signing/`、`*.jks`、`keystore.properties`、`verification/release-check.json`。
-- 版本只改 [version.properties](version.properties)；构建时由 [tools/sync_version.py](tools/sync_version.py) 同步 Manifest、apktool.yml、BuildInfo、DriveApi、Reports。
-- 可维护代码优先写 `maintained/src/main/java`；遗留 Smali 只做最小补丁并记录原因。
-- 新增 UI 走 `UiTokens` / `UiTheme` / `HudLayout` 单一来源，并补充 `HudLayoutTest` 几何断言。
-- 文案/数据/入口必须真实或明确标注模拟数据；不伪造不存在的车辆字段、音乐/地图/应用入口。
-- 界面必须在 1152×720 与 1280×720 虚拟画布下无重叠，文字在任意场景背景上有足够对比度。
-- 提交信息用 `feat/fix/refactor/test/docs/build/chore: 说明`；发布前更新 [CHANGELOG.md](CHANGELOG.md) 并打 `vX.Y.Z` tag。
+- 不提交 `app/build/`、`build/`、`release/`、`dist/`、`*.apk`、`*.aab`、`*.idsig`、`reference-source/`、`verification/release-check.json`、`signing/`、`*.jks`、`*.keystore`、`keystore.properties`、`local.properties`。
+- 全部源码使用可读 Java，不新增 Smali、APKTool 构建脚本或来路不明的二进制库。
+- Java package 与 namespace 为 `com.kriszu.desktop`，Application ID 为 `com.kriszu`。
+- 版本只改 `version.properties`，构建配置自动读取并生成 `BuildConfig`。
+- UI 颜色/字体/圆角/阴影/图标统一从 `UiTokens`、`UiTheme` 获取；热区与绘制共用 `HudLayout`，并补充 `tools/tests` 几何断言。
+- 数据必须真实或明确标注模拟；当前首页模拟数据集中 `DashboardData`，不得在 HUD 中散落硬编码。
+- 所有界面使用高对比深色玻璃，确保在默认/深秋/冬日及昼夜背景上都可读；不重复展示同一信息。
+- 提交信息使用 `feat/fix/refactor/test/docs/build/chore: 说明`；发布前更新 `CHANGELOG.md` 并打 `vX.Y.Z` tag。
 
-架构、发布、签名和设计系统分别见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)、[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)、[docs/RELEASE.md](docs/RELEASE.md)、[docs/SIGNING.md](docs/SIGNING.md)、[docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md)。
+详细规范见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)、[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)、[docs/RELEASE.md](docs/RELEASE.md)。

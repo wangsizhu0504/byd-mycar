@@ -84,7 +84,7 @@
 
 ## 4. 代码位置
 
-- Token：`maintained/src/main/java/com/vino/car3dwall/UiTokens.java`
+- Token：`app/src/main/java/com/kriszu/desktop/UiTokens.java`
 - 颜色/字体/玻璃/阴影/图标：`UiTheme.java`
 - 组件几何：`HudLayout.java`
 - 应用绘制：`Hud.java`

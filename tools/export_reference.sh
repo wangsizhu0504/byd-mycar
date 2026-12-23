@@ -13,7 +13,6 @@ cat > "$OUT/README.md" <<'MD'
 
 Generated from the release APK by `tools/export_reference.sh`. This directory
 is ignored by Git and is for local reverse-engineering reference only. It is
-not a build input; authoritative code is in `maintained/src/main/java/` and
-legacy Smali/resources are in `apktool-source/`.
+not a build input; authoritative source is in `app/src/main/java/com/kriszu/desktop/`.
 MD
 echo "reference exported to $OUT"

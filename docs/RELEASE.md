@@ -1,33 +1,34 @@
 # 发布规范
 
-## 本地构建
+## 环境
 
-需要 JDK 17+、Android SDK platform 35、build-tools（`aapt2`/`d8`/`zipalign`/`apksigner`）、Apktool 3.x。
+JDK 21（17+ 可用）、Android SDK Platform 36、Build-Tools 36.0.0。`ANDROID_HOME` 指向 SDK。
+
+## 本地发布
 
 ```bash
-./tools/test_maintained.sh
+./gradlew :app:testDebugUnitTest
+./tools/test_host.sh
 python3 -m unittest discover -s tools -p 'test_*.py'
-./tools/build.py
-# 产物：release/kriszu-<version.properties 的 versionName>.apk（release/ 被 .gitignore 忽略）
-./tools/verify_release.py release/kriszu-<version>.apk --json verification/release-check.json
+make build
+make verify
 ```
 
-签名材料只放本地 `signing/` 或 CI Secrets；参见 [SIGNING.md](SIGNING.md)。
+- 标准构建输出：`app/build/outputs/apk/release/app-release.apk`
+- `make build` 复制为 `release/kriszu-<version.properties 的 versionName>.apk`（Git 忽略）
+- `verification/release-check.json` 是本地校验报告（Git 忽略）
+- 资产哈希清单 `verification/asset-hashes.sha256` 受版本管理
 
-## 发布步骤
+签名：`signing/keystore.properties` 存在时 Gradle 自动配置 release 签名；参见 [SIGNING.md](SIGNING.md)。密钥仅存本地/CI Secrets。
 
-1. `version.properties` 更新 `versionName` 与 `versionCode`。
-2. `CHANGELOG.md` 增加对应版本说明。
-3. 运行全部门禁并真机/模拟器验收。
-4. 提交 `main`（不包含 APK/生成物/签名）。
-5. 打 tag：`git tag -a vX.Y.Z -m "小迪桌面 X.Y.Z"` 并推送。
-6. 通过 GitHub Releases 或 CI artifact 上传 APK、SHA-256、变更说明；仓库不保存二进制。
+## 步骤
+
+1. 更新 `version.properties` 与 `CHANGELOG.md`。
+2. 跑全部门禁并真机/模拟器验收。
+3. 提交 `main`（确认无 APK、签名、构建产物）。
+4. 打标签 `vX.Y.Z` 并推送。
+5. 通过 GitHub Releases 或 CI artifact 上传 APK、SHA-256 与变更说明。
 
 ## 回滚
 
-- 版本回退不修改历史 tag；发布新的 patch 版本（例如 `0.3.1`）或从上一 tag 创建修复分支。
-- `versionCode` 必须始终大于车机已安装版本，避免无法覆盖安装。
-
-## CI 范围
-
-`.github/workflows/ci.yml` 在每次 push/PR 运行主机单元测试、Python 测试、版本同步一致性和仓库卫生检查；Android SDK/Apktool 构建在具备这些工具的环境执行（本地或专用构建机），签名密钥只通过 Secrets 注入。
+不改历史 tag；从上一 tag 建 fix 分支并发布更高 patch 版本。`versionCode` 必须始终大于车机上已安装版本。
