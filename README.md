@@ -4,16 +4,16 @@
 
 - 应用显示名：**小迪桌面**
 - Android 包名 / applicationId：**`com.kriszu`**
-- 当前版本：`0.2.0` / versionCode `200`（独立于上游 0.1.6；规则见 [VERSIONING.md](VERSIONING.md)，记录见 [CHANGELOG.md](CHANGELOG.md)）
-- 发布 APK：[release/kriszu-0.2.0.apk](release/kriszu-0.2.0.apk)
+- 当前版本：`0.3.0` / versionCode `300`（独立于上游 0.1.6；规则见 [VERSIONING.md](VERSIONING.md)，记录见 [CHANGELOG.md](CHANGELOG.md)）
+- 发布 APK：[release/kriszu-0.3.0.apk](release/kriszu-0.3.0.apk)
 - 静态校验结果：[verification/release-check.json](verification/release-check.json)
 
 ## 页面与交互重做（对齐参考图布局）
 
 - **通用高对比深色 UI**：所有场景/昼夜统一使用深色玻璃卡片与白色主文字，顶部/底部/左侧加渐变遮罩，彻底解决文字与背景混合、看不清的问题。
-- **顶部遥测条**：左上车况状态大字（在线/授权/离线 + 只读标签）；胎压/胎温为绿色大数字 + 细进度条，帧率/画质为深色半透明小方片；数据全部来自真实 `CarState`、渲染设置与 `Hud.draw` 帧间隔测量。
-- **左上大时钟**：88px 半压缩粗体数字；下方星期/时段、日期、天气与场景分行显示。
-- **右上角只显示天气**：无卡片、无胶囊的纯图标+文字信息组，无信号/蓝牙等杂物；原工程没有实时天气 API，因此由场景天气推导，不伪造温度。
+- **顶部遥测条（当前为集中式模拟数据）**：左侧车速 `0 km/h` + `READY` + `P` 挡；三组绿色续航数字与进度条（132km/96%、504km/36%、636km 总续航）；四个紧凑数据方片（7ms 时延 / 60fps 帧率 / 96% 电量 / 636km 总续航）。模拟数据集中在 `DashboardData`，后续替换真实车控字段即可。
+- **左上大时钟**：88px 半压缩粗体数字；下方星期/时段、日期、场景昼夜分行显示，**不重复显示天气**。
+- **右上角只显示天气**：无卡片、无胶囊的纯天气图标 + 温度 + 天气文字；当前显示模拟数据 `6° 晴`，无信号/蓝牙等杂物。
 - **左下角不加卡片**：移除壁纸迷你卡，保持车辆展示区干净。
 - **右侧不加胶囊**：没有任何右侧垂直信息胶囊；胎压/胎温只在车轮位置显示。
 - **胎压/胎温直接标注在对应轮胎上**：按当前相机视角计算可见轮胎屏幕位置，每个轮胎上方显示胶囊标签 + 圆点锚定，拖动/旋转车辆时随车轮移动；可在“组件”页关闭。
@@ -77,7 +77,7 @@ release/                        签名后的发布 APK
 ./tools/test_maintained.sh       # MotionQuality + HUD 几何测试
 ./tools/sync_java_overrides.py   # Java → d8 → smali 同步
 ./tools/build.py                 # sync + Apktool + zipalign + 签名
-./tools/verify_release.py release/kriszu-0.2.0.apk --json verification/release-check.json
+./tools/verify_release.py release/kriszu-0.3.0.apk --json verification/release-check.json
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 

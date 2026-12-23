@@ -2,7 +2,7 @@
 
 ## 基线
 
-原始输入：`VinoScape-0.1.6-SongPlusEV.apk`（versionName `0.1.6`，versionCode `25`）。独立版本线：0.2.0（versionCode 200）。当前发布包：
+原始输入：`VinoScape-0.1.6-SongPlusEV.apk`（versionName `0.1.6`，versionCode `25`）。独立版本线：0.3.0（versionCode 300）。当前发布包：
 - package/applicationId：`com.kriszu`
 - 显示名：小迪桌面
 - 代码命名空间：`com.vino.car3dwall`（保留，避免 Binder/组件/资源引用大范围改动）

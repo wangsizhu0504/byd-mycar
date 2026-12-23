@@ -8,7 +8,7 @@
 
 .field static final DOCK_H:F = 68.0f
 
-.field static final DOCK_ITEM_W:F = 92.0f
+.field static final DOCK_ITEM_W:F = 100.0f
 
 .field static final DRAWER_H:F = 684.0f
 
@@ -287,7 +287,7 @@
 
     int-to-float p1, p1
 
-    const/high16 v0, 0x42b80000    # 92.0f
+    const/high16 v0, 0x42c80000    # 100.0f
 
     mul-float/2addr p1, v0
 
@@ -334,7 +334,7 @@
 
     int-to-float p2, p2
 
-    const/high16 v0, 0x42b80000    # 92.0f
+    const/high16 v0, 0x42c80000    # 100.0f
 
     mul-float/2addr p2, v0
 
@@ -745,7 +745,7 @@
 
     sub-float/2addr p0, v1
 
-    const/high16 v1, 0x43520000    # 210.0f
+    const/high16 v1, 0x43200000    # 160.0f
 
     sub-float v1, p0, v1
 

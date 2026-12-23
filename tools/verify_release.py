@@ -92,7 +92,7 @@ def main() -> int:
             assert text.encode("utf-8") not in dex, f"forbidden string remains in dex: {text}"
         for required in ["壁纸与桌面", "设为动态壁纸", "帧率策略", "雨雪粒子", "Dock 排序",
                          "自定义车漆", "项目主页：byd-mycar", "小迪桌面 · v" + expected_name, "com.kriszu",
-                         "胎压标注", "晴朗", "降雪", "显示桌面组件", "实时帧率"]:
+                         "胎压标注", "显示桌面组件", "剩余续航", "可用续航", "总续航", "READY"]:
             assert required.encode("utf-8") in dex, f"expected semantic patch missing: {required}"
         checks["asset_count"] = len(assets)
         checks["author_ui_removed"] = True

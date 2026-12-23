@@ -15,9 +15,9 @@ import org.json.JSONObject;
 final class DriveApi {
     private static final String APP = "DriveScape";
     private static final String BASE = "https://api.vinoz.tech/v1/";
-    static final int BUILD = 200;
+    static final int BUILD = 300;
     static final String DISPLAY_NAME = "VinoScape";
-    static final String VERSION = "0.2.0";
+    static final String VERSION = "0.3.0";
     private static final ScheduledExecutorService deadlines = Executors.newSingleThreadScheduledExecutor(new ThreadFactory() { // from class: com.vino.car3dwall.DriveApi$$ExternalSyntheticLambda2
         @Override // java.util.concurrent.ThreadFactory
         public final Thread newThread(Runnable runnable) {
@@ -54,7 +54,7 @@ final class DriveApi {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code restructure failed: missing block: B:26:0x00a4, code lost:
     
-        if (r11 == com.vino.car3dwall.DriveApi.BUILD) goto L27;
+        if (r11 == 200) goto L27;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -166,7 +166,7 @@ final class DriveApi {
 
     Update check(String str) throws JSONException, IOException {
         JSONObject jSONObject = json("driveUpdate", identity().put("vehicle_model", str)).getJSONObject("data");
-        if (!jSONObject.getBoolean("has_update") || jSONObject.getInt("version_code") <= BUILD) {
+        if (!jSONObject.getBoolean("has_update") || jSONObject.getInt("version_code") <= 200) {
             return null;
         }
         if (!str.equals(jSONObject.optString("vehicle_model", str))) {

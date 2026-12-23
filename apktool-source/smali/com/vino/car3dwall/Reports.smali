@@ -767,7 +767,7 @@
     .line 146
     sget-object p1, Lcom/vino/car3dwall/Reports$Page;->LATEST:Lcom/vino/car3dwall/Reports$Page;
 
-    const-string p2, "0.2.0"
+    const-string p2, "0.3.0"
 
     invoke-direct {p0, p1, p2}, Lcom/vino/car3dwall/Reports;->show(Lcom/vino/car3dwall/Reports$Page;Ljava/lang/String;)V
 

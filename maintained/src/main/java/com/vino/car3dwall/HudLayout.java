@@ -17,7 +17,7 @@ final class HudLayout {
     static final float DRAWER_W = 500f;
     static final float DRAWER_H = 684f;
     static final float DOCK_H = 68f;
-    static final float DOCK_ITEM_W = 92f;
+    static final float DOCK_ITEM_W = 100f;
     static final float TAB_COUNT = 4f;
     static final float MODAL_W = 444f;
     static final float LIST_ROW = 46f;
@@ -43,7 +43,7 @@ final class HudLayout {
     }
 
     static RectF statusRect(float vw) {
-        return new RectF(vw - MARGIN - 210f, 22f, vw - MARGIN, 104f);
+        return new RectF(vw - MARGIN - 160f, 22f, vw - MARGIN, 104f);
     }
 
     static RectF fallbackSettings(float vw) {

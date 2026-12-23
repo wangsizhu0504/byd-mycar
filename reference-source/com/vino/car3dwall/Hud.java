@@ -306,7 +306,6 @@ final class Hud {
     }
 
     private void drawHome(Canvas canvas, float f) {
-        Hud hud;
         Canvas canvas2 = canvas;
         boolean z = this.d.night;
         drawHomeScrim(canvas, f);
@@ -320,34 +319,29 @@ final class Hud {
             if (this.d.showDate) {
                 String str = calendar.get(11) < 12 ? "上午" : "下午";
                 UiTheme.text(canvas, this.tp, weekDay(calendar.get(MODE_PAINT)) + " · " + str, 46.0f, f2 + 36.0f, 19.0f, UiTheme.muted(z), UiTheme.medium(), Paint.Align.LEFT);
-                UiTheme.textNumeric(canvas, this.tp, String.format(Locale.CHINA, "%d月%d日", Integer.valueOf(calendar.get(MODE_TYRES) + MODE_SETTINGS), Integer.valueOf(calendar.get(MODE_REPORT))), 46.0f, f2 + 60.0f, 17.0f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
+                canvas2 = canvas;
+                UiTheme.textNumeric(canvas2, this.tp, String.format(Locale.CHINA, "%d月%d日", Integer.valueOf(calendar.get(MODE_TYRES) + MODE_SETTINGS), Integer.valueOf(calendar.get(MODE_REPORT))), 46.0f, f2 + 60.0f, 17.0f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
                 if (this.d.showClock) {
                     float f3 = f2 + 86.0f;
-                    if (this.d.theme == MODE_TYRES) {
-                        drawSnowIcon(canvas, 54.0f, f3 - 5.0f, 7.0f, UiTheme.accent(z));
-                    } else {
-                        drawSunIcon(canvas, 54.0f, f3 - 5.0f, 7.0f, this.d.theme == MODE_SETTINGS ? UiTheme.warn(z) : UiTheme.accent(z));
-                    }
-                    hud = this;
-                    UiTheme.text(canvas, hud.tp, hud.d.weatherTitle() + " · " + hud.d.sceneStatusText(), 69.0f, f3, 14.0f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
-                    canvas2 = canvas;
+                    UiTheme.reset(this.p);
+                    this.p.setColor(UiTheme.accent(z));
+                    canvas2.drawCircle(52.0f, f3 - 5.0f, 3.0f, this.p);
+                    UiTheme.text(canvas2, this.tp, this.d.sceneStatusText(), 64.0f, f3, 14.0f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
                 }
+            } else {
+                canvas2 = canvas;
             }
-            canvas2 = canvas;
-            hud = this;
-        } else {
-            hud = this;
         }
-        if (hud.d.showWeather) {
-            hud.drawWeatherCard(canvas2, f, z);
+        if (this.d.showWeather) {
+            drawWeatherCard(canvas2, f, z);
         }
-        if (hud.d.showDock) {
-            hud.drawDock(canvas2, f, z);
+        if (this.d.showDock) {
+            drawDock(canvas2, f, z);
             return;
         }
         RectF rectFFallbackSettings = HudLayout.fallbackSettings(f);
-        UiTheme.card(canvas, hud.p, rectFFallbackSettings, 18.0f, UiTheme.card(z), UiTheme.cardStroke(z));
-        UiTheme.dockIcon(canvas, hud.p, MODE_NOTICE, rectFFallbackSettings.centerX(), rectFFallbackSettings.centerY(), 22.0f, UiTheme.accent(z));
+        UiTheme.card(canvas2, this.p, rectFFallbackSettings, 18.0f, UiTheme.card(z), UiTheme.cardStroke(z));
+        UiTheme.dockIcon(canvas, this.p, MODE_NOTICE, rectFFallbackSettings.centerX(), rectFFallbackSettings.centerY(), 22.0f, UiTheme.accent(z));
     }
 
     private void drawRestorePill(Canvas canvas, float f) {
@@ -377,99 +371,63 @@ final class Hud {
     }
 
     private void drawTopTelemetry(Canvas canvas, float f, boolean z) {
-        float f2;
-        float f3;
-        CarState carState = this.d.state;
-        Objects.requireNonNull(carState);
-        Objects.requireNonNull(carState);
-        int iMuted = UiTheme.muted(z);
-        if (this.d.showStatus) {
-            Objects.requireNonNull(carState);
-            Objects.requireNonNull(carState);
-            Objects.requireNonNull(carState);
-            RectF rectF = new RectF(40.0f, 24.0f, 112.0f, 49.0f);
-            UiTheme.card(canvas, this.p, rectF, 13.0f, UiTheme.track(z), MODE_HOME);
-            UiTheme.centered(canvas, this.tp, "离线", rectF.centerX(), rectF.centerY(), 12.5f, iMuted, UiTheme.medium());
-            Objects.requireNonNull(carState);
-            Objects.requireNonNull(carState);
-            UiTheme.text(canvas, this.tp, "离线", 40.0f, 83.0f, 32.0f, iMuted, UiTheme.display(), Paint.Align.LEFT);
-            Objects.requireNonNull(carState);
-            Objects.requireNonNull(carState);
-            UiTheme.text(canvas, this.tp, "未连接车辆", 40.0f, 103.0f, 12.5f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
-        }
+        float[] fArr;
+        DashboardData dashboardData = DashboardData.CURRENT;
+        UiTheme.textNumeric(canvas, this.tp, String.format(Locale.US, "%.0f", Float.valueOf(dashboardData.speedKmh)), 40.0f, 64.0f, 34.0f, UiTheme.ink(z), UiTheme.display(), Paint.Align.LEFT);
+        UiTheme.text(canvas, this.tp, "km/h", 72.0f, 64.0f, 11.5f, UiTheme.muted(z), UiTheme.medium(), Paint.Align.LEFT);
+        RectF rectF = new RectF(112.0f, 28.0f, 172.0f, 52.0f);
+        UiTheme.card(canvas, this.p, rectF, 12.0f, UiTheme.metricFill(z), MODE_HOME);
+        UiTheme.centered(canvas, this.tp, dashboardData.ready ? "READY" : "STANDBY", rectF.centerX(), rectF.centerY(), 11.0f, UiTheme.metric(z), UiTheme.medium());
+        RectF rectF2 = new RectF(180.0f, 28.0f, 206.0f, 54.0f);
+        UiTheme.card(canvas, this.p, rectF2, 13.0f, UiTheme.track(z), MODE_HOME);
+        UiTheme.centered(canvas, this.tp, dashboardData.gear, rectF2.centerX(), rectF2.centerY(), 14.0f, UiTheme.ink(z), UiTheme.medium());
+        float f2 = 226.0f;
+        float fMax = Math.max(520.0f, ((this.d.showWeather ? HudLayout.statusRect(f).left : f - 32.0f) - 14.0f) - 226.0f);
+        float f3 = fMax >= 800.0f ? 78.0f : 72.0f;
+        float fMin = Math.min(200.0f, Math.max(112.0f, (((fMax - ((4.0f * f3) + 18.0f)) - 14.0f) - 16.0f) / 3.0f));
+        String[] strArr = {dashboardData.rangeKm + " km", dashboardData.secondaryRangeKm + " km", dashboardData.totalRangeKm + " km"};
+        String[] strArr2 = {"剩余续航 " + dashboardData.rangePercent + "%", "可用续航 " + dashboardData.secondaryRangePercent + "%", "总续航"};
+        float f4 = ((float) dashboardData.rangePercent) / 100.0f;
+        float f5 = ((float) dashboardData.secondaryRangePercent) / 100.0f;
+        float f6 = 1.0f;
+        float[] fArr2 = {f4, f5, 1.0f};
         int i = MODE_HOME;
-        int i2 = i;
-        int i3 = i2;
-        float f4 = 0.0f;
-        float f5 = 0.0f;
-        while (i < MODE_ANNOUNCEMENT) {
-            if (carState.hasPressure(i)) {
-                f4 += carState.pressure[i];
-                i2 += MODE_SETTINGS;
-            }
-            if (carState.hasTemperature(i)) {
-                f5 += carState.temperature[i];
-                i3 += MODE_SETTINGS;
-            }
-            i += MODE_SETTINGS;
-        }
-        float f6 = i2 > 0 ? f4 / i2 : 0.0f;
-        float f7 = i3 > 0 ? f5 / i3 : 0.0f;
-        String[] strArr = {"自动", "30 帧", "60 帧"};
-        String[] strArr2 = {"低", "标准", "高"};
-        int iMax = Math.max(MODE_HOME, Math.min(MODE_TYRES, this.d.fpsMode));
-        int iMax2 = Math.max(MODE_HOME, Math.min(MODE_TYRES, this.d.snowQuality));
-        String str = "--";
-        String str2 = i2 > 0 ? String.format(Locale.US, "%.1f bar", Float.valueOf(f6)) : "--";
-        if (i3 > 0) {
-            str = String.format(Locale.US, "%.0f°C", Float.valueOf(f7));
-        }
-        String[] strArr3 = {str2, str, this.displayFps + "fps", this.d.hd ? "高清" : "平衡"};
-        String[] strArr4 = {i2 > 0 ? "胎压 · " + i2 + " 轮" : "胎压 · 暂无", i3 > 0 ? "胎温 · " + i3 + " 轮" : "胎温 · 暂无", "实时帧率", strArr[iMax] + " · " + strArr2[iMax2]};
-        int[] iArr = {i2 > 0 ? UiTheme.metric(z) : UiTheme.muted(z), i3 > 0 ? UiTheme.metric(z) : UiTheme.muted(z)};
-        float f8 = 1.0f;
-        float[] fArr = {i2 > 0 ? clamp((f6 - 1.8f) / 1.4f, 0.15f, 1.0f) : 0.0f, i3 > 0 ? clamp(f7 / 60.0f, 0.05f, 1.0f) : 0.0f};
-        float f9 = this.d.showStatus ? 236.0f : 40.0f;
-        if (this.d.showWeather) {
-            f2 = HudLayout.statusRect(f).left;
-            f3 = 16.0f;
-        } else {
-            f2 = f - 32.0f;
-            f3 = 14.0f;
-        }
-        float fMax = Math.max(420.0f, (f2 - f3) - f9);
-        float fMin = Math.min(104.0f, Math.max(84.0f, 0.185f * fMax));
-        float f10 = fMin * 2.0f;
-        float fMin2 = Math.min(240.0f, Math.max(112.0f, ((fMax - f10) - 42.0f) * 0.5f));
-        float fMax2 = f9 + Math.max(0.0f, (fMax - (((2.0f * fMin2) + f10) + 42.0f)) * 0.5f);
-        int i4 = MODE_HOME;
-        while (i4 < MODE_TYRES) {
-            if (i4 > 0) {
+        for (int i2 = MODE_NOTICE; i < i2; i2 = MODE_NOTICE) {
+            if (i > 0) {
                 UiTheme.reset(this.p);
                 this.p.setStyle(Paint.Style.STROKE);
-                this.p.setStrokeWidth(f8);
+                this.p.setStrokeWidth(f6);
                 this.p.setColor(UiTheme.divider(z));
-                float f11 = fMax2 - 10.0f;
-                canvas.drawLine(f11, 30.0f, f11, 88.0f, this.p);
+                float f7 = f2 - 7.0f;
+                fArr = fArr2;
+                canvas.drawLine(f7, 28.0f, f7, 88.0f, this.p);
+            } else {
+                fArr = fArr2;
             }
-            UiTheme.textNumeric(canvas, this.tp, strArr3[i4], fMax2, 58.0f, 23.0f, iArr[i4], UiTheme.display(), Paint.Align.LEFT);
-            float f12 = fMin2 - 18.0f;
-            UiTheme.card(canvas, this.p, new RectF(fMax2, 69.0f, fMax2 + f12, 74.0f), 2.5f, UiTheme.track(z), MODE_HOME);
-            if (fArr[i4] > 0.0f) {
-                UiTheme.card(canvas, this.p, new RectF(fMax2, 69.0f, (f12 * fArr[i4]) + fMax2, 74.0f), 2.5f, iArr[i4], MODE_HOME);
+            UiTheme.textNumeric(canvas, this.tp, strArr[i], f2, 54.0f, 21.0f, UiTheme.metric(z), UiTheme.display(), Paint.Align.LEFT);
+            float f8 = fMin - 8.0f;
+            float f9 = fMin;
+            UiTheme.card(canvas, this.p, new RectF(f2, 63.0f, f2 + f8, 68.0f), 2.5f, UiTheme.track(z), MODE_HOME);
+            if (fArr[i] > 0.0f) {
+                UiTheme.card(canvas, this.p, new RectF(f2, 63.0f, f2 + (f8 * fArr[i]), 68.0f), 2.5f, UiTheme.metric(z), MODE_HOME);
             }
-            float f13 = fMax2;
-            UiTheme.text(canvas, this.tp, strArr4[i4], f13, 94.0f, 11.5f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
-            fMax2 = f13 + (i4 == 0 ? 12.0f : 20.0f) + fMin2;
-            i4 += MODE_SETTINGS;
-            f8 = 1.0f;
+            float f10 = f2;
+            UiTheme.text(canvas, this.tp, strArr2[i], f10, 88.0f, 11.5f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
+            f2 = f10 + f9 + 8.0f;
+            i += MODE_SETTINGS;
+            fArr2 = fArr;
+            f6 = f6;
+            fMin = f9;
         }
-        for (int i5 = MODE_TYRES; i5 < MODE_ANNOUNCEMENT; i5 += MODE_SETTINGS) {
-            RectF rectF2 = new RectF(fMax2, 24.0f, fMax2 + fMin, 90.0f);
-            UiTheme.card(canvas, this.p, rectF2, 16.0f, UiTheme.card(z), UiTheme.cardStroke(z));
-            UiTheme.centeredNumeric(canvas, this.tp, strArr3[i5], rectF2.centerX(), rectF2.top + 24.0f, 19.5f, UiTheme.ink(z), UiTheme.display());
-            UiTheme.centered(canvas, this.tp, strArr4[i5], rectF2.centerX(), rectF2.top + 51.0f, 11.5f, UiTheme.muted(z), UiTheme.regular());
-            fMax2 += fMin + 10.0f;
+        float f11 = f2 + 6.0f;
+        String[] strArr3 = {dashboardData.latencyMs + "ms", dashboardData.fps + "fps", dashboardData.socPercent + "%", dashboardData.totalRangeKm + "km"};
+        String[] strArr4 = {"时延", "帧率", "电量", "总续航"};
+        for (int i3 = MODE_HOME; i3 < MODE_ANNOUNCEMENT; i3 += MODE_SETTINGS) {
+            RectF rectF3 = new RectF(f11, 26.0f, f11 + f3, 90.0f);
+            UiTheme.card(canvas, this.p, rectF3, 16.0f, UiTheme.card(z), UiTheme.cardStroke(z));
+            UiTheme.centeredNumeric(canvas, this.tp, strArr3[i3], rectF3.centerX(), rectF3.top + 24.0f, 18.0f, UiTheme.ink(z), UiTheme.display());
+            UiTheme.centered(canvas, this.tp, strArr4[i3], rectF3.centerX(), rectF3.top + 51.0f, 11.5f, UiTheme.muted(z), UiTheme.regular());
+            f11 += f3 + 6.0f;
         }
     }
 
@@ -481,19 +439,20 @@ final class Hud {
         Canvas canvas2;
         Hud hud;
         RectF rectFStatusRect = HudLayout.statusRect(f);
-        float f2 = rectFStatusRect.left + 18.0f;
-        float fCenterY = rectFStatusRect.centerY();
+        DashboardData dashboardData = DashboardData.CURRENT;
+        float f2 = rectFStatusRect.left + 16.0f;
+        float f3 = rectFStatusRect.top + 32.0f;
         if (this.d.theme == MODE_TYRES) {
-            drawSnowIcon(canvas, f2, fCenterY, 14.0f, UiTheme.accent(z));
+            drawSnowIcon(canvas, f2, f3, 13.0f, UiTheme.accent(z));
             hud = this;
             canvas2 = canvas;
         } else {
             canvas2 = canvas;
-            drawSunIcon(canvas2, f2, fCenterY, 13.0f, this.d.theme == MODE_SETTINGS ? UiTheme.warn(z) : UiTheme.metric(z));
+            drawSunIcon(canvas2, f2, f3, 12.0f, this.d.theme == MODE_SETTINGS ? UiTheme.warn(z) : UiTheme.metric(z));
             hud = this;
         }
-        UiTheme.text(canvas2, hud.tp, hud.d.weatherTitle(), rectFStatusRect.left + 48.0f, rectFStatusRect.top + 36.0f, 20.0f, UiTheme.ink(z), UiTheme.medium(), Paint.Align.LEFT);
-        UiTheme.text(canvas2, hud.tp, hud.d.sceneStatusText(), rectFStatusRect.left + 48.0f, 60.0f + rectFStatusRect.top, 12.5f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
+        UiTheme.textNumeric(canvas2, hud.tp, dashboardData.outsideTemp + "°", rectFStatusRect.left + 42.0f, rectFStatusRect.top + 40.0f, 24.0f, UiTheme.ink(z), UiTheme.display(), Paint.Align.LEFT);
+        UiTheme.text(canvas2, hud.tp, dashboardData.weather, rectFStatusRect.left + 42.0f, rectFStatusRect.top + 64.0f, 12.5f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
     }
 
     private void drawSunIcon(Canvas canvas, float f, float f2, float f3, int i) {
@@ -791,7 +750,7 @@ final class Hud {
         UiTheme.text(canvas, this.tp, "自动：交互时 60fps，静止时 30fps；粒子档位影响 GPU 负载。", rectFContent.left, rectFContent.top + 180.0f, 13.0f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
         drawSecondaryAction(canvas, HudLayout.updateButton(f), "检查更新", z);
         drawSecondaryAction(canvas, HudLayout.diagnosticsButton(f), "车况诊断", z);
-        UiTheme.text(canvas, this.tp, "小迪桌面 · v0.2.0", rectFContent.left, rectFContent.bottom - 14.0f, 14.0f, UiTheme.muted(z), UiTheme.medium(), Paint.Align.LEFT);
+        UiTheme.text(canvas, this.tp, "小迪桌面 · v0.3.0", rectFContent.left, rectFContent.bottom - 14.0f, 14.0f, UiTheme.muted(z), UiTheme.medium(), Paint.Align.LEFT);
         UiTheme.text(canvas, this.tp, "com.kriszu", rectFContent.right, rectFContent.bottom - 14.0f, 14.0f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.RIGHT);
     }
 
@@ -1006,7 +965,7 @@ final class Hud {
             if (!str2.isEmpty()) {
                 UiTheme.centered(canvas, this.tp, str2, 222.0f, 148.0f, 17.0f, UiTheme.accent(z), UiTheme.regular());
             }
-            UiTheme.centered(canvas, this.tp, "当前版本  v0.2.0", 222.0f, 184.0f, 15.0f, UiTheme.muted(z), UiTheme.regular());
+            UiTheme.centered(canvas, this.tp, "当前版本  v0.3.0", 222.0f, 184.0f, 15.0f, UiTheme.muted(z), UiTheme.regular());
             RectF rectF = new RectF(65.0f, 213.0f, 379.0f, 259.0f);
             UiTheme.card(canvas, this.p, rectF, 14.0f, UiTheme.track(z), UiTheme.cardStroke(z));
             UiTheme.centered(canvas, this.tp, "项目主页：byd-mycar", rectF.centerX(), rectF.centerY(), 15.0f, UiTheme.accent(z), UiTheme.medium());

@@ -6,7 +6,7 @@ import android.graphics.RectF;
 final class HudLayout {
     static final float BASE_H = 720.0f;
     static final float DOCK_H = 68.0f;
-    static final float DOCK_ITEM_W = 92.0f;
+    static final float DOCK_ITEM_W = 100.0f;
     static final float DRAWER_H = 684.0f;
     static final float DRAWER_MARGIN = 18.0f;
     static final float DRAWER_W = 500.0f;
@@ -37,7 +37,7 @@ final class HudLayout {
 
     static RectF statusRect(float f) {
         float f2 = f - MARGIN;
-        return new RectF(f2 - 210.0f, 22.0f, f2, 104.0f);
+        return new RectF(f2 - 160.0f, 22.0f, f2, 104.0f);
     }
 
     static RectF fallbackSettings(float f) {
@@ -47,7 +47,7 @@ final class HudLayout {
 
     static RectF restorePill(float f) {
         float f2 = f * 0.5f;
-        return new RectF(f2 - DOCK_ITEM_W, 650.0f, f2 + DOCK_ITEM_W, 688.0f);
+        return new RectF(f2 - 92.0f, 650.0f, f2 + 92.0f, 688.0f);
     }
 
     static RectF dock(float f, int i) {

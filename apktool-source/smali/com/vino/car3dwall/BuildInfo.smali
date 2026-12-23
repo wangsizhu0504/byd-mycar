@@ -4,9 +4,9 @@
 
 
 # static fields
-.field static final VERSION_CODE:I = 0xc8
+.field static final VERSION_CODE:I = 0x12c
 
-.field static final VERSION_NAME:Ljava/lang/String; = "0.2.0"
+.field static final VERSION_NAME:Ljava/lang/String; = "0.3.0"
 
 
 # direct methods

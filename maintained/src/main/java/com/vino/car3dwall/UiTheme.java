@@ -61,6 +61,7 @@ final class UiTheme {
     static int accentInk(boolean night) { return 0xFF120E2B; }
     /** Neon green used for vehicle telemetry like the reference top bar. */
     static int metric(boolean night) { return 0xFF7CF2A8; }
+    static int metricFill(boolean night) { return 0x2E7CF2A8; }
     /** Pink used for the scene/mini-card progress accent. */
     static int highlight(boolean night) { return 0xFFFF77C8; }
     static int good(boolean night) { return metric(night); }

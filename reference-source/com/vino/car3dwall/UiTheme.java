@@ -74,6 +74,10 @@ final class UiTheme {
         return -8588632;
     }
 
+    static int metricFill(boolean z) {
+        return 779940520;
+    }
+
     static int muted(boolean z) {
         return -3813920;
     }
