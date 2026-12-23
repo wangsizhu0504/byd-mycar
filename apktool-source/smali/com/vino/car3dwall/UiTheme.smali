@@ -4,53 +4,111 @@
 
 
 # static fields
+.field private static final BOLD:Landroid/graphics/Typeface;
+
+.field private static final DISPLAY:Landroid/graphics/Typeface;
+
+.field static final ICON_STROKE:F = 2.0f
+
 .field private static final LIGHT:Landroid/graphics/Typeface;
 
 .field private static final MEDIUM:Landroid/graphics/Typeface;
 
 .field static final RADIUS_CARD:F = 22.0f
 
-.field static final RADIUS_CONTROL:F = 14.0f
+.field static final RADIUS_CONTROL:F = 16.0f
+
+.field static final RADIUS_DRAWER:F = 30.0f
 
 .field static final RADIUS_PILL:F = 999.0f
 
+.field static final RADIUS_SM:F = 12.0f
+
 .field private static final REGULAR:Landroid/graphics/Typeface;
 
-.field static final STROKE:F = 1.1f
+.field static final SPACE_1:F = 4.0f
+
+.field static final SPACE_2:F = 8.0f
+
+.field static final SPACE_3:F = 12.0f
+
+.field static final SPACE_4:F = 16.0f
+
+.field static final SPACE_5:F = 20.0f
+
+.field static final SPACE_6:F = 24.0f
+
+.field static final SPACE_7:F = 32.0f
+
+.field static final SPACE_8:F = 40.0f
+
+.field static final STROKE:F = 1.0f
+
+.field static final TYPE_BODY:F = 16.0f
+
+.field static final TYPE_CAPTION:F = 12.5f
+
+.field static final TYPE_DISPLAY:F = 88.0f
+
+.field static final TYPE_LABEL:F = 14.0f
+
+.field static final TYPE_METRIC:F = 23.0f
+
+.field static final TYPE_MICRO:F = 11.5f
+
+.field static final TYPE_TITLE:F = 20.0f
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .locals 4
 
-    .line 19
-    const-string v0, "sans-serif-light"
+    .line 43
+    const-string v0, "sans-serif-condensed"
 
-    const/4 v1, 0x0
+    const/4 v1, 0x1
 
     invoke-static {v0, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/vino/car3dwall/UiTheme;->DISPLAY:Landroid/graphics/Typeface;
+
+    .line 44
+    const-string v0, "sans-serif-light"
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object v0
 
     sput-object v0, Lcom/vino/car3dwall/UiTheme;->LIGHT:Landroid/graphics/Typeface;
 
-    .line 20
+    .line 45
     const-string v0, "sans-serif"
 
+    invoke-static {v0, v2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v3
+
+    sput-object v3, Lcom/vino/car3dwall/UiTheme;->REGULAR:Landroid/graphics/Typeface;
+
+    .line 46
+    const-string v3, "sans-serif-medium"
+
+    invoke-static {v3, v2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object v2
+
+    sput-object v2, Lcom/vino/car3dwall/UiTheme;->MEDIUM:Landroid/graphics/Typeface;
+
+    .line 47
     invoke-static {v0, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object v0
 
-    sput-object v0, Lcom/vino/car3dwall/UiTheme;->REGULAR:Landroid/graphics/Typeface;
-
-    .line 21
-    const-string v0, "sans-serif-medium"
-
-    invoke-static {v0, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
-
-    move-result-object v0
-
-    sput-object v0, Lcom/vino/car3dwall/UiTheme;->MEDIUM:Landroid/graphics/Typeface;
+    sput-object v0, Lcom/vino/car3dwall/UiTheme;->BOLD:Landroid/graphics/Typeface;
 
     return-void
 .end method
@@ -58,7 +116,7 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 23
+    .line 49
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -69,12 +127,12 @@
 
     if-eqz p0, :cond_0
 
-    const p0, -0xa02b01
+    const p0, -0x566401
 
     return p0
 
     :cond_0
-    const p0, -0xf7815c
+    const p0, -0x9dad27
 
     return p0
 .end method
@@ -84,7 +142,7 @@
 
     if-eqz p0, :cond_0
 
-    const p0, -0xfaebe1
+    const p0, -0xecf0d5
 
     return p0
 
@@ -94,12 +152,21 @@
     return p0
 .end method
 
+.method static bold()Landroid/graphics/Typeface;
+    .locals 1
+
+    .line 75
+    sget-object v0, Lcom/vino/car3dwall/UiTheme;->BOLD:Landroid/graphics/Typeface;
+
+    return-object v0
+.end method
+
 .method static card(Z)I
     .locals 0
 
     if-eqz p0, :cond_0
 
-    const p0, -0x26eee7da
+    const p0, -0x33eaebd6    # -3.9080104E7f
 
     return p0
 
@@ -112,31 +179,31 @@
 .method static card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
     .locals 0
 
-    .line 55
+    .line 91
     invoke-static {p1}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 56
+    .line 92
     invoke-virtual {p1, p4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 57
+    .line 93
     invoke-virtual {p0, p2, p3, p3, p1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     if-eqz p5, :cond_0
 
-    .line 59
+    .line 95
     sget-object p4, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, p4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    const p4, 0x3f8ccccd    # 1.1f
+    const/high16 p4, 0x3f800000    # 1.0f
 
-    .line 60
+    .line 96
     invoke-virtual {p1, p4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 61
+    .line 97
     invoke-virtual {p1, p5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 62
+    .line 98
     invoke-virtual {p0, p2, p3, p3, p1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     :cond_0
@@ -148,12 +215,12 @@
 
     if-eqz p0, :cond_0
 
-    const p0, -0x14e8ddcc
+    const p0, -0x14e4e6ce
 
     return p0
 
     :cond_0
-    const p0, -0x8000001
+    const p0, -0xd000001
 
     return p0
 .end method
@@ -163,42 +230,60 @@
 
     if-eqz p0, :cond_0
 
-    const p0, 0x2effffff
+    const p0, 0x2bffffff
 
     return p0
 
     :cond_0
-    const p0, 0x1a0d1a28
+    const p0, 0x1f131827
 
     return p0
 .end method
 
 .method static centered(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
-    .locals 0
+    .locals 1
 
-    .line 88
-    invoke-static {p1}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
+    .line 162
+    sget-object v0, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
-    .line 89
-    invoke-virtual {p1, p7}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
+    invoke-static {p1, p5, p6, p7, v0}, Lcom/vino/car3dwall/UiTheme;->prepareText(Landroid/graphics/Paint;FILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 90
-    invoke-virtual {p1, p5}, Landroid/graphics/Paint;->setTextSize(F)V
+    .line 163
+    invoke-virtual {p1}, Landroid/graphics/Paint;->ascent()F
 
-    .line 91
-    invoke-virtual {p1, p6}, Landroid/graphics/Paint;->setColor(I)V
+    move-result p5
 
-    .line 92
-    sget-object p5, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
+    invoke-virtual {p1}, Landroid/graphics/Paint;->descent()F
 
-    invoke-virtual {p1, p5}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
+    move-result p6
 
-    const/4 p5, 0x1
+    add-float/2addr p5, p6
 
-    .line 93
-    invoke-virtual {p1, p5}, Landroid/graphics/Paint;->setSubpixelText(Z)V
+    const/high16 p6, 0x3f000000    # 0.5f
 
-    .line 94
+    mul-float/2addr p5, p6
+
+    sub-float/2addr p4, p5
+
+    invoke-virtual {p0, p2, p3, p4, p1}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
+
+    return-void
+.end method
+
+.method static centeredNumeric(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;)V
+    .locals 1
+
+    .line 176
+    sget-object v0, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
+
+    invoke-static {p1, p5, p6, p7, v0}, Lcom/vino/car3dwall/UiTheme;->prepareText(Landroid/graphics/Paint;FILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+
+    .line 177
+    const-string p5, "tnum"
+
+    invoke-virtual {p1, p5}, Landroid/graphics/Paint;->setFontFeatureSettings(Ljava/lang/String;)V
+
+    .line 178
     invoke-virtual {p1}, Landroid/graphics/Paint;->ascent()F
 
     move-result p5
@@ -223,31 +308,31 @@
 .method static check(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFIF)V
     .locals 1
 
-    .line 112
+    .line 196
     invoke-static {p1}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 113
+    .line 197
     sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 114
+    .line 198
     invoke-virtual {p1, p6}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 115
+    .line 199
     sget-object p6, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {p1, p6}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 116
+    .line 200
     sget-object p6, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {p1, p6}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 117
+    .line 201
     invoke-virtual {p1, p5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 118
+    .line 202
     new-instance p5, Landroid/graphics/Path;
 
     invoke-direct {p5}, Landroid/graphics/Path;-><init>()V
@@ -264,7 +349,7 @@
 
     add-float/2addr v0, p3
 
-    .line 119
+    .line 203
     invoke-virtual {p5, p6, v0}, Landroid/graphics/Path;->moveTo(FF)V
 
     const p6, 0x3dcccccd    # 0.1f
@@ -279,7 +364,7 @@
 
     add-float/2addr v0, p3
 
-    .line 120
+    .line 204
     invoke-virtual {p5, p6, v0}, Landroid/graphics/Path;->lineTo(FF)V
 
     const p6, 0x3eeb851f    # 0.46f
@@ -294,13 +379,22 @@
 
     sub-float/2addr p3, p4
 
-    .line 121
+    .line 205
     invoke-virtual {p5, p2, p3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 122
+    .line 206
     invoke-virtual {p0, p5, p1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     return-void
+.end method
+
+.method static display()Landroid/graphics/Typeface;
+    .locals 1
+
+    .line 76
+    sget-object v0, Lcom/vino/car3dwall/UiTheme;->DISPLAY:Landroid/graphics/Typeface;
+
+    return-object v0
 .end method
 
 .method static divider(Z)I
@@ -308,12 +402,12 @@
 
     if-eqz p0, :cond_0
 
-    const p0, 0x22ffffff
+    const p0, 0x24ffffff
 
     return p0
 
     :cond_0
-    const p0, 0x1f0d1a28
+    const p0, 0x1f131827
 
     return p0
 .end method
@@ -321,20 +415,20 @@
 .method static divider(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFI)V
     .locals 1
 
-    .line 104
+    .line 188
     invoke-static {p1}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 105
+    .line 189
     sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
     const/high16 v0, 0x3f800000    # 1.0f
 
-    .line 106
+    .line 190
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 107
+    .line 191
     invoke-virtual {p1, p5}, Landroid/graphics/Paint;->setColor(I)V
 
     move-object p5, p1
@@ -343,7 +437,7 @@
 
     move p2, p4
 
-    .line 108
+    .line 192
     invoke-virtual/range {p0 .. p5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
     return-void
@@ -364,30 +458,30 @@
 
     move/from16 v8, p6
 
-    .line 138
+    .line 223
     invoke-static {v5}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 139
+    .line 224
     sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v5, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    const v9, 0x400ccccd    # 2.2f
+    const/high16 v9, 0x40000000    # 2.0f
 
-    .line 140
+    .line 225
     invoke-virtual {v5, v9}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 141
+    .line 226
     sget-object v2, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v5, v2}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 142
+    .line 227
     sget-object v2, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v5, v2}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 143
+    .line 228
     invoke-virtual {v5, v8}, Landroid/graphics/Paint;->setColor(I)V
 
     const/high16 v2, 0x3f000000    # 0.5f
@@ -430,7 +524,7 @@
 
     if-eq v1, v2, :cond_0
 
-    .line 194
+    .line 278
     new-instance v1, Landroid/graphics/RectF;
 
     sub-float v2, v6, v10
@@ -449,7 +543,7 @@
 
     mul-float/2addr v15, v10
 
-    .line 195
+    .line 279
     invoke-virtual {v0, v6, v7, v15, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     const v1, 0x3f51eb85    # 0.82f
@@ -470,12 +564,12 @@
 
     sub-float v4, v7, v10
 
-    .line 196
+    .line 280
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
     return-void
 
-    .line 182
+    .line 266
     :cond_0
     new-instance v1, Landroid/graphics/RectF;
 
@@ -499,7 +593,7 @@
 
     invoke-virtual {v0, v1, v14, v14, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 183
+    .line 267
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
@@ -510,7 +604,7 @@
 
     sub-float v3, v6, v2
 
-    .line 184
+    .line 268
     invoke-virtual {v1, v3, v4}, Landroid/graphics/Path;->moveTo(FF)V
 
     mul-float/2addr v13, v10
@@ -521,20 +615,20 @@
 
     sub-float v8, v7, v8
 
-    .line 185
+    .line 269
     invoke-virtual {v1, v3, v8}, Landroid/graphics/Path;->lineTo(FF)V
 
     add-float v3, v6, v13
 
-    .line 186
+    .line 270
     invoke-virtual {v1, v3, v8}, Landroid/graphics/Path;->lineTo(FF)V
 
     add-float/2addr v2, v6
 
-    .line 187
+    .line 271
     invoke-virtual {v1, v2, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 188
+    .line 272
     invoke-virtual {v0, v1, v5}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     const v1, 0x3ef5c28f    # 0.48f
@@ -553,12 +647,12 @@
 
     mul-float/2addr v10, v4
 
-    .line 189
+    .line 273
     invoke-virtual {v0, v2, v3, v10, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     add-float/2addr v1, v6
 
-    .line 190
+    .line 274
     invoke-virtual {v0, v1, v3, v10, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     return-void
@@ -581,13 +675,24 @@
 
     add-float v2, v7, v1
 
+    .line 256
+    sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v5, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    .line 257
+    invoke-virtual {v5, v9}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    .line 258
+    invoke-virtual {v5, v8}, Landroid/graphics/Paint;->setColor(I)V
+
     sub-float v1, v6, v10
 
     add-float v3, v6, v10
 
     move v4, v2
 
-    .line 171
+    .line 259
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
     move-object v14, v0
@@ -621,30 +726,16 @@
 
     goto :goto_1
 
-    .line 173
+    .line 261
     :goto_2
-    invoke-static {v0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
+    sget-object v3, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
-    .line 174
-    invoke-virtual {v0, v8}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v0, v3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
     const v3, 0x404ccccd    # 3.2f
 
-    .line 175
+    .line 262
     invoke-virtual {v14, v1, v2, v3, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
-
-    .line 176
-    sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
-
-    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
-
-    .line 177
-    invoke-virtual {v0, v9}, Landroid/graphics/Paint;->setStrokeWidth(F)V
-
-    .line 178
-    sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
-
-    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
     add-int/lit8 v13, v13, 0x1
 
@@ -664,7 +755,7 @@
 
     mul-float v17, v17, v10
 
-    .line 163
+    .line 248
     new-instance v1, Landroid/graphics/RectF;
 
     sub-float v2, v6, v10
@@ -685,7 +776,7 @@
 
     invoke-virtual {v14, v1, v8, v8, v0}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 164
+    .line 249
     new-instance v1, Landroid/graphics/RectF;
 
     add-float/2addr v6, v10
@@ -696,7 +787,7 @@
 
     invoke-virtual {v14, v1, v8, v8, v0}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 165
+    .line 250
     new-instance v1, Landroid/graphics/RectF;
 
     add-float v3, v7, v10
@@ -707,7 +798,7 @@
 
     invoke-virtual {v14, v1, v8, v8, v0}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 166
+    .line 251
     new-instance v1, Landroid/graphics/RectF;
 
     invoke-direct {v1, v9, v5, v6, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
@@ -719,14 +810,14 @@
     :cond_6
     move-object v14, v0
 
-    .line 154
+    .line 239
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     sub-float v8, v7, v10
 
-    .line 155
+    .line 240
     invoke-virtual {v0, v6, v8}, Landroid/graphics/Path;->moveTo(FF)V
 
     const v1, 0x3f19999a    # 0.6f
@@ -753,7 +844,7 @@
 
     move/from16 v5, p3
 
-    .line 156
+    .line 241
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
     add-float v1, p3, v10
@@ -770,10 +861,10 @@
 
     move v6, v8
 
-    .line 157
+    .line 242
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 158
+    .line 243
     invoke-virtual {v14, v0, v11}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
     const v0, 0x3e23d70a    # 0.16f
@@ -790,7 +881,7 @@
 
     mul-float/2addr v10, v2
 
-    .line 159
+    .line 244
     invoke-virtual {v14, v0, v1, v10, v11}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     return-void
@@ -800,7 +891,7 @@
 
     const p5, 0x3da3d70a    # 0.08f
 
-    .line 147
+    .line 232
     new-instance v1, Landroid/graphics/RectF;
 
     sub-float v2, p3, v10
@@ -829,7 +920,7 @@
 
     mul-float/2addr v4, v10
 
-    .line 148
+    .line 233
     invoke-virtual {v0, v1, v2, v4, v11}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     mul-float/2addr v3, v10
@@ -852,7 +943,7 @@
 
     move-object v5, v11
 
-    .line 149
+    .line 234
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
     move v1, v3
@@ -873,7 +964,7 @@
 
     move/from16 v2, p4
 
-    .line 150
+    .line 235
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
     move v1, v3
@@ -892,8 +983,172 @@
 
     move-object/from16 v0, p0
 
-    .line 151
+    .line 236
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+
+    return-void
+.end method
+
+.method static glass(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FZZ)V
+    .locals 16
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p1
+
+    move-object/from16 v2, p2
+
+    move/from16 v3, p3
+
+    .line 108
+    invoke-static {v1}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
+
+    if-eqz p4, :cond_3
+
+    if-eqz p5, :cond_0
+
+    const v4, -0xfdee0c3
+
+    goto :goto_0
+
+    :cond_0
+    const v4, -0x26e3e5ca
+
+    :goto_0
+    if-eqz p5, :cond_1
+
+    const v5, -0x14edefde
+
+    goto :goto_1
+
+    :cond_1
+    const v5, -0x33efefe1    # -3.7765244E7f
+
+    :goto_1
+    if-eqz p5, :cond_2
+
+    const v6, 0x36ffffff
+
+    goto :goto_4
+
+    :cond_2
+    const v6, 0x2bffffff
+
+    goto :goto_4
+
+    :cond_3
+    if-eqz p5, :cond_4
+
+    const v4, -0x8000001
+
+    goto :goto_2
+
+    :cond_4
+    const v4, -0x14000001
+
+    :goto_2
+    if-eqz p5, :cond_5
+
+    const v5, -0x140a0801
+
+    goto :goto_3
+
+    :cond_5
+    const v5, -0x260c0a01
+
+    :goto_3
+    const v6, 0x24131827
+
+    :goto_4
+    move v12, v4
+
+    move v13, v5
+
+    .line 121
+    sget-object v4, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v1, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    if-eqz p5, :cond_6
+
+    const/high16 v4, 0x41b00000    # 22.0f
+
+    goto :goto_5
+
+    :cond_6
+    const/high16 v4, 0x41800000    # 16.0f
+
+    :goto_5
+    if-eqz p5, :cond_7
+
+    const/high16 v5, 0x41200000    # 10.0f
+
+    goto :goto_6
+
+    :cond_7
+    const/high16 v5, 0x40e00000    # 7.0f
+
+    :goto_6
+    if-eqz p4, :cond_8
+
+    const/high16 v7, 0x73000000
+
+    goto :goto_7
+
+    :cond_8
+    const v7, 0x30101830
+
+    :goto_7
+    const/4 v15, 0x0
+
+    .line 122
+    invoke-virtual {v1, v4, v15, v5, v7}, Landroid/graphics/Paint;->setShadowLayer(FFFI)V
+
+    .line 124
+    new-instance v7, Landroid/graphics/LinearGradient;
+
+    iget v8, v2, Landroid/graphics/RectF;->left:F
+
+    iget v9, v2, Landroid/graphics/RectF;->top:F
+
+    iget v10, v2, Landroid/graphics/RectF;->right:F
+
+    iget v11, v2, Landroid/graphics/RectF;->bottom:F
+
+    sget-object v14, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    invoke-direct/range {v7 .. v14}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
+
+    invoke-virtual {v1, v7}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    .line 126
+    invoke-virtual {v0, v2, v3, v3, v1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+
+    const/4 v4, 0x0
+
+    .line 127
+    invoke-virtual {v1, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    const/4 v4, 0x0
+
+    .line 128
+    invoke-virtual {v1, v15, v15, v15, v4}, Landroid/graphics/Paint;->setShadowLayer(FFFI)V
+
+    .line 129
+    sget-object v4, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v1, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    .line 130
+    invoke-virtual {v1, v4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    .line 131
+    invoke-virtual {v1, v6}, Landroid/graphics/Paint;->setColor(I)V
+
+    .line 132
+    invoke-virtual {v0, v2, v3, v3, v1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     return-void
 .end method
@@ -901,14 +1156,25 @@
 .method static good(Z)I
     .locals 0
 
+    .line 62
+    invoke-static {p0}, Lcom/vino/car3dwall/UiTheme;->metric(Z)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static highlight(Z)I
+    .locals 0
+
     if-eqz p0, :cond_0
 
-    const p0, -0x971c5e
+    const p0, -0x8838
 
     return p0
 
     :cond_0
-    const p0, -0xf185b4
+    const p0, -0x2cc262
 
     return p0
 .end method
@@ -918,12 +1184,12 @@
 
     if-eqz p0, :cond_0
 
-    const p0, -0xd0801
+    const p0, -0x80601
 
     return p0
 
     :cond_0
-    const p0, -0xf2e5d8
+    const p0, -0xece7d9
 
     return p0
 .end method
@@ -931,7 +1197,7 @@
 .method static light()Landroid/graphics/Typeface;
     .locals 1
 
-    .line 40
+    .line 72
     sget-object v0, Lcom/vino/car3dwall/UiTheme;->LIGHT:Landroid/graphics/Typeface;
 
     return-object v0
@@ -940,10 +1206,25 @@
 .method static medium()Landroid/graphics/Typeface;
     .locals 1
 
-    .line 42
+    .line 74
     sget-object v0, Lcom/vino/car3dwall/UiTheme;->MEDIUM:Landroid/graphics/Typeface;
 
     return-object v0
+.end method
+
+.method static metric(Z)I
+    .locals 0
+
+    if-eqz p0, :cond_0
+
+    const p0, -0x830d58
+
+    return p0
+
+    :cond_0
+    const p0, -0xed7fc1
+
+    return p0
 .end method
 
 .method static muted(Z)I
@@ -951,12 +1232,12 @@
 
     if-eqz p0, :cond_0
 
-    const p0, -0x574834
+    const p0, -0x524832
 
     return p0
 
     :cond_0
-    const p0, -0xad9c86
+    const p0, -0xa69d8a
 
     return p0
 .end method
@@ -964,21 +1245,21 @@
 .method static outline(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FIF)V
     .locals 1
 
-    .line 67
+    .line 136
     invoke-static {p1}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
-    .line 68
+    .line 137
     sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 69
+    .line 138
     invoke-virtual {p1, p5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 70
+    .line 139
     invoke-virtual {p1, p4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 71
+    .line 140
     invoke-virtual {p0, p2, p3, p3, p1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     return-void
@@ -987,7 +1268,7 @@
 .method static pill(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFFLjava/lang/String;II)V
     .locals 6
 
-    .line 98
+    .line 182
     new-instance v2, Landroid/graphics/RectF;
 
     const/high16 v0, 0x3f000000    # 0.5f
@@ -1014,12 +1295,12 @@
 
     move v4, p7
 
-    .line 99
+    .line 183
     invoke-static/range {v0 .. v5}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
-    const/high16 p5, 0x41680000    # 14.5f
+    const/high16 p5, 0x41600000    # 14.0f
 
-    .line 100
+    .line 184
     sget-object p7, Lcom/vino/car3dwall/UiTheme;->MEDIUM:Landroid/graphics/Typeface;
 
     move p4, p3
@@ -1035,52 +1316,115 @@
     return-void
 .end method
 
+.method private static prepareText(Landroid/graphics/Paint;FILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+    .locals 0
+
+    .line 144
+    invoke-static {p0}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
+
+    .line 145
+    invoke-virtual {p0, p3}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
+
+    .line 146
+    invoke-virtual {p0, p1}, Landroid/graphics/Paint;->setTextSize(F)V
+
+    .line 147
+    invoke-virtual {p0, p2}, Landroid/graphics/Paint;->setColor(I)V
+
+    .line 148
+    invoke-virtual {p0, p4}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
+
+    const/4 p2, 0x1
+
+    .line 149
+    invoke-virtual {p0, p2}, Landroid/graphics/Paint;->setSubpixelText(Z)V
+
+    .line 150
+    invoke-virtual {p0, p2}, Landroid/graphics/Paint;->setAntiAlias(Z)V
+
+    const/high16 p2, 0x41c00000    # 24.0f
+
+    cmpl-float p2, p1, p2
+
+    if-ltz p2, :cond_0
+
+    const p1, -0x438a3d71    # -0.015f
+
+    goto :goto_0
+
+    :cond_0
+    const/high16 p2, 0x41480000    # 12.5f
+
+    cmpg-float p1, p1, p2
+
+    if-gtz p1, :cond_1
+
+    const p1, 0x3ca3d70a    # 0.02f
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p1, 0x0
+
+    .line 151
+    :goto_0
+    invoke-virtual {p0, p1}, Landroid/graphics/Paint;->setLetterSpacing(F)V
+
+    return-void
+.end method
+
 .method static regular()Landroid/graphics/Typeface;
     .locals 1
 
-    .line 41
+    .line 73
     sget-object v0, Lcom/vino/car3dwall/UiTheme;->REGULAR:Landroid/graphics/Typeface;
 
     return-object v0
 .end method
 
 .method static reset(Landroid/graphics/Paint;)V
-    .locals 2
+    .locals 3
 
     const/4 v0, 0x0
 
-    .line 45
+    .line 79
     invoke-virtual {p0, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 46
+    .line 80
     invoke-virtual {p0, v0}, Landroid/graphics/Paint;->setPathEffect(Landroid/graphics/PathEffect;)Landroid/graphics/PathEffect;
-
-    const/4 v0, 0x0
 
     const/4 v1, 0x0
 
-    .line 47
-    invoke-virtual {p0, v0, v0, v0, v1}, Landroid/graphics/Paint;->setShadowLayer(FFFI)V
+    const/4 v2, 0x0
 
-    .line 48
-    sget-object v0, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+    .line 81
+    invoke-virtual {p0, v2, v2, v2, v1}, Landroid/graphics/Paint;->setShadowLayer(FFFI)V
 
-    invoke-virtual {p0, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+    .line 82
+    sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
-    .line 49
-    sget-object v0, Landroid/graphics/Paint$Cap;->BUTT:Landroid/graphics/Paint$Cap;
+    invoke-virtual {p0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    invoke-virtual {p0, v0}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
+    .line 83
+    sget-object v1, Landroid/graphics/Paint$Cap;->BUTT:Landroid/graphics/Paint$Cap;
 
-    .line 50
-    sget-object v0, Landroid/graphics/Paint$Join;->MITER:Landroid/graphics/Paint$Join;
+    invoke-virtual {p0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    invoke-virtual {p0, v0}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
+    .line 84
+    sget-object v1, Landroid/graphics/Paint$Join;->MITER:Landroid/graphics/Paint$Join;
 
-    const/16 v0, 0xff
+    invoke-virtual {p0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 51
-    invoke-virtual {p0, v0}, Landroid/graphics/Paint;->setAlpha(I)V
+    const/16 v1, 0xff
+
+    .line 85
+    invoke-virtual {p0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
+
+    .line 86
+    invoke-virtual {p0, v2}, Landroid/graphics/Paint;->setLetterSpacing(F)V
+
+    .line 87
+    invoke-virtual {p0, v0}, Landroid/graphics/Paint;->setFontFeatureSettings(Ljava/lang/String;)V
 
     return-void
 .end method
@@ -1090,12 +1434,12 @@
 
     if-eqz p0, :cond_0
 
-    const p0, -0x59f6f2ec
+    const p0, -0x4ff7f8ee
 
     return p0
 
     :cond_0
-    const p0, 0x7a101a28
+    const p0, 0x7a101824
 
     return p0
 .end method
@@ -1105,12 +1449,12 @@
 
     if-eqz p0, :cond_0
 
-    const p0, 0x385fd4ff
+    const p0, 0x40a99bff
 
     return p0
 
     :cond_0
-    const p0, 0x26087ea4
+    const p0, 0x266252d9
 
     return p0
 .end method
@@ -1118,30 +1462,27 @@
 .method static text(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
     .locals 0
 
-    .line 76
-    invoke-static {p1}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
+    .line 156
+    invoke-static {p1, p5, p6, p7, p8}, Lcom/vino/car3dwall/UiTheme;->prepareText(Landroid/graphics/Paint;FILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    .line 77
-    invoke-virtual {p1, p7}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
+    .line 157
+    invoke-virtual {p0, p2, p3, p4, p1}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 78
-    invoke-virtual {p1, p5}, Landroid/graphics/Paint;->setTextSize(F)V
+    return-void
+.end method
 
-    .line 79
-    invoke-virtual {p1, p6}, Landroid/graphics/Paint;->setColor(I)V
+.method static textNumeric(Landroid/graphics/Canvas;Landroid/graphics/Paint;Ljava/lang/String;FFFILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
+    .locals 0
 
-    .line 80
-    invoke-virtual {p1, p8}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
+    .line 169
+    invoke-static {p1, p5, p6, p7, p8}, Lcom/vino/car3dwall/UiTheme;->prepareText(Landroid/graphics/Paint;FILandroid/graphics/Typeface;Landroid/graphics/Paint$Align;)V
 
-    const/4 p5, 0x1
+    .line 170
+    const-string p5, "tnum"
 
-    .line 81
-    invoke-virtual {p1, p5}, Landroid/graphics/Paint;->setSubpixelText(Z)V
+    invoke-virtual {p1, p5}, Landroid/graphics/Paint;->setFontFeatureSettings(Ljava/lang/String;)V
 
-    .line 82
-    invoke-virtual {p1, p5}, Landroid/graphics/Paint;->setAntiAlias(Z)V
-
-    .line 83
+    .line 171
     invoke-virtual {p0, p2, p3, p4, p1}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
     return-void
@@ -1150,14 +1491,14 @@
 .method static toggle(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;ZZ)V
     .locals 8
 
-    .line 126
+    .line 210
     invoke-virtual {p2}, Landroid/graphics/RectF;->height()F
 
     move-result v0
 
     if-eqz p3, :cond_0
 
-    .line 127
+    .line 211
     invoke-static {p4}, Lcom/vino/car3dwall/UiTheme;->accent(Z)I
 
     move-result v1
@@ -1184,7 +1525,7 @@
 
     move-object v4, p2
 
-    .line 128
+    .line 212
     invoke-static/range {v2 .. v7}, Lcom/vino/car3dwall/UiTheme;->card(Landroid/graphics/Canvas;Landroid/graphics/Paint;Landroid/graphics/RectF;FII)V
 
     const p0, 0x3ec28f5c    # 0.38f
@@ -1193,7 +1534,7 @@
 
     if-eqz p3, :cond_1
 
-    .line 130
+    .line 214
     iget p0, v4, Landroid/graphics/RectF;->right:F
 
     sub-float/2addr p0, v5
@@ -1205,13 +1546,13 @@
 
     add-float/2addr p0, v5
 
-    .line 131
+    .line 215
     :goto_1
     invoke-static {v3}, Lcom/vino/car3dwall/UiTheme;->reset(Landroid/graphics/Paint;)V
 
     if-eqz p3, :cond_2
 
-    .line 132
+    .line 216
     invoke-static {p4}, Lcom/vino/car3dwall/UiTheme;->accentInk(Z)I
 
     move-result p1
@@ -1221,7 +1562,7 @@
     :cond_2
     if-eqz p4, :cond_3
 
-    const p1, -0x271c0c
+    const p1, -0x1e1706
 
     goto :goto_2
 
@@ -1231,7 +1572,18 @@
     :goto_2
     invoke-virtual {v3, p1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 133
+    const/high16 p1, 0x3f800000    # 1.0f
+
+    const/high16 p2, 0x33000000
+
+    const/high16 p3, 0x40400000    # 3.0f
+
+    const/4 p4, 0x0
+
+    .line 217
+    invoke-virtual {v3, p3, p4, p1, p2}, Landroid/graphics/Paint;->setShadowLayer(FFFI)V
+
+    .line 218
     invoke-virtual {v4}, Landroid/graphics/RectF;->centerY()F
 
     move-result p1
@@ -1251,7 +1603,7 @@
     return p0
 
     :cond_0
-    const p0, 0x140d1a28
+    const p0, 0x140f172a
 
     return p0
 .end method
@@ -1261,12 +1613,12 @@
 
     if-eqz p0, :cond_0
 
-    const/16 p0, -0x3f95
+    const/16 p0, -0x3995
 
     return p0
 
     :cond_0
-    const p0, -0x47a300
+    const p0, -0x4bacf7
 
     return p0
 .end method

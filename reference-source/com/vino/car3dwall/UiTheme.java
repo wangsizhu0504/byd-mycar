@@ -1,74 +1,104 @@
 package com.vino.car3dwall;
 
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 
 /* JADX INFO: loaded from: classes.dex */
 final class UiTheme {
+    static final float ICON_STROKE = 2.0f;
     static final float RADIUS_CARD = 22.0f;
-    static final float RADIUS_CONTROL = 14.0f;
+    static final float RADIUS_CONTROL = 16.0f;
+    static final float RADIUS_DRAWER = 30.0f;
     static final float RADIUS_PILL = 999.0f;
-    static final float STROKE = 1.1f;
+    static final float RADIUS_SM = 12.0f;
+    static final float SPACE_1 = 4.0f;
+    static final float SPACE_2 = 8.0f;
+    static final float SPACE_3 = 12.0f;
+    static final float SPACE_4 = 16.0f;
+    static final float SPACE_5 = 20.0f;
+    static final float SPACE_6 = 24.0f;
+    static final float SPACE_7 = 32.0f;
+    static final float SPACE_8 = 40.0f;
+    static final float STROKE = 1.0f;
+    static final float TYPE_BODY = 16.0f;
+    static final float TYPE_CAPTION = 12.5f;
+    static final float TYPE_DISPLAY = 88.0f;
+    static final float TYPE_LABEL = 14.0f;
+    static final float TYPE_METRIC = 23.0f;
+    static final float TYPE_MICRO = 11.5f;
+    static final float TYPE_TITLE = 20.0f;
+    private static final Typeface DISPLAY = Typeface.create("sans-serif-condensed", 1);
     private static final Typeface LIGHT = Typeface.create("sans-serif-light", 0);
     private static final Typeface REGULAR = Typeface.create("sans-serif", 0);
     private static final Typeface MEDIUM = Typeface.create("sans-serif-medium", 0);
+    private static final Typeface BOLD = Typeface.create("sans-serif", 1);
 
     static int accent(boolean z) {
-        return z ? -10496769 : -16220508;
+        return z ? -5661697 : -10333479;
     }
 
     static int accentInk(boolean z) {
-        return z ? -16444385 : -1;
+        return z ? -15528149 : -1;
     }
 
     static int card(boolean z) {
-        return z ? -653191130 : -419430401;
+        return z ? -871033814 : -419430401;
     }
 
     static int cardElevated(boolean z) {
-        return z ? -350805452 : -134217729;
+        return z ? -350545614 : -218103809;
     }
 
     static int cardStroke(boolean z) {
-        return z ? 788529151 : 437066280;
+        return z ? 738197503 : 521345063;
     }
 
     static int divider(boolean z) {
-        return z ? 587202559 : 520952360;
+        return z ? 620756991 : 521345063;
     }
 
-    static int good(boolean z) {
-        return z ? -9903198 : -15828404;
+    static int highlight(boolean z) {
+        return z ? -34872 : -2933346;
     }
 
     static int ink(boolean z) {
-        return z ? -854017 : -15918552;
+        return z ? -525825 : -15525849;
+    }
+
+    static int metric(boolean z) {
+        return z ? -8588632 : -15564737;
     }
 
     static int muted(boolean z) {
-        return z ? -5720116 : -11377798;
+        return z ? -5392434 : -10919306;
     }
 
     static int scrim(boolean z) {
-        return z ? -1509356268 : 2047875624;
+        return z ? -1341651182 : 2047875108;
     }
 
     static int selected(boolean z) {
-        return z ? 945804543 : 638090916;
+        return z ? 1084857343 : 643977945;
     }
 
     static int track(boolean z) {
-        return z ? 620756991 : 336402984;
+        return z ? 620756991 : 336533290;
     }
 
     static int warn(boolean z) {
-        return z ? -16277 : -4694784;
+        return z ? -14741 : -4959479;
     }
 
     private UiTheme() {
+    }
+
+    static int good(boolean z) {
+        return metric(z);
     }
 
     static Typeface light() {
@@ -83,6 +113,14 @@ final class UiTheme {
         return MEDIUM;
     }
 
+    static Typeface bold() {
+        return BOLD;
+    }
+
+    static Typeface display() {
+        return DISPLAY;
+    }
+
     static void reset(Paint paint) {
         paint.setShader(null);
         paint.setPathEffect(null);
@@ -91,6 +129,8 @@ final class UiTheme {
         paint.setStrokeCap(Paint.Cap.BUTT);
         paint.setStrokeJoin(Paint.Join.MITER);
         paint.setAlpha(255);
+        paint.setLetterSpacing(0.0f);
+        paint.setFontFeatureSettings(null);
     }
 
     static void card(Canvas canvas, Paint paint, RectF rectF, float f, int i, int i2) {
@@ -105,6 +145,34 @@ final class UiTheme {
         }
     }
 
+    static void glass(Canvas canvas, Paint paint, RectF rectF, float f, boolean z, boolean z2) {
+        int i;
+        int i2;
+        int i3;
+        reset(paint);
+        if (z) {
+            i = z2 ? -266264771 : -652469706;
+            i2 = z2 ? -351137758 : -871362529;
+            i3 = z2 ? 922746879 : 738197503;
+        } else {
+            i = z2 ? -134217729 : -335544321;
+            i2 = z2 ? -336201729 : -638323201;
+            i3 = 605231143;
+        }
+        int i4 = i;
+        int i5 = i2;
+        paint.setStyle(Paint.Style.FILL);
+        paint.setShadowLayer(z2 ? RADIUS_CARD : 16.0f, 0.0f, z2 ? 10.0f : 7.0f, z ? 1929379840 : 806361136);
+        paint.setShader(new LinearGradient(rectF.left, rectF.top, rectF.right, rectF.bottom, i4, i5, Shader.TileMode.CLAMP));
+        canvas.drawRoundRect(rectF, f, f, paint);
+        paint.setShader(null);
+        paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(STROKE);
+        paint.setColor(i3);
+        canvas.drawRoundRect(rectF, f, f, paint);
+    }
+
     static void outline(Canvas canvas, Paint paint, RectF rectF, float f, int i, float f2) {
         reset(paint);
         paint.setStyle(Paint.Style.STROKE);
@@ -113,24 +181,42 @@ final class UiTheme {
         canvas.drawRoundRect(rectF, f, f, paint);
     }
 
-    static void text(Canvas canvas, Paint paint, String str, float f, float f2, float f3, int i, Typeface typeface, Paint.Align align) {
+    private static void prepareText(Paint paint, float f, int i, Typeface typeface, Paint.Align align) {
+        float f2;
         reset(paint);
         paint.setTypeface(typeface);
-        paint.setTextSize(f3);
+        paint.setTextSize(f);
         paint.setColor(i);
         paint.setTextAlign(align);
         paint.setSubpixelText(true);
         paint.setAntiAlias(true);
+        if (f >= SPACE_6) {
+            f2 = -0.015f;
+        } else {
+            f2 = f <= TYPE_CAPTION ? 0.02f : 0.0f;
+        }
+        paint.setLetterSpacing(f2);
+    }
+
+    static void text(Canvas canvas, Paint paint, String str, float f, float f2, float f3, int i, Typeface typeface, Paint.Align align) {
+        prepareText(paint, f3, i, typeface, align);
         canvas.drawText(str, f, f2, paint);
     }
 
     static void centered(Canvas canvas, Paint paint, String str, float f, float f2, float f3, int i, Typeface typeface) {
-        reset(paint);
-        paint.setTypeface(typeface);
-        paint.setTextSize(f3);
-        paint.setColor(i);
-        paint.setTextAlign(Paint.Align.CENTER);
-        paint.setSubpixelText(true);
+        prepareText(paint, f3, i, typeface, Paint.Align.CENTER);
+        canvas.drawText(str, f, f2 - ((paint.ascent() + paint.descent()) * 0.5f), paint);
+    }
+
+    static void textNumeric(Canvas canvas, Paint paint, String str, float f, float f2, float f3, int i, Typeface typeface, Paint.Align align) {
+        prepareText(paint, f3, i, typeface, align);
+        paint.setFontFeatureSettings("tnum");
+        canvas.drawText(str, f, f2, paint);
+    }
+
+    static void centeredNumeric(Canvas canvas, Paint paint, String str, float f, float f2, float f3, int i, Typeface typeface) {
+        prepareText(paint, f3, i, typeface, Paint.Align.CENTER);
+        paint.setFontFeatureSettings("tnum");
         canvas.drawText(str, f, f2 - ((paint.ascent() + paint.descent()) * 0.5f), paint);
     }
 
@@ -138,13 +224,13 @@ final class UiTheme {
         float f5 = f3 * 0.5f;
         float f6 = f4 * 0.5f;
         card(canvas, paint, new RectF(f - f5, f2 - f6, f5 + f, f2 + f6), f6, i, 0);
-        centered(canvas, paint, str, f, f2, 14.5f, i2, MEDIUM);
+        centered(canvas, paint, str, f, f2, TYPE_LABEL, i2, MEDIUM);
     }
 
     static void divider(Canvas canvas, Paint paint, float f, float f2, float f3, int i) {
         reset(paint);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
+        paint.setStrokeWidth(STROKE);
         paint.setColor(i);
         canvas.drawLine(f, f3, f2, f3, paint);
     }
@@ -174,9 +260,10 @@ final class UiTheme {
         if (z) {
             iAccentInk = accentInk(z2);
         } else {
-            iAccentInk = z2 ? -2563084 : -1;
+            iAccentInk = z2 ? -1971974 : -1;
         }
         paint.setColor(iAccentInk);
+        paint.setShadowLayer(3.0f, 0.0f, STROKE, 855638016);
         canvas.drawCircle(f3, rectF.centerY(), f2, paint);
     }
 
@@ -187,14 +274,14 @@ final class UiTheme {
         Paint paint2 = paint;
         reset(paint2);
         paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(2.2f);
+        paint2.setStrokeWidth(ICON_STROKE);
         paint2.setStrokeCap(Paint.Cap.ROUND);
         paint2.setStrokeJoin(Paint.Join.ROUND);
         paint2.setColor(i2);
         float f6 = f3 * 0.5f;
         if (i == 0) {
             float f7 = 0.78f * f6;
-            canvas2.drawRoundRect(new RectF(f - f6, f2 - f7, f + f6, f7 + f2), 4.0f, 4.0f, paint2);
+            canvas2.drawRoundRect(new RectF(f - f6, f2 - f7, f + f6, f7 + f2), SPACE_1, SPACE_1, paint2);
             float f8 = 0.28f * f6;
             canvas2.drawCircle(f - (0.35f * f6), f2 - f8, 0.18f * f6, paint2);
             float f9 = f - (0.1f * f6);
@@ -238,7 +325,7 @@ final class UiTheme {
             if (i == 4) {
                 float f25 = 0.88f * f6;
                 float f26 = f2 - (f6 * 0.08f);
-                canvas2.drawRoundRect(new RectF(f - f25, f26, f25 + f, f2 + (0.42f * f6)), 4.0f, 4.0f, paint2);
+                canvas2.drawRoundRect(new RectF(f - f25, f26, f25 + f, f2 + (0.42f * f6)), SPACE_1, SPACE_1, paint2);
                 Path path2 = new Path();
                 float f27 = 0.52f * f6;
                 path2.moveTo(f - f27, f26);
@@ -266,6 +353,9 @@ final class UiTheme {
         int i3 = -1;
         while (i3 <= 1) {
             float f36 = f2 + (i3 * f6 * 0.62f);
+            paint2.setStyle(Paint.Style.STROKE);
+            paint2.setStrokeWidth(ICON_STROKE);
+            paint2.setColor(i2);
             canvas2.drawLine(f - f6, f36, f + f6, f36, paint2);
             Canvas canvas3 = canvas2;
             Paint paint3 = paint2;
@@ -277,23 +367,15 @@ final class UiTheme {
                 } else {
                     f4 = 0.05f * f6;
                 }
-                reset(paint3);
-                paint3.setColor(i2);
+                paint3.setStyle(Paint.Style.FILL);
                 canvas3.drawCircle(f5, f36, 3.2f, paint3);
-                paint3.setStyle(Paint.Style.STROKE);
-                paint3.setStrokeWidth(2.2f);
-                paint3.setStrokeCap(Paint.Cap.ROUND);
                 i3++;
                 paint2 = paint3;
                 canvas2 = canvas3;
             }
             f5 = f4 + f;
-            reset(paint3);
-            paint3.setColor(i2);
+            paint3.setStyle(Paint.Style.FILL);
             canvas3.drawCircle(f5, f36, 3.2f, paint3);
-            paint3.setStyle(Paint.Style.STROKE);
-            paint3.setStrokeWidth(2.2f);
-            paint3.setStrokeCap(Paint.Cap.ROUND);
             i3++;
             paint2 = paint3;
             canvas2 = canvas3;

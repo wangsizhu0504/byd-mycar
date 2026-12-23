@@ -10,6 +10,7 @@ javac --release 17 -d "$BUILD/motion" \
 java -cp "$BUILD/motion" com.vino.car3dwall.MotionQualityTest
 javac --release 17 -d "$BUILD/layout" \
   "$ROOT/maintained/test-stubs/android/graphics/RectF.java" \
+  "$ROOT/maintained/src/main/java/com/vino/car3dwall/UiTokens.java" \
   "$ROOT/maintained/src/main/java/com/vino/car3dwall/HudLayout.java" \
   "$ROOT/maintained/src/test/java/com/vino/car3dwall/HudLayoutTest.java"
 java -cp "$BUILD/layout" com.vino.car3dwall.HudLayoutTest

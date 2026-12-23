@@ -152,7 +152,7 @@ final class Desk {
     }
 
     static float settingsY(int i) {
-        return 665.0f;
+        return 661.0f;
     }
 
     static float swatchX(int i) {

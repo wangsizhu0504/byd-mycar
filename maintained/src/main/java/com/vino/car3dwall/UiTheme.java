@@ -1,45 +1,79 @@
 package com.vino.car3dwall;
 
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 
 /**
- * Shared visual tokens and primitive drawing helpers for the rebuilt HUD.
- * Keeping colours, radii and typography here makes the hand-drawn Canvas UI
- * consistent and easy to restyle.
+ * Design tokens and primitives for 小迪桌面.
+ *
+ * <p>Palette, typography, spacing, radii, strokes and glass elevation are
+ * defined here once and consumed by both Hud and HudLayout. The dark palette
+ * follows the reference's deep violet glass + neon green telemetry + pink
+ * media accent; light mode is a high-contrast white glass counterpart.
  */
 final class UiTheme {
-    static final float RADIUS_CARD = 22f;
-    static final float RADIUS_CONTROL = 14f;
-    static final float RADIUS_PILL = 999f;
-    static final float STROKE = 1.1f;
+    // Backwards-compatible aliases; UiTokens is the single source of truth.
+    static final float SPACE_1 = UiTokens.SPACE_1;
+    static final float SPACE_2 = UiTokens.SPACE_2;
+    static final float SPACE_3 = UiTokens.SPACE_3;
+    static final float SPACE_4 = UiTokens.SPACE_4;
+    static final float SPACE_5 = UiTokens.SPACE_5;
+    static final float SPACE_6 = UiTokens.SPACE_6;
+    static final float SPACE_7 = UiTokens.SPACE_7;
+    static final float SPACE_8 = UiTokens.SPACE_8;
+    static final float RADIUS_SM = UiTokens.RADIUS_SM;
+    static final float RADIUS_CONTROL = UiTokens.RADIUS_CONTROL;
+    static final float RADIUS_CARD = UiTokens.RADIUS_CARD;
+    static final float RADIUS_DRAWER = UiTokens.RADIUS_DRAWER;
+    static final float RADIUS_PILL = UiTokens.RADIUS_PILL;
+    static final float STROKE = UiTokens.STROKE;
+    static final float ICON_STROKE = UiTokens.ICON_STROKE;
+    static final float TYPE_DISPLAY = UiTokens.TYPE_DISPLAY;
+    static final float TYPE_METRIC = UiTokens.TYPE_METRIC;
+    static final float TYPE_TITLE = UiTokens.TYPE_TITLE;
+    static final float TYPE_BODY = UiTokens.TYPE_BODY;
+    static final float TYPE_LABEL = UiTokens.TYPE_LABEL;
+    static final float TYPE_CAPTION = UiTokens.TYPE_CAPTION;
+    static final float TYPE_MICRO = UiTokens.TYPE_MICRO;
 
+    private static final Typeface DISPLAY = Typeface.create("sans-serif-condensed", Typeface.BOLD);
     private static final Typeface LIGHT = Typeface.create("sans-serif-light", Typeface.NORMAL);
     private static final Typeface REGULAR = Typeface.create("sans-serif", Typeface.NORMAL);
     private static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
+    private static final Typeface BOLD = Typeface.create("sans-serif", Typeface.BOLD);
 
     private UiTheme() {
     }
 
-    static int ink(boolean night) { return night ? 0xFFF2F7FF : 0xFF0D1A28; }
-    static int muted(boolean night) { return night ? 0xFFA8B7CC : 0xFF52637A; }
-    static int accent(boolean night) { return night ? 0xFF5FD4FF : 0xFF087EA4; }
-    static int accentInk(boolean night) { return night ? 0xFF05141F : 0xFFFFFFFF; }
-    static int card(boolean night) { return night ? 0xD9111826 : 0xE6FFFFFF; }
-    static int cardElevated(boolean night) { return night ? 0xEB172234 : 0xF7FFFFFF; }
-    static int cardStroke(boolean night) { return night ? 0x2EFFFFFF : 0x1A0D1A28; }
-    static int track(boolean night) { return night ? 0x24FFFFFF : 0x140D1A28; }
-    static int selected(boolean night) { return night ? 0x385FD4FF : 0x26087EA4; }
-    static int scrim(boolean night) { return night ? 0xA6090D14 : 0x7A101A28; }
-    static int good(boolean night) { return night ? 0xFF68E3A2 : 0xFF0E7A4C; }
-    static int warn(boolean night) { return night ? 0xFFFFC06B : 0xFFB85D00; }
-    static int divider(boolean night) { return night ? 0x22FFFFFF : 0x1F0D1A28; }
+    // ---- Colour tokens ---------------------------------------------------
+    static int ink(boolean night) { return night ? 0xFFF7F9FF : 0xFF131827; }
+    static int muted(boolean night) { return night ? 0xFFADB7CE : 0xFF596276; }
+    /** Interactive violet accent. */
+    static int accent(boolean night) { return night ? 0xFFA99BFF : 0xFF6252D9; }
+    static int accentInk(boolean night) { return night ? 0xFF130F2B : 0xFFFFFFFF; }
+    /** Neon green used for vehicle telemetry like the reference top bar. */
+    static int metric(boolean night) { return night ? 0xFF7CF2A8 : 0xFF12803F; }
+    /** Pink used for the scene/mini-card progress accent. */
+    static int highlight(boolean night) { return night ? 0xFFFF77C8 : 0xFFD33D9E; }
+    static int good(boolean night) { return metric(night); }
+    static int warn(boolean night) { return night ? 0xFFFFC66B : 0xFFB45309; }
+    static int card(boolean night) { return night ? 0xCC15142A : 0xE6FFFFFF; }
+    static int cardElevated(boolean night) { return night ? 0xEB1B1932 : 0xF2FFFFFF; }
+    static int cardStroke(boolean night) { return night ? 0x2BFFFFFF : 0x1F131827; }
+    static int track(boolean night) { return night ? 0x24FFFFFF : 0x140F172A; }
+    static int selected(boolean night) { return night ? 0x40A99BFF : 0x266252D9; }
+    static int scrim(boolean night) { return night ? 0xB0080712 : 0x7A101824; }
+    static int divider(boolean night) { return night ? 0x24FFFFFF : 0x1F131827; }
 
     static Typeface light() { return LIGHT; }
     static Typeface regular() { return REGULAR; }
     static Typeface medium() { return MEDIUM; }
+    static Typeface bold() { return BOLD; }
+    static Typeface display() { return DISPLAY; }
 
     static void reset(Paint p) {
         p.setShader(null);
@@ -49,6 +83,8 @@ final class UiTheme {
         p.setStrokeCap(Paint.Cap.BUTT);
         p.setStrokeJoin(Paint.Join.MITER);
         p.setAlpha(255);
+        p.setLetterSpacing(0f);
+        p.setFontFeatureSettings(null);
     }
 
     static void card(Canvas c, Paint p, RectF r, float radius, int fill, int stroke) {
@@ -63,6 +99,39 @@ final class UiTheme {
         }
     }
 
+    /**
+     * Translucent layered glass with a soft drop shadow and 1px inner
+     * highlight. Used only for major floating surfaces (dock, cards, drawer),
+     * not for every small control, to avoid visual noise and overdraw.
+     */
+    static void glass(Canvas c, Paint p, RectF r, float radius, boolean night, boolean elevated) {
+        reset(p);
+        int top;
+        int bottom;
+        int stroke;
+        if (night) {
+            top = elevated ? 0xF0211F3D : 0xD91C1A36;
+            bottom = elevated ? 0xEB121022 : 0xCC10101F;
+            stroke = elevated ? 0x36FFFFFF : 0x2BFFFFFF;
+        } else {
+            top = elevated ? 0xF7FFFFFF : 0xEBFFFFFF;
+            bottom = elevated ? 0xEBF5F7FF : 0xD9F3F5FF;
+            stroke = 0x24131827;
+        }
+        p.setStyle(Paint.Style.FILL);
+        p.setShadowLayer(elevated ? 22f : 16f, 0f, elevated ? 10f : 7f,
+                night ? 0x73000000 : 0x30101830);
+        p.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom,
+                top, bottom, Shader.TileMode.CLAMP));
+        c.drawRoundRect(r, radius, radius, p);
+        p.setShader(null);
+        p.setShadowLayer(0f, 0f, 0f, 0);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(STROKE);
+        p.setColor(stroke);
+        c.drawRoundRect(r, radius, radius, p);
+    }
+
     static void outline(Canvas c, Paint p, RectF r, float radius, int color, float width) {
         reset(p);
         p.setStyle(Paint.Style.STROKE);
@@ -71,8 +140,7 @@ final class UiTheme {
         c.drawRoundRect(r, radius, radius, p);
     }
 
-    static void text(Canvas c, Paint p, String s, float x, float baseline, float size, int color,
-                     Typeface typeface, Paint.Align align) {
+    private static void prepareText(Paint p, float size, int color, Typeface typeface, Paint.Align align) {
         reset(p);
         p.setTypeface(typeface);
         p.setTextSize(size);
@@ -80,24 +148,40 @@ final class UiTheme {
         p.setTextAlign(align);
         p.setSubpixelText(true);
         p.setAntiAlias(true);
+        p.setLetterSpacing(size >= 24f ? -0.015f : (size <= TYPE_CAPTION ? 0.02f : 0f));
+    }
+
+    static void text(Canvas c, Paint p, String s, float x, float baseline, float size, int color,
+                     Typeface typeface, Paint.Align align) {
+        prepareText(p, size, color, typeface, align);
         c.drawText(s, x, baseline, p);
     }
 
     static void centered(Canvas c, Paint p, String s, float cx, float cy, float size, int color,
                          Typeface typeface) {
-        reset(p);
-        p.setTypeface(typeface);
-        p.setTextSize(size);
-        p.setColor(color);
-        p.setTextAlign(Paint.Align.CENTER);
-        p.setSubpixelText(true);
+        prepareText(p, size, color, typeface, Paint.Align.CENTER);
+        c.drawText(s, cx, cy - ((p.ascent() + p.descent()) * 0.5f), p);
+    }
+
+    /** Tabular-figure variant for timers, FPS, pressure and other changing values. */
+    static void textNumeric(Canvas c, Paint p, String s, float x, float baseline, float size, int color,
+                            Typeface typeface, Paint.Align align) {
+        prepareText(p, size, color, typeface, align);
+        p.setFontFeatureSettings("tnum");
+        c.drawText(s, x, baseline, p);
+    }
+
+    static void centeredNumeric(Canvas c, Paint p, String s, float cx, float cy, float size, int color,
+                                Typeface typeface) {
+        prepareText(p, size, color, typeface, Paint.Align.CENTER);
+        p.setFontFeatureSettings("tnum");
         c.drawText(s, cx, cy - ((p.ascent() + p.descent()) * 0.5f), p);
     }
 
     static void pill(Canvas c, Paint p, float cx, float cy, float w, float h, String label, int fill, int textColor) {
         RectF r = new RectF(cx - w * 0.5f, cy - h * 0.5f, cx + w * 0.5f, cy + h * 0.5f);
         card(c, p, r, h * 0.5f, fill, 0);
-        centered(c, p, label, cx, cy, 14.5f, textColor, MEDIUM);
+        centered(c, p, label, cx, cy, TYPE_LABEL, textColor, MEDIUM);
     }
 
     static void divider(Canvas c, Paint p, float x1, float x2, float y, int color) {
@@ -129,15 +213,16 @@ final class UiTheme {
         float thumbR = h * 0.38f;
         float cx = checked ? r.right - h * 0.5f : r.left + h * 0.5f;
         reset(p);
-        p.setColor(checked ? accentInk(night) : (night ? 0xFFD8E3F4 : 0xFFFFFFFF));
+        p.setColor(checked ? accentInk(night) : (night ? 0xFFE1E8FA : 0xFFFFFFFF));
+        p.setShadowLayer(3f, 0f, 1f, 0x33000000);
         c.drawCircle(cx, r.centerY(), thumbR, p);
     }
 
-    /** Four simple line icons used by the bottom dock. */
+    /** Six line icons used by the dock; one stroke weight and one visual family. */
     static void dockIcon(Canvas c, Paint p, int icon, float cx, float cy, float size, int color) {
         reset(p);
         p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(2.2f);
+        p.setStrokeWidth(ICON_STROKE);
         p.setStrokeCap(Paint.Cap.ROUND);
         p.setStrokeJoin(Paint.Join.ROUND);
         p.setColor(color);
@@ -168,14 +253,13 @@ final class UiTheme {
             case 3: // system / sliders
                 for (int i = -1; i <= 1; i++) {
                     float y = cy + i * s * 0.62f;
+                    p.setStyle(Paint.Style.STROKE);
+                    p.setStrokeWidth(ICON_STROKE);
+                    p.setColor(color);
                     c.drawLine(cx - s, y, cx + s, y, p);
                     float knob = i == 0 ? cx + s * 0.35f : (i < 0 ? cx - s * 0.3f : cx + s * 0.05f);
-                    reset(p);
-                    p.setColor(color);
+                    p.setStyle(Paint.Style.FILL);
                     c.drawCircle(knob, y, 3.2f, p);
-                    p.setStyle(Paint.Style.STROKE);
-                    p.setStrokeWidth(2.2f);
-                    p.setStrokeCap(Paint.Cap.ROUND);
                 }
                 break;
             case 4: // vehicle read-only status / car

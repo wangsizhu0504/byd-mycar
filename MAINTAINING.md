@@ -6,7 +6,8 @@
    - `Desk`：状态、偏好、触控热区、设置/场景/外观/组件/系统四个 Tab、画布与诊断/日志/车漆/车牌子页。
    - `Hud`：整层 Cache Canvas HUD、首页、设置抽屉、壁纸选择、胎压、公告/同意/报告/诊断/车漆/车牌绘制。
    - `HudLayout`：绘制与触控共用的虚拟 720 高布局几何（唯一热区来源）。
-   - `UiTheme`：深浅主题颜色、圆角、字体、开关/图标绘制。
+   - `UiTokens`：与平台无关的间距、圆角、字号 token，可被主机测试直接引用。
+   - `UiTheme`：深浅主题颜色、字体、玻璃材质/阴影、开关/图标绘制。
    - `WeatherPolicy` / `WeatherCadence`：天气节奏与粒子预算；`WeatherPolicy.setParticleQuality` 由 Desk 读写。
    - `MotionQuality`：动态分辨率与帧率自适应。
    - `TyreProjection`：把 `Orbit.vp/eye` 与 `VehicleProfile.wheelList` 的可见轮胎投影到屏幕像素，写入 `Desk.tyre*`；由 `Renderer.render` 在 `Hud.draw` 前调用。

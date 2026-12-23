@@ -11,7 +11,7 @@ final class HudLayout {
     static final float DRAWER_MARGIN = 18.0f;
     static final float DRAWER_W = 500.0f;
     static final float LIST_ROW = 46.0f;
-    static final float MARGIN = 28.0f;
+    static final float MARGIN = 32.0f;
     static final float MODAL_W = 444.0f;
     static final float ORDER_ROW = 34.0f;
     static final float TAB_COUNT = 4.0f;
@@ -28,11 +28,11 @@ final class HudLayout {
     }
 
     static RectF topStatusRect(float f) {
-        return new RectF(32.0f, DRAWER_MARGIN, 238.0f, 108.0f);
+        return new RectF(36.0f, DRAWER_MARGIN, 242.0f, 108.0f);
     }
 
     static RectF clockRect(float f) {
-        return new RectF(32.0f, 146.0f, 388.0f, 284.0f);
+        return new RectF(36.0f, 146.0f, 392.0f, 284.0f);
     }
 
     static RectF statusRect(float f) {
@@ -41,7 +41,7 @@ final class HudLayout {
     }
 
     static RectF miniCard(float f) {
-        return new RectF(MARGIN, 566.0f, Math.min(258.0f, f * 0.225f) + MARGIN, 692.0f);
+        return new RectF(MARGIN, 562.0f, Math.min(258.0f, f * 0.225f) + MARGIN, 688.0f);
     }
 
     static RectF miniThumb(float f) {
@@ -66,18 +66,18 @@ final class HudLayout {
 
     static RectF fallbackSettings(float f) {
         float f2 = f - MARGIN;
-        return new RectF(f2 - 54.0f, 638.0f, f2, 692.0f);
+        return new RectF(f2 - 54.0f, 634.0f, f2, 688.0f);
     }
 
     static RectF restorePill(float f) {
         float f2 = f * 0.5f;
-        return new RectF(f2 - DOCK_ITEM_W, 654.0f, f2 + DOCK_ITEM_W, 692.0f);
+        return new RectF(f2 - DOCK_ITEM_W, 650.0f, f2 + DOCK_ITEM_W, 688.0f);
     }
 
     static RectF dock(float f, int i) {
         float fMax = (Math.max(1, i) * DOCK_ITEM_W) + 16.0f;
         float f2 = (f * 0.5f) - (0.5f * fMax);
-        return new RectF(f2, 624.0f, fMax + f2, 692.0f);
+        return new RectF(f2, 620.0f, fMax + f2, 688.0f);
     }
 
     static RectF dockItem(float f, int i, int i2) {

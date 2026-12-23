@@ -311,7 +311,7 @@ final class Hud {
         if (this.d.showClock || this.d.showDate) {
             Calendar calendar = Calendar.getInstance();
             if (this.d.showClock) {
-                UiTheme.text(canvas, this.tp, String.format(Locale.US, "%02d:%02d", Integer.valueOf(calendar.get(11)), Integer.valueOf(calendar.get(12))), 42.0f, 194.0f, 88.0f, UiTheme.ink(z), UiTheme.light(), Paint.Align.LEFT);
+                UiTheme.textNumeric(canvas, this.tp, String.format(Locale.US, "%02d:%02d", Integer.valueOf(calendar.get(11)), Integer.valueOf(calendar.get(12))), 42.0f, 194.0f, 88.0f, UiTheme.ink(z), UiTheme.display(), Paint.Align.LEFT);
             }
             if (this.d.showDate) {
                 UiTheme.text(canvas, this.tp, String.format(Locale.CHINA, "%s · %d月%d日", weekDay(calendar.get(MODE_PAINT)), Integer.valueOf(calendar.get(MODE_TYRES) + MODE_SETTINGS), Integer.valueOf(calendar.get(MODE_REPORT))), 46.0f, this.d.showClock ? 232.0f : 160.0f, 20.0f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
@@ -979,7 +979,7 @@ final class Hud {
 
     private void drawMiniCard(Canvas canvas, float f, boolean z) {
         RectF rectFMiniCard = HudLayout.miniCard(f);
-        UiTheme.card(canvas, this.p, rectFMiniCard, 22.0f, UiTheme.card(z), UiTheme.cardStroke(z));
+        UiTheme.glass(canvas, this.p, rectFMiniCard, 22.0f, z, false);
         RectF rectFMiniThumb = HudLayout.miniThumb(f);
         canvas.save();
         Path path = new Path();
@@ -1004,11 +1004,13 @@ final class Hud {
         drawMiniArrow(canvas, HudLayout.miniNext(f), true, z);
         RectF rectF = new RectF(rectFMiniCard.left + 10.0f, rectFMiniCard.bottom - 10.0f, rectFMiniCard.right - 12.0f, rectFMiniCard.bottom - 7.0f);
         UiTheme.card(canvas, this.p, rectF, 1.5f, UiTheme.track(z), MODE_HOME);
-        UiTheme.card(canvas, this.p, new RectF(rectF.left, rectF.top, rectF.left + (rectF.width() * ((this.d.theme + 1.0f) / Desk.SCENES.length)), rectF.bottom), 1.5f, UiTheme.accent(z), MODE_HOME);
+        UiTheme.card(canvas, this.p, new RectF(rectF.left, rectF.top, rectF.left + (rectF.width() * ((this.d.theme + 1.0f) / Desk.SCENES.length)), rectF.bottom), 1.5f, UiTheme.highlight(z), MODE_HOME);
     }
 
     private void drawMiniArrow(Canvas canvas, RectF rectF, boolean z, boolean z2) {
         UiTheme.reset(this.p);
+        this.p.setColor(UiTheme.track(z2));
+        canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() * 0.5f, this.p);
         this.p.setStyle(Paint.Style.STROKE);
         this.p.setStrokeWidth(1.9f);
         this.p.setStrokeCap(Paint.Cap.ROUND);
@@ -1041,7 +1043,7 @@ final class Hud {
 
     private void drawWeatherCard(Canvas canvas, float f, boolean z) {
         RectF rectFStatusRect = HudLayout.statusRect(f);
-        UiTheme.card(canvas, this.p, rectFStatusRect, 22.0f, UiTheme.card(z), UiTheme.cardStroke(z));
+        UiTheme.glass(canvas, this.p, rectFStatusRect, 22.0f, z, false);
         float f2 = 38.0f + rectFStatusRect.left;
         float fCenterY = rectFStatusRect.centerY() - 2.0f;
         if (this.d.theme == MODE_TYRES) {
@@ -1050,7 +1052,7 @@ final class Hud {
             drawSunIcon(canvas, f2, fCenterY, 14.0f, this.d.theme == MODE_SETTINGS ? UiTheme.warn(z) : UiTheme.accent(z));
         }
         UiTheme.text(canvas, this.tp, this.d.weatherTitle(), rectFStatusRect.left + 68.0f, rectFStatusRect.top + 39.0f, 20.0f, UiTheme.ink(z), UiTheme.medium(), Paint.Align.LEFT);
-        UiTheme.text(canvas, this.tp, this.d.sceneStatusText(), rectFStatusRect.left + 68.0f, rectFStatusRect.top + 63.0f, 13.5f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
+        UiTheme.text(canvas, this.tp, this.d.sceneStatusText(), rectFStatusRect.left + 68.0f, rectFStatusRect.top + 63.0f, 12.5f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
     }
 
     private void drawSunIcon(Canvas canvas, float f, float f2, float f3, int i) {
@@ -1085,21 +1087,30 @@ final class Hud {
 
     private void drawDock(Canvas canvas, float f, boolean z) {
         int length = this.d.dockOrder.length;
-        UiTheme.card(canvas, this.p, HudLayout.dock(f, length), 28.0f, z ? -653191130 : -419430401, UiTheme.cardStroke(z));
+        RectF rectFDock = HudLayout.dock(f, length);
+        UiTheme.glass(canvas, this.p, rectFDock, 30.0f, z, false);
         for (int i = MODE_HOME; i < length; i += MODE_SETTINGS) {
             RectF rectFDockItem = HudLayout.dockItem(f, length, i);
             int i2 = this.d.dockOrder[i];
-            UiTheme.dockIcon(canvas, this.p, i2, rectFDockItem.centerX(), rectFDockItem.top + 23.0f, 21.0f, UiTheme.accent(z));
-            UiTheme.centered(canvas, this.tp, Desk.DOCK_NAMES[i2], rectFDockItem.centerX(), rectFDockItem.bottom - 13.0f, 12.5f, UiTheme.ink(z), UiTheme.medium());
+            boolean z2 = i2 == 0 ? true : MODE_HOME;
+            if (i == length - 1) {
+                UiTheme.reset(this.p);
+                this.p.setStyle(Paint.Style.STROKE);
+                this.p.setStrokeWidth(1.0f);
+                this.p.setColor(UiTheme.divider(z));
+                canvas.drawLine(rectFDockItem.left - 5.0f, rectFDock.top + 16.0f, rectFDockItem.left - 5.0f, rectFDock.bottom - 16.0f, this.p);
+            }
+            UiTheme.dockIcon(canvas, this.p, i2, rectFDockItem.centerX(), rectFDockItem.top + 23.0f, 21.0f, z2 ? UiTheme.ink(z) : UiTheme.muted(z));
+            UiTheme.centered(canvas, this.tp, Desk.DOCK_NAMES[i2], rectFDockItem.centerX(), rectFDockItem.bottom - 13.0f, 12.5f, z2 ? UiTheme.ink(z) : UiTheme.muted(z), z2 ? UiTheme.medium() : UiTheme.regular());
         }
     }
 
     private void drawTyres(Canvas canvas, float f) {
         String str;
         boolean z = this.d.night;
-        RectF rectF = new RectF(28.0f, 196.0f, 380.0f, 330.0f);
-        UiTheme.card(canvas, this.p, rectF, 24.0f, UiTheme.card(z), UiTheme.cardStroke(z));
-        UiTheme.text(canvas, this.tp, "胎压监测", rectF.left + 22.0f, rectF.top + 38.0f, 22.0f, UiTheme.ink(z), UiTheme.medium(), Paint.Align.LEFT);
+        RectF rectF = new RectF(32.0f, 196.0f, 384.0f, 330.0f);
+        UiTheme.glass(canvas, this.p, rectF, 22.0f, z, false);
+        UiTheme.text(canvas, this.tp, "胎压监测", rectF.left + 22.0f, rectF.top + 38.0f, 20.0f, UiTheme.ink(z), UiTheme.medium(), Paint.Align.LEFT);
         if (!this.d.showTyreLabels) {
             str = "胎压标注已关闭，可在“组件”中重新开启。";
         } else {
@@ -1116,7 +1127,7 @@ final class Hud {
         this.p.setColor(UiTheme.scrim(z));
         canvas.drawRect(0.0f, 0.0f, f, 720.0f, this.p);
         RectF rectFDrawer = HudLayout.drawer(f);
-        UiTheme.card(canvas, this.p, rectFDrawer, 28.0f, UiTheme.cardElevated(z), UiTheme.cardStroke(z));
+        UiTheme.glass(canvas, this.p, rectFDrawer, 30.0f, z, true);
         UiTheme.text(canvas, this.tp, "壁纸与桌面", 24.0f + rectFDrawer.left, rectFDrawer.top + 48.0f, 25.0f, UiTheme.ink(z), UiTheme.medium(), Paint.Align.LEFT);
         RectF rectFCloseRect = HudLayout.closeRect(f);
         UiTheme.card(canvas, this.p, rectFCloseRect, 20.0f, UiTheme.track(z), MODE_HOME);
@@ -1168,7 +1179,7 @@ final class Hud {
             }
             RectF rectFWallpaperCard = HudLayout.wallpaperCard(f, i);
             boolean z2 = this.d.theme != i ? MODE_HOME : true;
-            UiTheme.card(canvas, this.p, rectFWallpaperCard, 20.0f, UiTheme.card(z), MODE_HOME);
+            UiTheme.glass(canvas, this.p, rectFWallpaperCard, 20.0f, z, false);
             Bitmap bitmapThumb = thumb(i, z);
             RectF rectF = new RectF(rectFWallpaperCard.left, rectFWallpaperCard.top, rectFWallpaperCard.right, rectFWallpaperCard.top + 108.0f);
             canvas.save();
@@ -1372,7 +1383,7 @@ final class Hud {
         canvas.translate((i * 0.5f) - (296.0f * fNoticeScale), fNoticeTop);
         canvas.scale(fNoticeScale, fNoticeScale);
         boolean z = this.d.night;
-        UiTheme.card(canvas, this.p, new RectF(1.0f, 1.0f, 591.0f, 327.0f), 28.0f, UiTheme.cardElevated(z), UiTheme.cardStroke(z));
+        UiTheme.glass(canvas, this.p, new RectF(1.0f, 1.0f, 591.0f, 327.0f), 28.0f, z, true);
         UiTheme.text(canvas, this.tp, "免责声明", 34.0f, 48.0f, 24.0f, UiTheme.ink(z), UiTheme.medium(), Paint.Align.LEFT);
         UiTheme.text(canvas, this.tp, "仅限停车时使用，驾驶过程中请勿使用", 34.0f, 86.0f, 20.0f, UiTheme.warn(z), UiTheme.medium(), Paint.Align.LEFT);
         UiTheme.text(canvas, this.tp, "仅供个人体验，请勿商用。车况请以仪表为准。", 34.0f, 124.0f, 16.0f, UiTheme.ink(z), UiTheme.regular(), Paint.Align.LEFT);
@@ -1399,7 +1410,7 @@ final class Hud {
         canvas.translate((i * 0.5f) - (264.0f * fScale), pVar);
         canvas.scale(fScale, fScale);
         boolean z = this.d.night;
-        UiTheme.card(canvas, this.p, new RectF(0.0f, 0.0f, 528.0f, fHeight), 26.0f, UiTheme.cardElevated(z), UiTheme.cardStroke(z));
+        UiTheme.glass(canvas, this.p, new RectF(0.0f, 0.0f, 528.0f, fHeight), 26.0f, z, true);
         Objects.requireNonNull(notice);
         int iAccent = UiTheme.accent(z);
         Paint paint = this.tp;
@@ -1462,7 +1473,7 @@ final class Hud {
         canvas.restore();
     }
 
-    /* JADX WARN: Failed to find 'out' block for switch in B:9:0x0073. Please report as an issue. */
+    /* JADX WARN: Failed to find 'out' block for switch in B:9:0x006a. Please report as an issue. */
     private void drawReportCard(Canvas canvas, float f) {
         String str;
         String str2;
@@ -1472,7 +1483,7 @@ final class Hud {
         canvas.save();
         canvas.translate(rectFModal.left, rectFModal.top);
         boolean z = this.d.night;
-        UiTheme.card(canvas, this.p, new RectF(0.0f, 0.0f, 444.0f, 476.0f), 26.0f, UiTheme.cardElevated(z), UiTheme.cardStroke(z));
+        UiTheme.glass(canvas, this.p, new RectF(0.0f, 0.0f, 444.0f, 476.0f), 26.0f, z, true);
         drawCloseIcon(canvas, 388.0f, 44.0f, 18.0f, z);
         Reports reports = this.d.reports;
         if (this.d.diagnostics && Reports.awaitingUpload(reports.page)) {
@@ -1646,7 +1657,7 @@ final class Hud {
         canvas.save();
         canvas.translate(rectFModal.left, rectFModal.top);
         boolean z = this.d.night;
-        UiTheme.card(canvas, this.p, new RectF(0.0f, 0.0f, 444.0f, 476.0f), 26.0f, UiTheme.cardElevated(z), UiTheme.cardStroke(z));
+        UiTheme.glass(canvas, this.p, new RectF(0.0f, 0.0f, 444.0f, 476.0f), 26.0f, z, true);
         UiTheme.reset(this.p);
         this.p.setStyle(Paint.Style.STROKE);
         this.p.setStrokeWidth(2.0f);
@@ -1708,7 +1719,7 @@ final class Hud {
         canvas.translate(rectFModal.left, rectFModal.top);
         boolean z = this.d.night;
         Paints.Editor editor = this.d.editor;
-        UiTheme.card(canvas, this.p, new RectF(0.0f, 0.0f, 444.0f, 560.0f), 26.0f, UiTheme.cardElevated(z), UiTheme.cardStroke(z));
+        UiTheme.glass(canvas, this.p, new RectF(0.0f, 0.0f, 444.0f, 560.0f), 26.0f, z, true);
         UiTheme.text(canvas, this.tp, "自定义车漆", 28.0f, 48.0f, 22.0f, UiTheme.ink(z), UiTheme.medium(), Paint.Align.LEFT);
         drawCloseIcon(canvas, 388.0f, 44.0f, 18.0f, z);
         UiTheme.card(canvas, this.p, new RectF(197.0f, 22.0f, 353.0f, 66.0f), 14.0f, UiTheme.track(z), MODE_HOME);
@@ -1836,7 +1847,7 @@ final class Hud {
         canvas.save();
         canvas.translate(rectFModal.left, rectFModal.top);
         boolean z = this.d.night;
-        UiTheme.card(canvas, this.p, new RectF(0.0f, 0.0f, 444.0f, 560.0f), 26.0f, UiTheme.cardElevated(z), UiTheme.cardStroke(z));
+        UiTheme.glass(canvas, this.p, new RectF(0.0f, 0.0f, 444.0f, 560.0f), 26.0f, z, true);
         UiTheme.text(canvas, this.tp, "编辑车牌", 28.0f, 48.0f, 22.0f, UiTheme.ink(z), UiTheme.medium(), Paint.Align.LEFT);
         drawCloseIcon(canvas, 388.0f, 44.0f, 18.0f, z);
         String str = this.d.draft == null ? "        " : this.d.draft;

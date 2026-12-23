@@ -43,7 +43,7 @@
 - **轮胎标注小纹理**：每个轮胎标签单独缓存小尺寸纹理，按帧只更新 GL 位置，不因相机拖动重绘整张 HUD。
 - 其余动态分辨率、雪天预算、内存恢复、Direct Boot/壁纸服务逻辑保留。
 
-详细数据见 [PERFORMANCE.md](PERFORMANCE.md)。
+详细数据见 [PERFORMANCE.md](PERFORMANCE.md)，设计拆解与 token 体系见 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)。
 
 ## 工程结构
 

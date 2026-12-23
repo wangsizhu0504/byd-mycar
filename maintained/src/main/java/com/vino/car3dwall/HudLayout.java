@@ -12,7 +12,7 @@ import android.graphics.RectF;
  */
 final class HudLayout {
     static final float BASE_H = 720f;
-    static final float MARGIN = 28f;
+    static final float MARGIN = UiTokens.SPACE_7;
     static final float DRAWER_MARGIN = 18f;
     static final float DRAWER_W = 500f;
     static final float DRAWER_H = 684f;

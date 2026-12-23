@@ -277,7 +277,8 @@ final class Hud {
             if (d.showClock) {
                 String time = String.format(Locale.US, "%02d:%02d",
                         cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
-                UiTheme.text(canvas, tp, time, 42f, 194f, 88f, UiTheme.ink(night), UiTheme.light(), Paint.Align.LEFT);
+                UiTheme.textNumeric(canvas, tp, time, 42f, 194f, UiTheme.TYPE_DISPLAY,
+                        UiTheme.ink(night), UiTheme.display(), Paint.Align.LEFT);
             }
             if (d.showDate) {
                 String date = String.format(Locale.CHINA, "%s · %d月%d日",
@@ -328,13 +329,14 @@ final class Hud {
             float tagW = state.online ? 58f : 72f;
             RectF tagRect = new RectF(40f, 24f, 40f + tagW, 49f);
             UiTheme.card(canvas, p, tagRect, 13f, UiTheme.track(night), 0);
-            UiTheme.centered(canvas, tp, tag, tagRect.centerX(), tagRect.centerY(), 12.5f,
+            UiTheme.centered(canvas, tp, tag, tagRect.centerX(), tagRect.centerY(), UiTheme.TYPE_CAPTION,
                     statusColor, UiTheme.medium());
             String main = state.online ? "在线" : (state.canRequest ? "授权" : "离线");
-            UiTheme.text(canvas, tp, main, 40f, 83f, 30f, statusColor, UiTheme.medium(), Paint.Align.LEFT);
+            UiTheme.text(canvas, tp, main, 40f, 83f, 32f, statusColor, UiTheme.display(), Paint.Align.LEFT);
             String sub = state.online ? "车况 · " + state.count + " 项"
                     : (state.canRequest ? "等待只读授权" : "未连接车辆");
-            UiTheme.text(canvas, tp, sub, 40f, 103f, 13f, UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
+            UiTheme.text(canvas, tp, sub, 40f, 103f, UiTheme.TYPE_CAPTION,
+                    UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
         }
 
         int pCount = 0;
@@ -387,15 +389,15 @@ final class Hud {
                 p.setColor(UiTheme.divider(night));
                 canvas.drawLine(x - 9f, 30f, x - 9f, 88f, p);
             }
-            UiTheme.text(canvas, tp, values[i], x, 58f, cell >= 125f ? 23f : 20f,
-                    colors[i], UiTheme.medium(), Paint.Align.LEFT);
+            UiTheme.textNumeric(canvas, tp, values[i], x, 58f, cell >= 125f ? UiTheme.TYPE_METRIC : 20f,
+                    colors[i], UiTheme.display(), Paint.Align.LEFT);
             RectF track = new RectF(x, 69f, x + cell - 24f, 74f);
             UiTheme.card(canvas, p, track, 2.5f, UiTheme.track(night), 0);
             if (bar[i] > 0f) {
                 RectF fill = new RectF(x, 69f, x + (cell - 24f) * bar[i], 74f);
                 UiTheme.card(canvas, p, fill, 2.5f, colors[i], 0);
             }
-            UiTheme.text(canvas, tp, labels[i], x, 93f, 13f,
+            UiTheme.text(canvas, tp, labels[i], x, 93f, UiTheme.TYPE_MICRO,
                     UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
         }
     }
@@ -407,7 +409,7 @@ final class Hud {
     /** Bottom-left scene mini-player: preview, scene title, prev/next and day-night toggle. */
     private void drawMiniCard(Canvas canvas, float vw, boolean night) {
         RectF card = HudLayout.miniCard(vw);
-        UiTheme.card(canvas, p, card, 22f, UiTheme.card(night), UiTheme.cardStroke(night));
+        UiTheme.glass(canvas, p, card, UiTheme.RADIUS_CARD, night, false);
         RectF thumbRect = HudLayout.miniThumb(vw);
         canvas.save();
         Path clip = new Path();
@@ -424,12 +426,12 @@ final class Hud {
         canvas.restore();
         UiTheme.outline(canvas, p, thumbRect, 16f, UiTheme.cardStroke(night), 1f);
         float tx = card.left + 118f;
-        UiTheme.text(canvas, tp, "当前壁纸", tx, card.top + 28f, 11.5f,
+        UiTheme.text(canvas, tp, "当前壁纸", tx, card.top + 28f, UiTheme.TYPE_MICRO,
                 UiTheme.muted(night), UiTheme.medium(), Paint.Align.LEFT);
         UiTheme.text(canvas, tp, Desk.SCENES[d.theme], tx, card.top + 54f, 18f,
                 UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
         UiTheme.text(canvas, tp, (night ? "夜间" : "白天") + " · " + (d.hd ? "高清" : "平衡"),
-                tx, card.top + 74f, 12.5f, UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
+                tx, card.top + 74f, UiTheme.TYPE_CAPTION, UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
         drawMiniArrow(canvas, HudLayout.miniPrev(vw), false, night);
         drawMiniDayNight(canvas, HudLayout.miniCenter(vw), night);
         drawMiniArrow(canvas, HudLayout.miniNext(vw), true, night);
@@ -437,11 +439,13 @@ final class Hud {
         UiTheme.card(canvas, p, progress, 1.5f, UiTheme.track(night), 0);
         float fraction = (d.theme + 1f) / Desk.SCENES.length;
         UiTheme.card(canvas, p, new RectF(progress.left, progress.top,
-                progress.left + progress.width() * fraction, progress.bottom), 1.5f, UiTheme.accent(night), 0);
+                progress.left + progress.width() * fraction, progress.bottom), 1.5f, UiTheme.highlight(night), 0);
     }
 
     private void drawMiniArrow(Canvas canvas, RectF rect, boolean next, boolean night) {
         UiTheme.reset(p);
+        p.setColor(UiTheme.track(night));
+        canvas.drawCircle(rect.centerX(), rect.centerY(), rect.width() * 0.5f, p);
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(1.9f);
         p.setStrokeCap(Paint.Cap.ROUND);
@@ -475,7 +479,7 @@ final class Hud {
     /** Top-right card: weather/scene only, with no signal, Bluetooth or tyre clutter. */
     private void drawWeatherCard(Canvas canvas, float vw, boolean night) {
         RectF rect = HudLayout.statusRect(vw);
-        UiTheme.card(canvas, p, rect, 22f, UiTheme.card(night), UiTheme.cardStroke(night));
+        UiTheme.glass(canvas, p, rect, UiTheme.RADIUS_CARD, night, false);
         float iconX = rect.left + 38f;
         float iconY = rect.centerY() - 2f;
         if (d.theme == 2) {
@@ -483,9 +487,9 @@ final class Hud {
         } else {
             drawSunIcon(canvas, iconX, iconY, 14f, d.theme == 1 ? UiTheme.warn(night) : UiTheme.accent(night));
         }
-        UiTheme.text(canvas, tp, d.weatherTitle(), rect.left + 68f, rect.top + 39f, 20f,
+        UiTheme.text(canvas, tp, d.weatherTitle(), rect.left + 68f, rect.top + 39f, UiTheme.TYPE_TITLE,
                 UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
-        UiTheme.text(canvas, tp, d.sceneStatusText(), rect.left + 68f, rect.top + 63f, 13.5f,
+        UiTheme.text(canvas, tp, d.sceneStatusText(), rect.left + 68f, rect.top + 63f, UiTheme.TYPE_CAPTION,
                 UiTheme.muted(night), UiTheme.regular(), Paint.Align.LEFT);
     }
 
@@ -523,22 +527,31 @@ final class Hud {
     private void drawDock(Canvas canvas, float vw, boolean night) {
         int count = d.dockOrder.length;
         RectF dock = HudLayout.dock(vw, count);
-        UiTheme.card(canvas, p, dock, 28f,
-                night ? 0xD9111826 : 0xE6FFFFFF, UiTheme.cardStroke(night));
+        UiTheme.glass(canvas, p, dock, UiTheme.RADIUS_DRAWER, night, false);
         for (int slot = 0; slot < count; slot++) {
             RectF item = HudLayout.dockItem(vw, count, slot);
             int id = d.dockOrder[slot];
-            UiTheme.dockIcon(canvas, p, id, item.centerX(), item.top + 23f, 21f, UiTheme.accent(night));
-            UiTheme.centered(canvas, tp, Desk.DOCK_NAMES[id], item.centerX(), item.bottom - 13f, 12.5f,
-                    UiTheme.ink(night), UiTheme.medium());
+            boolean active = id == 0;
+            if (slot == count - 1) {
+                UiTheme.reset(p);
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(1f);
+                p.setColor(UiTheme.divider(night));
+                canvas.drawLine(item.left - 5f, dock.top + 16f, item.left - 5f, dock.bottom - 16f, p);
+            }
+            UiTheme.dockIcon(canvas, p, id, item.centerX(), item.top + 23f, 21f,
+                    active ? UiTheme.ink(night) : UiTheme.muted(night));
+            UiTheme.centered(canvas, tp, Desk.DOCK_NAMES[id], item.centerX(), item.bottom - 13f,
+                    UiTheme.TYPE_CAPTION, active ? UiTheme.ink(night) : UiTheme.muted(night),
+                    active ? UiTheme.medium() : UiTheme.regular());
         }
     }
 
     private void drawTyres(Canvas canvas, float vw) {
         boolean night = d.night;
         RectF card = new RectF(HudLayout.MARGIN, 196f, HudLayout.MARGIN + 352f, 330f);
-        UiTheme.card(canvas, p, card, 24f, UiTheme.card(night), UiTheme.cardStroke(night));
-        UiTheme.text(canvas, tp, "胎压监测", card.left + 22f, card.top + 38f, 22f,
+        UiTheme.glass(canvas, p, card, UiTheme.RADIUS_CARD, night, false);
+        UiTheme.text(canvas, tp, "胎压监测", card.left + 22f, card.top + 38f, UiTheme.TYPE_TITLE,
                 UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
         String hint;
         if (!d.showTyreLabels) {
@@ -564,7 +577,7 @@ final class Hud {
         p.setColor(UiTheme.scrim(night));
         canvas.drawRect(0f, 0f, vw, HudLayout.BASE_H, p);
         RectF drawer = HudLayout.drawer(vw);
-        UiTheme.card(canvas, p, drawer, 28f, UiTheme.cardElevated(night), UiTheme.cardStroke(night));
+        UiTheme.glass(canvas, p, drawer, UiTheme.RADIUS_DRAWER, night, true);
         UiTheme.text(canvas, tp, "壁纸与桌面", drawer.left + 24f, drawer.top + 48f, 25f,
                 UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
         RectF close = HudLayout.closeRect(vw);
@@ -612,7 +625,7 @@ final class Hud {
         for (int i = 0; i < Desk.SCENES.length; i++) {
             RectF card = HudLayout.wallpaperCard(vw, i);
             boolean selected = d.theme == i;
-            UiTheme.card(canvas, p, card, 20f, UiTheme.card(night), 0);
+            UiTheme.glass(canvas, p, card, UiTheme.RADIUS_CARD - 2f, night, false);
             Bitmap bmp = thumb(i, night);
             RectF image = new RectF(card.left, card.top, card.right, card.top + 108f);
             canvas.save();
@@ -830,7 +843,7 @@ final class Hud {
         canvas.scale(scale, scale);
         boolean night = d.night;
         RectF card = new RectF(1f, 1f, 591f, 327f);
-        UiTheme.card(canvas, p, card, 28f, UiTheme.cardElevated(night), UiTheme.cardStroke(night));
+        UiTheme.glass(canvas, p, card, 28f, night, true);
         UiTheme.text(canvas, tp, "免责声明", 34f, 48f, 24f, UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
         UiTheme.text(canvas, tp, "仅限停车时使用，驾驶过程中请勿使用", 34f, 86f, 20f,
                 UiTheme.warn(night), UiTheme.medium(), Paint.Align.LEFT);
@@ -862,7 +875,7 @@ final class Hud {
         canvas.scale(scale, scale);
         boolean night = d.night;
         RectF card = new RectF(0f, 0f, 528f, cardHeight);
-        UiTheme.card(canvas, p, card, 26f, UiTheme.cardElevated(night), UiTheme.cardStroke(night));
+        UiTheme.glass(canvas, p, card, 26f, night, true);
         int titleColor = "info".equals(notice.level) ? UiTheme.accent(night) : UiTheme.warn(night);
         UiTheme.text(canvas, tp, truncate(notice.title, 420f, 22f, UiTheme.medium()), 28f, 44f, 22f,
                 titleColor, UiTheme.medium(), Paint.Align.LEFT);
@@ -931,8 +944,7 @@ final class Hud {
         canvas.save();
         canvas.translate(card.left, card.top);
         boolean night = d.night;
-        UiTheme.card(canvas, p, new RectF(0f, 0f, 444f, height), 26f,
-                UiTheme.cardElevated(night), UiTheme.cardStroke(night));
+        UiTheme.glass(canvas, p, new RectF(0f, 0f, 444f, height), 26f, night, true);
         drawCloseIcon(canvas, 388f, 44f, 18f, night);
         Reports reports = d.reports;
         if (d.diagnostics && Reports.awaitingUpload(reports.page)) {
@@ -1052,8 +1064,7 @@ final class Hud {
         canvas.save();
         canvas.translate(card.left, card.top);
         boolean night = d.night;
-        UiTheme.card(canvas, p, new RectF(0f, 0f, 444f, 476f), 26f,
-                UiTheme.cardElevated(night), UiTheme.cardStroke(night));
+        UiTheme.glass(canvas, p, new RectF(0f, 0f, 444f, 476f), 26f, night, true);
         UiTheme.reset(p);
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(2f);
@@ -1113,8 +1124,7 @@ final class Hud {
         canvas.translate(card.left, card.top);
         boolean night = d.night;
         Paints.Editor editor = d.editor;
-        UiTheme.card(canvas, p, new RectF(0f, 0f, 444f, 560f), 26f,
-                UiTheme.cardElevated(night), UiTheme.cardStroke(night));
+        UiTheme.glass(canvas, p, new RectF(0f, 0f, 444f, 560f), 26f, night, true);
         UiTheme.text(canvas, tp, "自定义车漆", 28f, 48f, 22f, UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
         drawCloseIcon(canvas, 388f, 44f, 18f, night);
         RectF dayNight = new RectF(197f, 22f, 353f, 66f);
@@ -1244,8 +1254,7 @@ final class Hud {
         canvas.save();
         canvas.translate(card.left, card.top);
         boolean night = d.night;
-        UiTheme.card(canvas, p, new RectF(0f, 0f, 444f, 560f), 26f,
-                UiTheme.cardElevated(night), UiTheme.cardStroke(night));
+        UiTheme.glass(canvas, p, new RectF(0f, 0f, 444f, 560f), 26f, night, true);
         UiTheme.text(canvas, tp, "编辑车牌", 28f, 48f, 22f, UiTheme.ink(night), UiTheme.medium(), Paint.Align.LEFT);
         drawCloseIcon(canvas, 388f, 44f, 18f, night);
         String draft = d.draft == null ? "        " : d.draft;

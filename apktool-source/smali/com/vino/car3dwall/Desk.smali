@@ -3455,7 +3455,7 @@
 .method static settingsY(I)F
     .locals 0
 
-    const p0, 0x44264000    # 665.0f
+    const p0, 0x44254000    # 661.0f
 
     return p0
 .end method

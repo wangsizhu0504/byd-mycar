@@ -18,7 +18,7 @@
 
 .field static final LIST_ROW:F = 46.0f
 
-.field static final MARGIN:F = 28.0f
+.field static final MARGIN:F = 32.0f
 
 .field static final MODAL_W:F = 444.0f
 
@@ -111,11 +111,11 @@
     .line 42
     new-instance p0, Landroid/graphics/RectF;
 
-    const/high16 v0, 0x43c20000    # 388.0f
+    const/high16 v0, 0x43c40000    # 392.0f
 
     const/high16 v1, 0x438e0000    # 284.0f
 
-    const/high16 v2, 0x42000000    # 32.0f
+    const/high16 v2, 0x42100000    # 36.0f
 
     const/high16 v3, 0x43120000    # 146.0f
 
@@ -308,9 +308,9 @@
 
     add-float/2addr p1, p0
 
-    const/high16 v1, 0x442d0000    # 692.0f
+    const/high16 v1, 0x442c0000    # 688.0f
 
-    const/high16 v2, 0x441c0000    # 624.0f
+    const/high16 v2, 0x441b0000    # 620.0f
 
     invoke-direct {v0, p0, v2, p1, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
 
@@ -494,7 +494,7 @@
     .line 77
     new-instance v0, Landroid/graphics/RectF;
 
-    const/high16 v1, 0x41e00000    # 28.0f
+    const/high16 v1, 0x42000000    # 32.0f
 
     sub-float/2addr p0, v1
 
@@ -502,9 +502,9 @@
 
     sub-float v1, p0, v1
 
-    const v2, 0x441f8000    # 638.0f
+    const v2, 0x441e8000    # 634.0f
 
-    const/high16 v3, 0x442d0000    # 692.0f
+    const/high16 v3, 0x442c0000    # 688.0f
 
     invoke-direct {v0, v1, v2, p0, v3}, Landroid/graphics/RectF;-><init>(FFFF)V
 
@@ -528,13 +528,13 @@
     .line 53
     new-instance v0, Landroid/graphics/RectF;
 
-    const/high16 v1, 0x41e00000    # 28.0f
+    const/high16 v1, 0x42000000    # 32.0f
 
     add-float/2addr p0, v1
 
-    const/high16 v2, 0x442d0000    # 692.0f
+    const/high16 v2, 0x442c0000    # 688.0f
 
-    const v3, 0x440d8000    # 566.0f
+    const v3, 0x440c8000    # 562.0f
 
     invoke-direct {v0, v1, v3, p0, v2}, Landroid/graphics/RectF;-><init>(FFFF)V
 
@@ -840,9 +840,9 @@
 
     add-float/2addr p0, v1
 
-    const/high16 v1, 0x442d0000    # 692.0f
+    const/high16 v1, 0x442c0000    # 688.0f
 
-    const v3, 0x44238000    # 654.0f
+    const v3, 0x44228000    # 650.0f
 
     invoke-direct {v0, v2, v3, p0, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
 
@@ -931,7 +931,7 @@
     .line 46
     new-instance v0, Landroid/graphics/RectF;
 
-    const/high16 v1, 0x41e00000    # 28.0f
+    const/high16 v1, 0x42000000    # 32.0f
 
     sub-float/2addr p0, v1
 
@@ -1084,11 +1084,11 @@
     .line 38
     new-instance p0, Landroid/graphics/RectF;
 
-    const/high16 v0, 0x436e0000    # 238.0f
+    const/high16 v0, 0x43720000    # 242.0f
 
     const/high16 v1, 0x42d80000    # 108.0f
 
-    const/high16 v2, 0x42000000    # 32.0f
+    const/high16 v2, 0x42100000    # 36.0f
 
     const/high16 v3, 0x41900000    # 18.0f
 
