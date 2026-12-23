@@ -49,10 +49,6 @@ final class Desk {
     private static final int PRESS_FALLBACK = -2;
     private static final int PRESS_CLOCK = -3;
     private static final int PRESS_RESTORE = -4;
-    private static final int PRESS_MINI_PREV = -5;
-    private static final int PRESS_MINI_CENTER = -6;
-    private static final int PRESS_MINI_NEXT = -7;
-    private static final int PRESS_MINI_CARD = -8;
     private static final int PRESS_TOP_STATUS = -9;
     // Legacy local-coordinate hitboxes for the modal pages (444-wide card).
     static final RectF AGREE = new RectF(34f, 252f, 558f, 304f);
@@ -673,28 +669,6 @@ final class Desk {
                 settingsPressed = true;
                 return true;
             }
-            if (showDock) {
-                if (HudLayout.miniPrev(vw).contains(vx, vy)) {
-                    pressedDock = PRESS_MINI_PREV;
-                    settingsPressed = true;
-                    return true;
-                }
-                if (HudLayout.miniCenter(vw).contains(vx, vy)) {
-                    pressedDock = PRESS_MINI_CENTER;
-                    settingsPressed = true;
-                    return true;
-                }
-                if (HudLayout.miniNext(vw).contains(vx, vy)) {
-                    pressedDock = PRESS_MINI_NEXT;
-                    settingsPressed = true;
-                    return true;
-                }
-                if (HudLayout.miniCard(vw).contains(vx, vy)) {
-                    pressedDock = PRESS_MINI_CARD;
-                    settingsPressed = true;
-                    return true;
-                }
-            }
             if (showStatus && HudLayout.topStatusRect(vw).contains(vx, vy)) {
                 pressedDock = PRESS_TOP_STATUS;
                 settingsPressed = true;
@@ -716,16 +690,10 @@ final class Desk {
                 if (!moved) {
                     if (code >= 0) {
                         activateDockSlot(code);
-                    } else if (code == PRESS_FALLBACK || code == PRESS_CLOCK || code == PRESS_MINI_CARD) {
+                    } else if (code == PRESS_FALLBACK || code == PRESS_CLOCK) {
                         openTab(TAB_SCENE);
                     } else if (code == PRESS_TOP_STATUS) {
                         openDiagnostics();
-                    } else if (code == PRESS_MINI_PREV) {
-                        cycleTheme(-1);
-                    } else if (code == PRESS_MINI_NEXT) {
-                        cycleTheme(1);
-                    } else if (code == PRESS_MINI_CENTER) {
-                        toggleDayNight();
                     }
                     if (reports != null) reports.settings();
                     revision++;
@@ -740,20 +708,6 @@ final class Desk {
             return true;
         }
         return false;
-    }
-
-    private void cycleTheme(int delta) {
-        theme = (theme + delta + SCENES.length) % SCENES.length;
-        prefs.edit().putInt("theme", theme).apply();
-        rememberBackground();
-        updateTime();
-    }
-
-    private void toggleDayNight() {
-        mode = night ? 1 : 2;
-        prefs.edit().putInt("light", mode).apply();
-        rememberBackground();
-        updateTime();
     }
 
     private int dockSlotAt(float vx, float vy, float vw) {

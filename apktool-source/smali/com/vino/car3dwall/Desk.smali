@@ -42,14 +42,6 @@
 
 .field private static final PRESS_FALLBACK:I = -0x2
 
-.field private static final PRESS_MINI_CARD:I = -0x8
-
-.field private static final PRESS_MINI_CENTER:I = -0x6
-
-.field private static final PRESS_MINI_NEXT:I = -0x7
-
-.field private static final PRESS_MINI_PREV:I = -0x5
-
 .field private static final PRESS_NONE:I = -0x1
 
 .field private static final PRESS_RESTORE:I = -0x4
@@ -271,7 +263,7 @@
 
     sput-object v0, Lcom/vino/car3dwall/Desk;->DOCK_NAMES:[Ljava/lang/String;
 
-    .line 58
+    .line 54
     new-instance v0, Landroid/graphics/RectF;
 
     const v1, 0x440b8000    # 558.0f
@@ -286,7 +278,7 @@
 
     sput-object v0, Lcom/vino/car3dwall/Desk;->AGREE:Landroid/graphics/RectF;
 
-    .line 59
+    .line 55
     new-instance v0, Landroid/graphics/RectF;
 
     const/high16 v1, 0x41d00000    # 26.0f
@@ -301,7 +293,7 @@
 
     sput-object v0, Lcom/vino/car3dwall/Desk;->UPLOAD_CANCEL:Landroid/graphics/RectF;
 
-    .line 60
+    .line 56
     new-instance v0, Landroid/graphics/RectF;
 
     const/high16 v5, 0x43640000    # 228.0f
@@ -312,14 +304,14 @@
 
     sput-object v0, Lcom/vino/car3dwall/Desk;->UPLOAD_SEND:Landroid/graphics/RectF;
 
-    .line 61
+    .line 57
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0, v1, v2, v6, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
 
     sput-object v0, Lcom/vino/car3dwall/Desk;->REPORT_DONE:Landroid/graphics/RectF;
 
-    .line 62
+    .line 58
     new-instance v0, Landroid/graphics/RectF;
 
     const/high16 v1, 0x41e00000    # 28.0f
@@ -332,7 +324,7 @@
 
     sput-object v0, Lcom/vino/car3dwall/Desk;->PAINT_CANCEL:Landroid/graphics/RectF;
 
-    .line 63
+    .line 59
     new-instance v0, Landroid/graphics/RectF;
 
     const/high16 v6, 0x43d00000    # 416.0f
@@ -341,7 +333,7 @@
 
     sput-object v0, Lcom/vino/car3dwall/Desk;->PAINT_SAVE:Landroid/graphics/RectF;
 
-    .line 64
+    .line 60
     new-instance v0, Landroid/graphics/RectF;
 
     const v2, 0x43ed8000    # 475.0f
@@ -352,7 +344,7 @@
 
     sput-object v0, Lcom/vino/car3dwall/Desk;->PLATE_CANCEL:Landroid/graphics/RectF;
 
-    .line 65
+    .line 61
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0, v5, v2, v6, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
@@ -365,15 +357,15 @@
 .method constructor <init>(Landroid/content/SharedPreferences;Lcom/vino/car3dwall/VehicleCatalog;)V
     .locals 5
 
-    .line 135
+    .line 131
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 105
+    .line 101
     sget-object v0, Lcom/vino/car3dwall/CarState;->OFFLINE:Lcom/vino/car3dwall/CarState;
 
     iput-object v0, p0, Lcom/vino/car3dwall/Desk;->state:Lcom/vino/car3dwall/CarState;
 
-    .line 111
+    .line 107
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
@@ -382,30 +374,30 @@
 
     const/4 v0, 0x1
 
-    .line 116
+    .line 112
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showClock:Z
 
-    .line 117
+    .line 113
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showDate:Z
 
-    .line 118
+    .line 114
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showStatus:Z
 
-    .line 119
+    .line 115
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showDock:Z
 
-    .line 120
+    .line 116
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showWeather:Z
 
-    .line 121
+    .line 117
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showTyreLabels:Z
 
-    .line 123
+    .line 119
     iput v0, p0, Lcom/vino/car3dwall/Desk;->snowQuality:I
 
     const/4 v1, 0x6
 
-    .line 124
+    .line 120
     new-array v1, v1, [I
 
     fill-array-data v1, :array_0
@@ -414,52 +406,52 @@
 
     const/4 v1, 0x4
 
-    .line 126
+    .line 122
     new-array v2, v1, [F
 
     iput-object v2, p0, Lcom/vino/car3dwall/Desk;->tyreX:[F
 
-    .line 127
+    .line 123
     new-array v2, v1, [F
 
     iput-object v2, p0, Lcom/vino/car3dwall/Desk;->tyreY:[F
 
-    .line 128
+    .line 124
     new-array v2, v1, [I
 
     iput-object v2, p0, Lcom/vino/car3dwall/Desk;->tyreWheel:[I
 
-    .line 129
+    .line 125
     new-array v1, v1, [Z
 
     iput-object v1, p0, Lcom/vino/car3dwall/Desk;->tyreVisible:[Z
 
     const/4 v1, -0x1
 
-    .line 133
+    .line 129
     iput v1, p0, Lcom/vino/car3dwall/Desk;->pressedDock:I
 
-    .line 136
+    .line 132
     new-instance v1, Lcom/vino/car3dwall/Desk$$ExternalSyntheticLambda0;
 
     invoke-direct {v1}, Lcom/vino/car3dwall/Desk$$ExternalSyntheticLambda0;-><init>()V
 
     iput-object v1, p0, Lcom/vino/car3dwall/Desk;->diagnosticConsentChanged:Ljava/lang/Runnable;
 
-    .line 137
+    .line 133
     iput-object p2, p0, Lcom/vino/car3dwall/Desk;->catalog:Lcom/vino/car3dwall/VehicleCatalog;
 
-    .line 138
+    .line 134
     invoke-static {p2}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
     const-string v1, ""
 
     iput-object v1, p0, Lcom/vino/car3dwall/Desk;->edition:Ljava/lang/String;
 
-    .line 139
+    .line 135
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->boot:Landroid/content/SharedPreferences;
 
-    .line 140
+    .line 136
     sget-object v2, Lcom/vino/car3dwall/Desk;->SCENES:[Ljava/lang/String;
 
     array-length v2, v2
@@ -474,7 +466,7 @@
 
     iput v2, p0, Lcom/vino/car3dwall/Desk;->theme:I
 
-    .line 141
+    .line 137
     sget-object v2, Lcom/vino/car3dwall/Desk;->MODES:[Ljava/lang/String;
 
     array-length v2, v2
@@ -487,21 +479,21 @@
 
     iput p1, p0, Lcom/vino/car3dwall/Desk;->mode:I
 
-    .line 142
+    .line 138
     iget-object p1, p2, Lcom/vino/car3dwall/VehicleCatalog;->defaultModel:Lcom/vino/car3dwall/VehicleEntry;
 
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->model:Lcom/vino/car3dwall/VehicleEntry;
 
-    .line 143
+    .line 139
     iput-object v1, p0, Lcom/vino/car3dwall/Desk;->plate:Ljava/lang/String;
 
-    .line 144
+    .line 140
     iput v4, p0, Lcom/vino/car3dwall/Desk;->fpsMode:I
 
-    .line 145
+    .line 141
     iput v0, p0, Lcom/vino/car3dwall/Desk;->snowQuality:I
 
-    .line 146
+    .line 142
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
 
     return-void
@@ -520,7 +512,7 @@
 .method private activateDockSlot(I)V
     .locals 1
 
-    .line 772
+    .line 726
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->dockOrder:[I
 
     aget p1, v0, p1
@@ -531,7 +523,7 @@
 
     if-gt p1, v0, :cond_0
 
-    .line 774
+    .line 728
     invoke-direct {p0, p1}, Lcom/vino/car3dwall/Desk;->openTab(I)V
 
     return-void
@@ -541,7 +533,7 @@
 
     if-ne p1, v0, :cond_1
 
-    .line 776
+    .line 730
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->openDiagnostics()V
 
     return-void
@@ -553,17 +545,17 @@
 
     const/4 p1, 0x1
 
-    .line 778
+    .line 732
     iput-boolean p1, p0, Lcom/vino/car3dwall/Desk;->hudHidden:Z
 
-    .line 779
+    .line 733
     const-string v0, "hudHidden"
 
     invoke-direct {p0, v0, p1}, Lcom/vino/car3dwall/Desk;->toggleBoolean(Ljava/lang/String;Z)V
 
     const/4 p1, 0x0
 
-    .line 780
+    .line 734
     invoke-virtual {p0, p1}, Lcom/vino/car3dwall/Desk;->panel(Z)V
 
     :cond_2
@@ -585,7 +577,7 @@
 
     mul-float/2addr p0, v0
 
-    .line 154
+    .line 150
     invoke-static {p1, p0}, Ljava/lang/Math;->min(FF)F
 
     move-result p0
@@ -605,68 +597,22 @@
     return p0
 .end method
 
-.method private cycleTheme(I)V
-    .locals 2
-
-    .line 746
-    iget v0, p0, Lcom/vino/car3dwall/Desk;->theme:I
-
-    add-int/2addr v0, p1
-
-    sget-object p1, Lcom/vino/car3dwall/Desk;->SCENES:[Ljava/lang/String;
-
-    array-length v1, p1
-
-    add-int/2addr v0, v1
-
-    array-length p1, p1
-
-    rem-int/2addr v0, p1
-
-    iput v0, p0, Lcom/vino/car3dwall/Desk;->theme:I
-
-    .line 747
-    iget-object p1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
-
-    invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object p1
-
-    const-string v0, "theme"
-
-    iget v1, p0, Lcom/vino/car3dwall/Desk;->theme:I
-
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object p1
-
-    invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
-
-    .line 748
-    invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->rememberBackground()V
-
-    .line 749
-    invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
-
-    return-void
-.end method
-
 .method private diagnosticsTap(FFF)V
     .locals 1
 
     const/high16 v0, 0x43ee0000    # 476.0f
 
-    .line 998
+    .line 952
     invoke-static {p3, v0}, Lcom/vino/car3dwall/HudLayout;->modal(FF)Landroid/graphics/RectF;
 
     move-result-object p3
 
-    .line 999
+    .line 953
     iget v0, p3, Landroid/graphics/RectF;->left:F
 
     sub-float/2addr p1, v0
 
-    .line 1000
+    .line 954
     iget p3, p3, Landroid/graphics/RectF;->top:F
 
     sub-float/2addr p2, p3
@@ -685,16 +631,16 @@
 
     if-lez p1, :cond_0
 
-    .line 1003
+    .line 957
     invoke-virtual {p0, p2}, Lcom/vino/car3dwall/Desk;->panel(Z)V
 
     return-void
 
-    .line 1005
+    .line 959
     :cond_0
     iput-boolean p2, p0, Lcom/vino/car3dwall/Desk;->diagnostics:Z
 
-    .line 1006
+    .line 960
     iget p1, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/lit8 p1, p1, 0x1
@@ -718,7 +664,7 @@
 
     goto :goto_0
 
-    .line 1013
+    .line 967
     :cond_2
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->state:Lcom/vino/car3dwall/CarState;
 
@@ -730,7 +676,7 @@
 
     if-gez p1, :cond_3
 
-    .line 1014
+    .line 968
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->refresh:Ljava/lang/Runnable;
 
     if-eqz p1, :cond_4
@@ -741,13 +687,13 @@
 
     return-void
 
-    .line 1015
+    .line 969
     :cond_3
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->state:Lcom/vino/car3dwall/CarState;
 
     invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1016
+    .line 970
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     if-eqz p1, :cond_4
@@ -762,7 +708,7 @@
 .method private dockSlotAt(FFF)I
     .locals 4
 
-    .line 760
+    .line 714
     iget-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showDock:Z
 
     const/4 v1, -0x1
@@ -774,7 +720,7 @@
     :cond_0
     const/4 v0, 0x0
 
-    .line 763
+    .line 717
     :goto_0
     iget-object v2, p0, Lcom/vino/car3dwall/Desk;->dockOrder:[I
 
@@ -782,7 +728,7 @@
 
     if-ge v0, v3, :cond_2
 
-    .line 764
+    .line 718
     array-length v2, v2
 
     invoke-static {p3, v2, v0}, Lcom/vino/car3dwall/HudLayout;->dockItem(FII)Landroid/graphics/RectF;
@@ -811,17 +757,17 @@
 
     const/high16 v0, 0x440c0000    # 560.0f
 
-    .line 1023
+    .line 977
     invoke-static {p3, v0}, Lcom/vino/car3dwall/HudLayout;->modal(FF)Landroid/graphics/RectF;
 
     move-result-object p3
 
-    .line 1024
+    .line 978
     iget v0, p3, Landroid/graphics/RectF;->left:F
 
     sub-float/2addr p1, v0
 
-    .line 1025
+    .line 979
     iget p3, p3, Landroid/graphics/RectF;->top:F
 
     sub-float/2addr p2, p3
@@ -840,7 +786,7 @@
 
     if-lez p1, :cond_4
 
-    .line 1027
+    .line 981
     iput-object v0, p0, Lcom/vino/car3dwall/Desk;->draft:Ljava/lang/String;
 
     return-void
@@ -882,7 +828,7 @@
 
     float-to-int p1, p1
 
-    .line 1031
+    .line 985
     invoke-static {v2, p1}, Ljava/lang/Math;->min(II)I
 
     move-result p1
@@ -940,14 +886,14 @@
 
     add-int/2addr p2, p1
 
-    .line 1036
+    .line 990
     invoke-virtual {p0}, Lcom/vino/car3dwall/Desk;->keys()Ljava/lang/String;
 
     move-result-object p1
 
     if-ltz p2, :cond_4
 
-    .line 1037
+    .line 991
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result p3
@@ -966,7 +912,7 @@
 
     if-ne p3, v0, :cond_4
 
-    .line 1038
+    .line 992
     iget-object p3, p0, Lcom/vino/car3dwall/Desk;->draft:Ljava/lang/String;
 
     iget v0, p0, Lcom/vino/car3dwall/Desk;->cursor:I
@@ -1005,7 +951,7 @@
 
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->draft:Ljava/lang/String;
 
-    .line 1039
+    .line 993
     iget p1, p0, Lcom/vino/car3dwall/Desk;->cursor:I
 
     add-int/lit8 p1, p1, 0x1
@@ -1016,7 +962,7 @@
 
     iput p1, p0, Lcom/vino/car3dwall/Desk;->cursor:I
 
-    .line 1040
+    .line 994
     iget p1, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/lit8 p1, p1, 0x1
@@ -1025,7 +971,7 @@
 
     return-void
 
-    .line 1044
+    .line 998
     :cond_2
     sget-object p3, Lcom/vino/car3dwall/Desk;->PLATE_CANCEL:Landroid/graphics/RectF;
 
@@ -1035,10 +981,10 @@
 
     if-eqz p3, :cond_3
 
-    .line 1045
+    .line 999
     iput-object v0, p0, Lcom/vino/car3dwall/Desk;->draft:Ljava/lang/String;
 
-    .line 1046
+    .line 1000
     iget p1, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/lit8 p1, p1, 0x1
@@ -1047,7 +993,7 @@
 
     return-void
 
-    .line 1047
+    .line 1001
     :cond_3
     sget-object p3, Lcom/vino/car3dwall/Desk;->PLATE_SAVE:Landroid/graphics/RectF;
 
@@ -1071,15 +1017,15 @@
 
     if-ne p1, p2, :cond_4
 
-    .line 1048
+    .line 1002
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->draft:Ljava/lang/String;
 
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->plate:Ljava/lang/String;
 
-    .line 1049
+    .line 1003
     iput-object v0, p0, Lcom/vino/car3dwall/Desk;->draft:Ljava/lang/String;
 
-    .line 1050
+    .line 1004
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -1104,7 +1050,7 @@
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 1051
+    .line 1005
     iget p1, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/lit8 p1, p1, 0x1
@@ -1183,7 +1129,7 @@
 
     if-gez v0, :cond_2
 
-    .line 1115
+    .line 1069
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     const v0, 0x43898000    # 275.0f
@@ -1200,7 +1146,7 @@
     :goto_0
     iput-boolean v1, p2, Lcom/vino/car3dwall/Paints$Editor;->night:Z
 
-    .line 1116
+    .line 1070
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
 
     return-void
@@ -1230,7 +1176,7 @@
 
     if-gez v0, :cond_4
 
-    .line 1120
+    .line 1074
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     const/high16 v0, 0x435e0000    # 222.0f
@@ -1249,7 +1195,7 @@
 
     return-void
 
-    .line 1123
+    .line 1077
     :cond_4
     sget-object v0, Lcom/vino/car3dwall/Desk;->PAINT_CANCEL:Landroid/graphics/RectF;
 
@@ -1259,12 +1205,12 @@
 
     if-eqz v0, :cond_5
 
-    .line 1124
+    .line 1078
     invoke-virtual {p0}, Lcom/vino/car3dwall/Desk;->cancelPaint()Z
 
     return-void
 
-    .line 1127
+    .line 1081
     :cond_5
     sget-object v0, Lcom/vino/car3dwall/Desk;->PAINT_SAVE:Landroid/graphics/RectF;
 
@@ -1274,7 +1220,7 @@
 
     if-eqz v0, :cond_6
 
-    .line 1128
+    .line 1082
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     iget-object p1, p1, Lcom/vino/car3dwall/Paints$Editor;->preview:Lcom/vino/car3dwall/Paints$Finish;
@@ -1283,10 +1229,10 @@
 
     const/4 p1, 0x0
 
-    .line 1129
+    .line 1083
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
-    .line 1130
+    .line 1084
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
 
     iget-object p1, p1, Lcom/vino/car3dwall/Paints;->colors:[Lcom/vino/car3dwall/Paints$Finish;
@@ -1295,12 +1241,12 @@
 
     invoke-direct {p0, p1}, Lcom/vino/car3dwall/Desk;->savePaint(I)V
 
-    .line 1131
+    .line 1085
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
 
     return-void
 
-    .line 1134
+    .line 1088
     :cond_6
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
@@ -1308,21 +1254,21 @@
 
     if-eqz v0, :cond_9
 
-    .line 1135
+    .line 1089
     invoke-static {p1, p2}, Lcom/vino/car3dwall/Paints$Editor;->presetAt(FF)I
 
     move-result v0
 
     if-ltz v0, :cond_7
 
-    .line 1136
+    .line 1090
     sget-object v1, Lcom/vino/car3dwall/PaintMaterial;->PRESETS:[Lcom/vino/car3dwall/PaintMaterial$Preset;
 
     array-length v1, v1
 
     if-ge v0, v1, :cond_7
 
-    .line 1137
+    .line 1091
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     iget-object p2, p1, Lcom/vino/car3dwall/Paints$Editor;->preview:Lcom/vino/car3dwall/Paints$Finish;
@@ -1364,14 +1310,14 @@
 
     if-gez p1, :cond_8
 
-    .line 1139
+    .line 1093
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     sget-object p2, Lcom/vino/car3dwall/PaintMaterial;->DEFAULT:Lcom/vino/car3dwall/PaintMaterial;
 
     invoke-virtual {p1, p2}, Lcom/vino/car3dwall/Paints$Editor;->apply(Lcom/vino/car3dwall/PaintMaterial;)V
 
-    .line 1141
+    .line 1095
     :cond_8
     :goto_2
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
@@ -1407,7 +1353,7 @@
 
     if-gez v1, :cond_a
 
-    .line 1145
+    .line 1099
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     sub-float/2addr p1, v0
@@ -1455,7 +1401,7 @@
 
     if-gez v2, :cond_b
 
-    .line 1149
+    .line 1103
     iget-object v2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     sub-float/2addr p2, v0
@@ -1480,7 +1426,7 @@
 
     invoke-virtual {v2, p2}, Lcom/vino/car3dwall/Paints$Editor;->key(I)V
 
-    .line 1150
+    .line 1104
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     iget-object p1, p1, Lcom/vino/car3dwall/Paints$Editor;->preview:Lcom/vino/car3dwall/Paints$Finish;
@@ -1490,7 +1436,7 @@
     :cond_b
     return-void
 
-    .line 1111
+    .line 1065
     :cond_c
     :goto_3
     invoke-virtual {p0}, Lcom/vino/car3dwall/Desk;->cancelPaint()Z
@@ -1505,7 +1451,7 @@
 
     if-ne p0, v0, :cond_0
 
-    .line 428
+    .line 424
     const-string p0, "autumn-"
 
     goto :goto_0
@@ -1525,7 +1471,7 @@
     :goto_0
     if-eqz p1, :cond_2
 
-    .line 429
+    .line 425
     const-string p1, "night"
 
     goto :goto_1
@@ -1627,7 +1573,7 @@
 
     move v1, v0
 
-    .line 361
+    .line 357
     :goto_0
     iget-object v2, p0, Lcom/vino/car3dwall/Desk;->dockOrder:[I
 
@@ -1635,7 +1581,7 @@
 
     if-ge v1, v3, :cond_0
 
-    .line 362
+    .line 358
     aput v1, v2, v1
 
     add-int/lit8 v1, v1, 0x1
@@ -1647,7 +1593,7 @@
 
     goto :goto_2
 
-    .line 367
+    .line 363
     :cond_1
     const-string v1, ","
 
@@ -1655,7 +1601,7 @@
 
     move-result-object p1
 
-    .line 368
+    .line 364
     array-length v1, p1
 
     iget-object v2, p0, Lcom/vino/car3dwall/Desk;->dockOrder:[I
@@ -1666,26 +1612,26 @@
 
     goto :goto_2
 
-    .line 371
+    .line 367
     :cond_2
     array-length v1, v2
 
     new-array v1, v1, [Z
 
-    .line 372
+    .line 368
     array-length v2, v2
 
     new-array v2, v2, [I
 
     move v3, v0
 
-    .line 373
+    .line 369
     :goto_1
     array-length v4, p1
 
     if-ge v3, v4, :cond_5
 
-    .line 375
+    .line 371
     :try_start_0
     aget-object v4, p1, v3
 
@@ -1699,7 +1645,7 @@
 
     if-ltz v4, :cond_4
 
-    .line 376
+    .line 372
     iget-object v5, p0, Lcom/vino/car3dwall/Desk;->dockOrder:[I
 
     array-length v5, v5
@@ -1712,13 +1658,13 @@
 
     goto :goto_2
 
-    .line 379
+    .line 375
     :cond_3
     aput v4, v2, v3
 
     const/4 v5, 0x1
 
-    .line 380
+    .line 376
     aput-boolean v5, v1, v4
     :try_end_0
     .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
@@ -1732,7 +1678,7 @@
     :goto_2
     return-void
 
-    .line 385
+    .line 381
     :cond_5
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->dockOrder:[I
 
@@ -1746,14 +1692,14 @@
 .method private lookTabTap(FFF)V
     .locals 5
 
-    .line 859
+    .line 813
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
 
     iget-object v0, v0, Lcom/vino/car3dwall/Paints;->colors:[Lcom/vino/car3dwall/Paints$Finish;
 
     array-length v0, v0
 
-    .line 860
+    .line 814
     invoke-virtual {p0}, Lcom/vino/car3dwall/Desk;->customAllowed()Z
 
     move-result v1
@@ -1767,7 +1713,7 @@
     :goto_0
     if-ge v3, v1, :cond_3
 
-    .line 862
+    .line 816
     invoke-static {p3, v3}, Lcom/vino/car3dwall/HudLayout;->swatchCell(FI)Landroid/graphics/RectF;
 
     move-result-object v4
@@ -1785,29 +1731,29 @@
     :cond_0
     if-ge v3, v0, :cond_1
 
-    .line 864
+    .line 818
     invoke-direct {p0, v3}, Lcom/vino/car3dwall/Desk;->savePaint(I)V
 
-    .line 865
+    .line 819
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
 
     return-void
 
-    .line 866
+    .line 820
     :cond_1
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->custom:Lcom/vino/car3dwall/Paints$Finish;
 
     if-eqz p1, :cond_2
 
-    .line 867
+    .line 821
     invoke-direct {p0, v0}, Lcom/vino/car3dwall/Desk;->savePaint(I)V
 
-    .line 868
+    .line 822
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
 
     return-void
 
-    .line 870
+    .line 824
     :cond_2
     new-instance p1, Lcom/vino/car3dwall/Paints$Editor;
 
@@ -1817,17 +1763,17 @@
 
     invoke-direct {p1, p2, p3}, Lcom/vino/car3dwall/Paints$Editor;-><init>(Lcom/vino/car3dwall/Paints$Finish;Z)V
 
-    .line 871
+    .line 825
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
-    .line 872
+    .line 826
     iget-object p1, p1, Lcom/vino/car3dwall/Paints$Editor;->preview:Lcom/vino/car3dwall/Paints$Finish;
 
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
     return-void
 
-    .line 876
+    .line 830
     :cond_3
     invoke-virtual {p0}, Lcom/vino/car3dwall/Desk;->customAllowed()Z
 
@@ -1845,7 +1791,7 @@
 
     if-eqz v0, :cond_4
 
-    .line 877
+    .line 831
     new-instance p1, Lcom/vino/car3dwall/Paints$Editor;
 
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
@@ -1854,17 +1800,17 @@
 
     invoke-direct {p1, p2, p3}, Lcom/vino/car3dwall/Paints$Editor;-><init>(Lcom/vino/car3dwall/Paints$Finish;Z)V
 
-    .line 878
+    .line 832
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
-    .line 879
+    .line 833
     iget-object p1, p1, Lcom/vino/car3dwall/Paints$Editor;->preview:Lcom/vino/car3dwall/Paints$Finish;
 
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
     return-void
 
-    .line 882
+    .line 836
     :cond_4
     invoke-static {p3}, Lcom/vino/car3dwall/HudLayout;->plateEditButton(F)Landroid/graphics/RectF;
 
@@ -1878,7 +1824,7 @@
 
     if-eqz v0, :cond_7
 
-    .line 883
+    .line 837
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->plate:Ljava/lang/String;
 
     if-nez p1, :cond_5
@@ -1888,7 +1834,7 @@
     :cond_5
     iget-object v1, p0, Lcom/vino/car3dwall/Desk;->plate:Ljava/lang/String;
 
-    .line 884
+    .line 838
     :goto_1
     invoke-virtual {v1}, Ljava/lang/String;->length()I
 
@@ -1927,16 +1873,16 @@
 
     move-result-object p1
 
-    .line 885
+    .line 839
     :goto_2
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->draft:Ljava/lang/String;
 
-    .line 886
+    .line 840
     iput v2, p0, Lcom/vino/car3dwall/Desk;->cursor:I
 
     return-void
 
-    .line 889
+    .line 843
     :cond_7
     invoke-static {p3}, Lcom/vino/car3dwall/HudLayout;->plateClearButton(F)Landroid/graphics/RectF;
 
@@ -1948,10 +1894,10 @@
 
     if-eqz p1, :cond_8
 
-    .line 890
+    .line 844
     iput-object v1, p0, Lcom/vino/car3dwall/Desk;->plate:Ljava/lang/String;
 
-    .line 891
+    .line 845
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -1973,7 +1919,7 @@
 .method private markInteraction()V
     .locals 2
 
-    .line 554
+    .line 550
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
@@ -2021,7 +1967,7 @@
 
     div-float/2addr p1, p0
 
-    .line 179
+    .line 175
     invoke-static {v0, p1}, Ljava/lang/Math;->min(FF)F
 
     move-result p0
@@ -2032,7 +1978,7 @@
 .method static noticeTop(IIZ)F
     .locals 4
 
-    .line 183
+    .line 179
     invoke-static {p0, p1, p2}, Lcom/vino/car3dwall/Desk;->noticeScale(IIZ)F
 
     move-result v0
@@ -2068,7 +2014,7 @@
 
     sub-float/2addr v1, v0
 
-    .line 188
+    .line 184
     invoke-static {v2, v1}, Ljava/lang/Math;->min(FF)F
 
     move-result p0
@@ -2081,18 +2027,18 @@
 
     const/4 v0, 0x3
 
-    .line 785
+    .line 739
     iput v0, p0, Lcom/vino/car3dwall/Desk;->tab:I
 
     const/4 v0, 0x1
 
-    .line 786
+    .line 740
     invoke-virtual {p0, v0}, Lcom/vino/car3dwall/Desk;->panel(Z)V
 
-    .line 787
+    .line 741
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->diagnostics:Z
 
-    .line 788
+    .line 742
     iget v1, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/2addr v1, v0
@@ -2107,7 +2053,7 @@
 
     const/4 v0, 0x3
 
-    .line 495
+    .line 491
     invoke-static {v0, p1}, Ljava/lang/Math;->min(II)I
 
     move-result p1
@@ -2122,7 +2068,7 @@
 
     const/4 p1, 0x1
 
-    .line 496
+    .line 492
     invoke-virtual {p0, p1}, Lcom/vino/car3dwall/Desk;->panel(Z)V
 
     return-void
@@ -2131,7 +2077,7 @@
 .method private static option(Landroid/content/SharedPreferences;Ljava/lang/String;II)I
     .locals 0
 
-    .line 192
+    .line 188
     invoke-interface {p0, p1, p2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
     move-result p0
@@ -2155,17 +2101,17 @@
 
     const/high16 p1, 0x440c0000    # 560.0f
 
-    .line 1057
+    .line 1011
     invoke-static {p7, p1}, Lcom/vino/car3dwall/HudLayout;->modal(FF)Landroid/graphics/RectF;
 
     move-result-object p1
 
-    .line 1058
+    .line 1012
     iget p3, p1, Landroid/graphics/RectF;->left:F
 
     sub-float/2addr p5, p3
 
-    .line 1059
+    .line 1013
     iget p1, p1, Landroid/graphics/RectF;->top:F
 
     sub-float/2addr p6, p1
@@ -2174,19 +2120,19 @@
 
     if-nez p2, :cond_1
 
-    .line 1061
+    .line 1015
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     invoke-virtual {p2, p5, p6}, Lcom/vino/car3dwall/Paints$Editor;->begin(FF)V
 
-    .line 1062
+    .line 1016
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     iget-boolean p2, p2, Lcom/vino/car3dwall/Paints$Editor;->comparing:Z
 
     if-eqz p2, :cond_0
 
-    .line 1063
+    .line 1017
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     invoke-virtual {p2}, Lcom/vino/car3dwall/Paints$Editor;->shown()Lcom/vino/car3dwall/Paints$Finish;
@@ -2195,7 +2141,7 @@
 
     iput-object p2, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
-    .line 1064
+    .line 1018
     iget p2, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/2addr p2, p1
@@ -2205,7 +2151,7 @@
     :cond_0
     return p1
 
-    .line 1068
+    .line 1022
     :cond_1
     iget-object p3, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
@@ -2227,23 +2173,23 @@
 
     if-ne p2, p4, :cond_3
 
-    .line 1071
+    .line 1025
     :cond_2
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     iput-boolean v1, p2, Lcom/vino/car3dwall/Paints$Editor;->comparing:Z
 
-    .line 1072
+    .line 1026
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     iget-object p2, p2, Lcom/vino/car3dwall/Paints$Editor;->preview:Lcom/vino/car3dwall/Paints$Finish;
 
     iput-object p2, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
-    .line 1073
+    .line 1027
     iput p7, p0, Lcom/vino/car3dwall/Desk;->x0:F
 
-    .line 1074
+    .line 1028
     iget p2, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/2addr p2, p1
@@ -2258,19 +2204,19 @@
 
     if-ne p2, p3, :cond_6
 
-    .line 1079
+    .line 1033
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     iget p2, p2, Lcom/vino/car3dwall/Paints$Editor;->drag:I
 
     if-eqz p2, :cond_5
 
-    .line 1080
+    .line 1034
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     invoke-virtual {p2, p5, p6}, Lcom/vino/car3dwall/Paints$Editor;->move(FF)V
 
-    .line 1081
+    .line 1035
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
     iget-object p3, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
@@ -2279,14 +2225,14 @@
 
     if-eq p2, p3, :cond_5
 
-    .line 1082
+    .line 1036
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     iget-object p2, p2, Lcom/vino/car3dwall/Paints$Editor;->preview:Lcom/vino/car3dwall/Paints$Finish;
 
     iput-object p2, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
-    .line 1083
+    .line 1037
     iget p2, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/2addr p2, p1
@@ -2306,33 +2252,33 @@
     :cond_7
     if-ne p2, p1, :cond_a
 
-    .line 1094
+    .line 1048
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     iget p2, p2, Lcom/vino/car3dwall/Paints$Editor;->drag:I
 
     if-eqz p2, :cond_9
 
-    .line 1095
+    .line 1049
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     iput v1, p2, Lcom/vino/car3dwall/Paints$Editor;->drag:I
 
-    .line 1096
+    .line 1050
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     iget-object p2, p2, Lcom/vino/car3dwall/Paints$Editor;->preview:Lcom/vino/car3dwall/Paints$Finish;
 
     iput-object p2, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
-    .line 1097
+    .line 1051
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     if-eqz p2, :cond_8
 
     invoke-virtual {p2}, Lcom/vino/car3dwall/Reports;->interaction()V
 
-    .line 1098
+    .line 1052
     :cond_8
     iget p2, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
@@ -2345,10 +2291,10 @@
     :cond_9
     if-nez p8, :cond_a
 
-    .line 1102
+    .line 1056
     invoke-direct {p0, p5, p6}, Lcom/vino/car3dwall/Desk;->editPaintTap(FF)V
 
-    .line 1103
+    .line 1057
     iget p2, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/2addr p2, p1
@@ -2358,14 +2304,14 @@
     :cond_a
     return p1
 
-    .line 1089
+    .line 1043
     :cond_b
     :goto_0
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     iput v1, p2, Lcom/vino/car3dwall/Paints$Editor;->drag:I
 
-    .line 1090
+    .line 1044
     iput p7, p0, Lcom/vino/car3dwall/Desk;->x0:F
 
     return p1
@@ -2374,14 +2320,14 @@
 .method private persistDockOrder()V
     .locals 3
 
-    .line 389
+    .line 385
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
     const/4 v1, 0x0
 
-    .line 390
+    .line 386
     :goto_0
     iget-object v2, p0, Lcom/vino/car3dwall/Desk;->dockOrder:[I
 
@@ -2393,10 +2339,10 @@
 
     const/16 v2, 0x2c
 
-    .line 391
+    .line 387
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 392
+    .line 388
     :cond_0
     iget-object v2, p0, Lcom/vino/car3dwall/Desk;->dockOrder:[I
 
@@ -2408,7 +2354,7 @@
 
     goto :goto_0
 
-    .line 394
+    .line 390
     :cond_1
     iget-object v1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
@@ -2434,7 +2380,7 @@
 .method private rememberBackground()V
     .locals 3
 
-    .line 398
+    .line 394
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->boot:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -2467,22 +2413,22 @@
 
     const/high16 p2, 0x43ee0000    # 476.0f
 
-    .line 961
+    .line 915
     invoke-static {p5, p2}, Lcom/vino/car3dwall/HudLayout;->modal(FF)Landroid/graphics/RectF;
 
     move-result-object p2
 
-    .line 962
+    .line 916
     iget p5, p2, Landroid/graphics/RectF;->left:F
 
     sub-float/2addr p3, p5
 
-    .line 963
+    .line 917
     iget p2, p2, Landroid/graphics/RectF;->top:F
 
     sub-float/2addr p4, p2
 
-    .line 964
+    .line 918
     iget-boolean p2, p0, Lcom/vino/car3dwall/Desk;->diagnostics:Z
 
     const/4 p5, 0x1
@@ -2503,7 +2449,7 @@
 
     if-nez p6, :cond_1
 
-    .line 966
+    .line 920
     sget-object p2, Lcom/vino/car3dwall/Desk;->UPLOAD_CANCEL:Landroid/graphics/RectF;
 
     invoke-virtual {p2, p3, p4}, Landroid/graphics/RectF;->contains(FF)Z
@@ -2512,14 +2458,14 @@
 
     if-eqz p2, :cond_0
 
-    .line 967
+    .line 921
     iget-object p2, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     invoke-virtual {p2}, Lcom/vino/car3dwall/Reports;->dismiss()V
 
     goto :goto_0
 
-    .line 968
+    .line 922
     :cond_0
     sget-object p2, Lcom/vino/car3dwall/Desk;->UPLOAD_SEND:Landroid/graphics/RectF;
 
@@ -2533,7 +2479,7 @@
 
     if-eqz p2, :cond_1
 
-    .line 969
+    .line 923
     iget-object p3, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     iget-wide v0, p0, Lcom/vino/car3dwall/Desk;->confirmTime:J
@@ -2546,7 +2492,7 @@
 
     const/4 p1, 0x0
 
-    .line 972
+    .line 926
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->confirmDown:Lcom/vino/car3dwall/UploadConfirmation;
 
     :cond_2
@@ -2569,14 +2515,14 @@
 
     if-lez p1, :cond_4
 
-    .line 977
+    .line 931
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     invoke-virtual {p1}, Lcom/vino/car3dwall/Reports;->dismiss()V
 
     return p5
 
-    .line 980
+    .line 934
     :cond_4
     iget-boolean p1, p0, Lcom/vino/car3dwall/Desk;->diagnostics:Z
 
@@ -2606,7 +2552,7 @@
 
     if-gez p1, :cond_5
 
-    .line 981
+    .line 935
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     const-string p2, "https://github.com/wangsizhu0504/byd-mycar"
@@ -2615,7 +2561,7 @@
 
     return p5
 
-    .line 984
+    .line 938
     :cond_5
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
@@ -2627,7 +2573,7 @@
 
     if-eqz p1, :cond_7
 
-    .line 985
+    .line 939
     sget-object p1, Lcom/vino/car3dwall/Desk;->UPLOAD_CANCEL:Landroid/graphics/RectF;
 
     invoke-virtual {p1, p3, p4}, Landroid/graphics/RectF;->contains(FF)Z
@@ -2636,14 +2582,14 @@
 
     if-eqz p1, :cond_6
 
-    .line 986
+    .line 940
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     invoke-virtual {p1}, Lcom/vino/car3dwall/Reports;->dismiss()V
 
     goto :goto_1
 
-    .line 987
+    .line 941
     :cond_6
     sget-object p1, Lcom/vino/car3dwall/Desk;->UPLOAD_SEND:Landroid/graphics/RectF;
 
@@ -2653,14 +2599,14 @@
 
     if-eqz p1, :cond_8
 
-    .line 988
+    .line 942
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     invoke-virtual {p1}, Lcom/vino/car3dwall/Reports;->action()V
 
     goto :goto_1
 
-    .line 990
+    .line 944
     :cond_7
     sget-object p1, Lcom/vino/car3dwall/Desk;->REPORT_DONE:Landroid/graphics/RectF;
 
@@ -2670,7 +2616,7 @@
 
     if-eqz p1, :cond_8
 
-    .line 991
+    .line 945
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     invoke-virtual {p1}, Lcom/vino/car3dwall/Reports;->action()V
@@ -2683,20 +2629,20 @@
 .method private restorePaint()V
     .locals 10
 
-    .line 246
+    .line 242
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_0
 
-    .line 247
+    .line 243
     iput-object v1, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
-    .line 248
+    .line 244
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
 
-    .line 250
+    .line 246
     :cond_0
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->palettes:Ljava/util/Map;
 
@@ -2714,10 +2660,10 @@
 
     check-cast v0, Lcom/vino/car3dwall/Paints;
 
-    .line 251
+    .line 247
     iput-object v0, p0, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
 
-    .line 252
+    .line 248
     sget-object v2, Lcom/vino/car3dwall/Paints;->LEGACY:Lcom/vino/car3dwall/Paints;
 
     const-string v3, "finish"
@@ -2726,7 +2672,7 @@
 
     if-ne v0, v2, :cond_1
 
-    .line 253
+    .line 249
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     iget-object v2, p0, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
@@ -2741,7 +2687,7 @@
 
     iput v0, p0, Lcom/vino/car3dwall/Desk;->finish:I
 
-    .line 254
+    .line 250
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
 
     iget-object v0, v0, Lcom/vino/car3dwall/Paints;->colors:[Lcom/vino/car3dwall/Paints$Finish;
@@ -2752,18 +2698,18 @@
 
     iput-object v0, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
-    .line 255
+    .line 251
     iput-object v1, p0, Lcom/vino/car3dwall/Desk;->custom:Lcom/vino/car3dwall/Paints$Finish;
 
     return-void
 
-    .line 258
+    .line 254
     :cond_1
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->model:Lcom/vino/car3dwall/VehicleEntry;
 
     invoke-static {v0}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 259
+    .line 255
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     const/4 v1, -0x1
@@ -2774,7 +2720,7 @@
 
     if-ltz v0, :cond_3
 
-    .line 260
+    .line 256
     sget-object v1, Lcom/vino/car3dwall/Paints;->LEGACY:Lcom/vino/car3dwall/Paints;
 
     iget-object v1, v1, Lcom/vino/car3dwall/Paints;->colors:[Lcom/vino/car3dwall/Paints$Finish;
@@ -2785,7 +2731,7 @@
 
     goto :goto_0
 
-    .line 261
+    .line 257
     :cond_2
     sget-object v1, Lcom/vino/car3dwall/Paints;->LEGACY:Lcom/vino/car3dwall/Paints;
 
@@ -2810,7 +2756,7 @@
     :goto_1
     iget v0, v0, Lcom/vino/car3dwall/Paints$Finish;->rgb:I
 
-    .line 262
+    .line 258
     iget-object v1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     const-string v2, "paint."
@@ -2823,7 +2769,7 @@
 
     and-int/2addr v0, v1
 
-    .line 263
+    .line 259
     iget-object v1, p0, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
 
     invoke-virtual {v1, v0}, Lcom/vino/car3dwall/Paints;->index(I)I
@@ -2832,7 +2778,7 @@
 
     if-ltz v1, :cond_4
 
-    .line 264
+    .line 260
     iget-object v2, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     const-string v3, "paint..chosenCustom"
@@ -2846,7 +2792,7 @@
     :cond_4
     const/4 v4, 0x1
 
-    .line 265
+    .line 261
     :cond_5
     const-string v2, "paint..custom"
 
@@ -2871,7 +2817,7 @@
     :goto_2
     sget-object v3, Lcom/vino/car3dwall/PaintMaterial;->LEGACY:Lcom/vino/car3dwall/PaintMaterial;
 
-    .line 266
+    .line 262
     :goto_3
     new-instance v5, Lcom/vino/car3dwall/PaintMaterial;
 
@@ -2881,7 +2827,7 @@
 
     iget v8, v3, Lcom/vino/car3dwall/PaintMaterial;->rough:I
 
-    .line 267
+    .line 263
     invoke-interface {v6, v7, v8}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
     move-result v6
@@ -2892,7 +2838,7 @@
 
     iget v9, v3, Lcom/vino/car3dwall/PaintMaterial;->metal:I
 
-    .line 268
+    .line 264
     invoke-interface {v7, v8, v9}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
     move-result v7
@@ -2903,7 +2849,7 @@
 
     iget v3, v3, Lcom/vino/car3dwall/PaintMaterial;->coat:I
 
-    .line 269
+    .line 265
     invoke-interface {v8, v9, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
     move-result v3
@@ -2912,14 +2858,14 @@
 
     if-nez v4, :cond_8
 
-    .line 271
+    .line 267
     iget-object v3, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v3, v2, v0}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
     move-result v0
 
-    .line 273
+    .line 269
     :cond_8
     new-instance v2, Lcom/vino/car3dwall/Paints$Finish;
 
@@ -2929,7 +2875,7 @@
 
     if-eqz v4, :cond_9
 
-    .line 274
+    .line 270
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
 
     iget-object v0, v0, Lcom/vino/car3dwall/Paints;->colors:[Lcom/vino/car3dwall/Paints$Finish;
@@ -2946,7 +2892,7 @@
 
     if-eqz v4, :cond_a
 
-    .line 275
+    .line 271
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->custom:Lcom/vino/car3dwall/Paints$Finish;
 
     goto :goto_5
@@ -2967,10 +2913,10 @@
 .method private savePaint(I)V
     .locals 4
 
-    .line 279
+    .line 275
     iput p1, p0, Lcom/vino/car3dwall/Desk;->finish:I
 
-    .line 280
+    .line 276
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
 
     iget-object v0, v0, Lcom/vino/car3dwall/Paints;->colors:[Lcom/vino/car3dwall/Paints$Finish;
@@ -2993,34 +2939,34 @@
     :goto_0
     iput-object v0, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
-    .line 281
+    .line 277
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 
-    .line 282
+    .line 278
     iget-object v1, p0, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
 
     sget-object v2, Lcom/vino/car3dwall/Paints;->LEGACY:Lcom/vino/car3dwall/Paints;
 
     if-ne v1, v2, :cond_1
 
-    .line 283
+    .line 279
     const-string v1, "finish"
 
     invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
     goto :goto_2
 
-    .line 285
+    .line 281
     :cond_1
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->model:Lcom/vino/car3dwall/VehicleEntry;
 
     invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 286
+    .line 282
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
     iget p1, p1, Lcom/vino/car3dwall/Paints$Finish;->rgb:I
@@ -3049,7 +2995,7 @@
 
     invoke-interface {p1, v2, v1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
-    .line 287
+    .line 283
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
     iget-object v1, p0, Lcom/vino/car3dwall/Desk;->custom:Lcom/vino/car3dwall/Paints$Finish;
@@ -3058,10 +3004,10 @@
 
     if-eqz v1, :cond_3
 
-    .line 288
+    .line 284
     iget-object p1, v1, Lcom/vino/car3dwall/Paints$Finish;->material:Lcom/vino/car3dwall/PaintMaterial;
 
-    .line 289
+    .line 285
     iget-object v1, p0, Lcom/vino/car3dwall/Desk;->custom:Lcom/vino/car3dwall/Paints$Finish;
 
     iget v1, v1, Lcom/vino/car3dwall/Paints$Finish;->rgb:I
@@ -3076,7 +3022,7 @@
 
     iget v3, p1, Lcom/vino/car3dwall/PaintMaterial;->rough:I
 
-    .line 290
+    .line 286
     invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v1
@@ -3085,7 +3031,7 @@
 
     iget v3, p1, Lcom/vino/car3dwall/PaintMaterial;->metal:I
 
-    .line 291
+    .line 287
     invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v1
@@ -3094,10 +3040,10 @@
 
     iget p1, p1, Lcom/vino/car3dwall/PaintMaterial;->coat:I
 
-    .line 292
+    .line 288
     invoke-interface {v1, v2, p1}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
-    .line 295
+    .line 291
     :cond_3
     :goto_2
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
@@ -3108,7 +3054,7 @@
 .method static scale(II)F
     .locals 0
 
-    .line 459
+    .line 455
     invoke-static {p0, p1}, Lcom/vino/car3dwall/HudLayout;->scale(II)F
 
     move-result p0
@@ -3123,7 +3069,7 @@
 
     move v0, p4
 
-    .line 831
+    .line 785
     :goto_0
     sget-object v1, Lcom/vino/car3dwall/Desk;->SCENES:[Ljava/lang/String;
 
@@ -3131,7 +3077,7 @@
 
     if-ge v0, v1, :cond_1
 
-    .line 832
+    .line 786
     invoke-static {p3, v0}, Lcom/vino/car3dwall/HudLayout;->wallpaperCard(FI)Landroid/graphics/RectF;
 
     move-result-object v1
@@ -3142,10 +3088,10 @@
 
     if-eqz v1, :cond_0
 
-    .line 833
+    .line 787
     iput v0, p0, Lcom/vino/car3dwall/Desk;->theme:I
 
-    .line 834
+    .line 788
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -3162,10 +3108,10 @@
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 835
+    .line 789
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->rememberBackground()V
 
-    .line 836
+    .line 790
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
 
     return-void
@@ -3178,7 +3124,7 @@
     :cond_1
     const/high16 v0, 0x43680000    # 232.0f
 
-    .line 840
+    .line 794
     invoke-static {p3, v0}, Lcom/vino/car3dwall/HudLayout;->bottomSeg(FF)Landroid/graphics/RectF;
 
     move-result-object v1
@@ -3189,7 +3135,7 @@
 
     if-eqz v1, :cond_2
 
-    .line 841
+    .line 795
     invoke-static {p3, v0}, Lcom/vino/car3dwall/HudLayout;->bottomSeg(FF)Landroid/graphics/RectF;
 
     move-result-object p2
@@ -3202,7 +3148,7 @@
 
     iput p1, p0, Lcom/vino/car3dwall/Desk;->mode:I
 
-    .line 842
+    .line 796
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -3219,10 +3165,10 @@
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 843
+    .line 797
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
 
-    .line 844
+    .line 798
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->rememberBackground()V
 
     return-void
@@ -3230,7 +3176,7 @@
     :cond_2
     const/high16 v0, 0x43a10000    # 322.0f
 
-    .line 847
+    .line 801
     invoke-static {p3, v0}, Lcom/vino/car3dwall/HudLayout;->bottomSeg(FF)Landroid/graphics/RectF;
 
     move-result-object v1
@@ -3241,7 +3187,7 @@
 
     if-eqz v1, :cond_4
 
-    .line 848
+    .line 802
     invoke-static {p3, v0}, Lcom/vino/car3dwall/HudLayout;->bottomSeg(FF)Landroid/graphics/RectF;
 
     move-result-object p2
@@ -3259,7 +3205,7 @@
     :cond_3
     iput-boolean p4, p0, Lcom/vino/car3dwall/Desk;->hd:Z
 
-    .line 849
+    .line 803
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -3278,7 +3224,7 @@
 
     return-void
 
-    .line 852
+    .line 806
     :cond_4
     invoke-static {p3}, Lcom/vino/car3dwall/HudLayout;->applyWallpaper(F)Landroid/graphics/RectF;
 
@@ -3294,10 +3240,10 @@
 
     if-eqz p1, :cond_5
 
-    .line 853
+    .line 807
     invoke-virtual {p0, p4}, Lcom/vino/car3dwall/Desk;->panel(Z)V
 
-    .line 854
+    .line 808
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->choose:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
@@ -3309,7 +3255,7 @@
 .method static settingsScale(II)F
     .locals 0
 
-    .line 455
+    .line 451
     invoke-static {p0, p1}, Lcom/vino/car3dwall/HudLayout;->scale(II)F
 
     move-result p0
@@ -3320,12 +3266,12 @@
 .method private settingsTap(FFFZ)V
     .locals 3
 
-    .line 792
+    .line 746
     invoke-static {p3}, Lcom/vino/car3dwall/HudLayout;->drawer(F)Landroid/graphics/RectF;
 
     move-result-object v0
 
-    .line 793
+    .line 747
     invoke-virtual {v0, p1, p2}, Landroid/graphics/RectF;->contains(FF)Z
 
     move-result v0
@@ -3334,12 +3280,12 @@
 
     if-nez v0, :cond_0
 
-    .line 794
+    .line 748
     invoke-virtual {p0, v1}, Lcom/vino/car3dwall/Desk;->panel(Z)V
 
     return-void
 
-    .line 797
+    .line 751
     :cond_0
     invoke-static {p3}, Lcom/vino/car3dwall/HudLayout;->closeRect(F)Landroid/graphics/RectF;
 
@@ -3351,7 +3297,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 798
+    .line 752
     invoke-virtual {p0, v1}, Lcom/vino/car3dwall/Desk;->panel(Z)V
 
     return-void
@@ -3364,7 +3310,7 @@
 
     if-ge v1, v0, :cond_3
 
-    .line 802
+    .line 756
     invoke-static {p3, v1}, Lcom/vino/car3dwall/HudLayout;->tabRect(FI)Landroid/graphics/RectF;
 
     move-result-object v0
@@ -3375,10 +3321,10 @@
 
     if-eqz v0, :cond_2
 
-    .line 803
+    .line 757
     iput v1, p0, Lcom/vino/car3dwall/Desk;->tab:I
 
-    .line 804
+    .line 758
     iget p1, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/2addr p1, v2
@@ -3392,7 +3338,7 @@
 
     goto :goto_0
 
-    .line 808
+    .line 762
     :cond_3
     iget v0, p0, Lcom/vino/car3dwall/Desk;->tab:I
 
@@ -3410,38 +3356,38 @@
 
     goto :goto_1
 
-    .line 819
+    .line 773
     :cond_4
     invoke-direct {p0, p1, p2, p3}, Lcom/vino/car3dwall/Desk;->systemTabTap(FFF)V
 
     goto :goto_1
 
-    .line 816
+    .line 770
     :cond_5
     invoke-direct {p0, p1, p2, p3}, Lcom/vino/car3dwall/Desk;->widgetsTabTap(FFF)V
 
     goto :goto_1
 
-    .line 813
+    .line 767
     :cond_6
     invoke-direct {p0, p1, p2, p3}, Lcom/vino/car3dwall/Desk;->lookTabTap(FFF)V
 
     goto :goto_1
 
-    .line 810
+    .line 764
     :cond_7
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/vino/car3dwall/Desk;->sceneTabTap(FFFZ)V
 
-    .line 824
+    .line 778
     :goto_1
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     if-eqz p1, :cond_8
 
-    .line 825
+    .line 779
     invoke-virtual {p1}, Lcom/vino/car3dwall/Reports;->interaction()V
 
-    .line 827
+    .line 781
     :cond_8
     iget p1, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
@@ -3463,7 +3409,7 @@
 .method static splitReport(Lcom/vino/car3dwall/Reports$Page;)Z
     .locals 1
 
-    .line 328
+    .line 324
     sget-object v0, Lcom/vino/car3dwall/Reports$Page;->UPDATE:Lcom/vino/car3dwall/Reports$Page;
 
     if-eq p0, v0, :cond_1
@@ -3515,7 +3461,7 @@
 
     const/high16 v0, 0x42080000    # 34.0f
 
-    .line 940
+    .line 894
     invoke-static {p3, v0}, Lcom/vino/car3dwall/HudLayout;->bottomSeg(FF)Landroid/graphics/RectF;
 
     move-result-object v1
@@ -3528,7 +3474,7 @@
 
     if-eqz v1, :cond_0
 
-    .line 941
+    .line 895
     invoke-static {p3, v0}, Lcom/vino/car3dwall/HudLayout;->bottomSeg(FF)Landroid/graphics/RectF;
 
     move-result-object p2
@@ -3539,7 +3485,7 @@
 
     iput p1, p0, Lcom/vino/car3dwall/Desk;->fpsMode:I
 
-    .line 942
+    .line 896
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -3561,7 +3507,7 @@
     :cond_0
     const/high16 v0, 0x42ec0000    # 118.0f
 
-    .line 945
+    .line 899
     invoke-static {p3, v0}, Lcom/vino/car3dwall/HudLayout;->bottomSeg(FF)Landroid/graphics/RectF;
 
     move-result-object v1
@@ -3572,7 +3518,7 @@
 
     if-eqz v1, :cond_1
 
-    .line 946
+    .line 900
     invoke-static {p3, v0}, Lcom/vino/car3dwall/HudLayout;->bottomSeg(FF)Landroid/graphics/RectF;
 
     move-result-object p2
@@ -3583,7 +3529,7 @@
 
     iput p1, p0, Lcom/vino/car3dwall/Desk;->snowQuality:I
 
-    .line 947
+    .line 901
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -3600,14 +3546,14 @@
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 948
+    .line 902
     iget p1, p0, Lcom/vino/car3dwall/Desk;->snowQuality:I
 
     invoke-static {p1}, Lcom/vino/car3dwall/WeatherPolicy;->setParticleQuality(I)V
 
     return-void
 
-    .line 951
+    .line 905
     :cond_1
     invoke-static {p3}, Lcom/vino/car3dwall/HudLayout;->updateButton(F)Landroid/graphics/RectF;
 
@@ -3619,7 +3565,7 @@
 
     if-eqz v0, :cond_2
 
-    .line 952
+    .line 906
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     if-eqz p1, :cond_3
@@ -3628,7 +3574,7 @@
 
     return-void
 
-    .line 955
+    .line 909
     :cond_2
     invoke-static {p3}, Lcom/vino/car3dwall/HudLayout;->diagnosticsButton(F)Landroid/graphics/RectF;
 
@@ -3642,7 +3588,7 @@
 
     const/4 p1, 0x1
 
-    .line 956
+    .line 910
     iput-boolean p1, p0, Lcom/vino/car3dwall/Desk;->diagnostics:Z
 
     :cond_3
@@ -3652,7 +3598,7 @@
 .method private toggleBoolean(Ljava/lang/String;Z)V
     .locals 1
 
-    .line 558
+    .line 554
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -3668,54 +3614,10 @@
     return-void
 .end method
 
-.method private toggleDayNight()V
-    .locals 3
-
-    .line 753
-    iget-boolean v0, p0, Lcom/vino/car3dwall/Desk;->night:Z
-
-    if-eqz v0, :cond_0
-
-    const/4 v0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v0, 0x2
-
-    :goto_0
-    iput v0, p0, Lcom/vino/car3dwall/Desk;->mode:I
-
-    .line 754
-    iget-object v0, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
-
-    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v0
-
-    const-string v1, "light"
-
-    iget v2, p0, Lcom/vino/car3dwall/Desk;->mode:I
-
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
-
-    .line 755
-    invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->rememberBackground()V
-
-    .line 756
-    invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
-
-    return-void
-.end method
-
 .method private updateTime()V
     .locals 4
 
-    .line 418
+    .line 414
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     if-eqz v0, :cond_0
@@ -3724,7 +3626,7 @@
 
     goto :goto_0
 
-    .line 419
+    .line 415
     :cond_0
     iget v0, p0, Lcom/vino/car3dwall/Desk;->mode:I
 
@@ -3753,7 +3655,7 @@
     :goto_0
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->night:Z
 
-    .line 420
+    .line 416
     iget v0, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/lit8 v0, v0, 0x1
@@ -3777,12 +3679,12 @@
 
     if-ge v1, v2, :cond_6
 
-    .line 898
+    .line 852
     invoke-static {p3, v1}, Lcom/vino/car3dwall/HudLayout;->widgetRow(FI)Landroid/graphics/RectF;
 
     move-result-object v2
 
-    .line 899
+    .line 853
     invoke-virtual {v2, p1, p2}, Landroid/graphics/RectF;->contains(FF)Z
 
     move-result v2
@@ -3796,14 +3698,14 @@
     :cond_0
     if-nez v1, :cond_1
 
-    .line 901
+    .line 855
     iget-boolean p1, p0, Lcom/vino/car3dwall/Desk;->showClock:Z
 
     xor-int/2addr p1, v3
 
     iput-boolean p1, p0, Lcom/vino/car3dwall/Desk;->showClock:Z
 
-    .line 902
+    .line 856
     const-string p1, "showClock"
 
     iget-boolean p2, p0, Lcom/vino/car3dwall/Desk;->showClock:Z
@@ -3815,14 +3717,14 @@
     :cond_1
     if-ne v1, v3, :cond_2
 
-    .line 904
+    .line 858
     iget-boolean p1, p0, Lcom/vino/car3dwall/Desk;->showDate:Z
 
     xor-int/2addr p1, v3
 
     iput-boolean p1, p0, Lcom/vino/car3dwall/Desk;->showDate:Z
 
-    .line 905
+    .line 859
     const-string p1, "showDate"
 
     iget-boolean p2, p0, Lcom/vino/car3dwall/Desk;->showDate:Z
@@ -3836,14 +3738,14 @@
 
     if-ne v1, p1, :cond_3
 
-    .line 907
+    .line 861
     iget-boolean p1, p0, Lcom/vino/car3dwall/Desk;->showStatus:Z
 
     xor-int/2addr p1, v3
 
     iput-boolean p1, p0, Lcom/vino/car3dwall/Desk;->showStatus:Z
 
-    .line 908
+    .line 862
     const-string p1, "showStatus"
 
     iget-boolean p2, p0, Lcom/vino/car3dwall/Desk;->showStatus:Z
@@ -3857,14 +3759,14 @@
 
     if-ne v1, p1, :cond_4
 
-    .line 910
+    .line 864
     iget-boolean p1, p0, Lcom/vino/car3dwall/Desk;->showWeather:Z
 
     xor-int/2addr p1, v3
 
     iput-boolean p1, p0, Lcom/vino/car3dwall/Desk;->showWeather:Z
 
-    .line 911
+    .line 865
     const-string p1, "showWeather"
 
     iget-boolean p2, p0, Lcom/vino/car3dwall/Desk;->showWeather:Z
@@ -3878,14 +3780,14 @@
 
     if-ne v1, p1, :cond_5
 
-    .line 913
+    .line 867
     iget-boolean p1, p0, Lcom/vino/car3dwall/Desk;->showDock:Z
 
     xor-int/2addr p1, v3
 
     iput-boolean p1, p0, Lcom/vino/car3dwall/Desk;->showDock:Z
 
-    .line 914
+    .line 868
     const-string p1, "showDock"
 
     iget-boolean p2, p0, Lcom/vino/car3dwall/Desk;->showDock:Z
@@ -3894,7 +3796,7 @@
 
     return-void
 
-    .line 916
+    .line 870
     :cond_5
     iget-boolean p1, p0, Lcom/vino/car3dwall/Desk;->showTyreLabels:Z
 
@@ -3902,7 +3804,7 @@
 
     iput-boolean p1, p0, Lcom/vino/car3dwall/Desk;->showTyreLabels:Z
 
-    .line 917
+    .line 871
     const-string p1, "showTyreLabels"
 
     iget-boolean p2, p0, Lcom/vino/car3dwall/Desk;->showTyreLabels:Z
@@ -3914,7 +3816,7 @@
     :cond_6
     move v1, v0
 
-    .line 921
+    .line 875
     :goto_1
     iget-object v2, p0, Lcom/vino/car3dwall/Desk;->dockOrder:[I
 
@@ -3922,7 +3824,7 @@
 
     if-ge v1, v2, :cond_9
 
-    .line 922
+    .line 876
     invoke-static {p3, v1, v3}, Lcom/vino/car3dwall/HudLayout;->dockOrderButton(FIZ)Landroid/graphics/RectF;
 
     move-result-object v2
@@ -3935,27 +3837,27 @@
 
     if-lez v1, :cond_7
 
-    .line 923
+    .line 877
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->dockOrder:[I
 
     add-int/lit8 p2, v1, -0x1
 
     aget p3, p1, p2
 
-    .line 924
+    .line 878
     aget v0, p1, v1
 
     aput v0, p1, p2
 
-    .line 925
+    .line 879
     aput p3, p1, v1
 
-    .line 926
+    .line 880
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->persistDockOrder()V
 
     return-void
 
-    .line 929
+    .line 883
     :cond_7
     invoke-static {p3, v1, v0}, Lcom/vino/car3dwall/HudLayout;->dockOrderButton(FIZ)Landroid/graphics/RectF;
 
@@ -3977,18 +3879,18 @@
 
     add-int/lit8 p1, v1, 0x1
 
-    .line 930
+    .line 884
     aget p2, v2, p1
 
-    .line 931
+    .line 885
     aget p3, v2, v1
 
     aput p3, v2, p1
 
-    .line 932
+    .line 886
     aput p2, v2, v1
 
-    .line 933
+    .line 887
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->persistDockOrder()V
 
     return-void
@@ -4009,7 +3911,7 @@
 
     monitor-enter p0
 
-    .line 500
+    .line 496
     :try_start_0
     iget-wide v0, p0, Lcom/vino/car3dwall/Desk;->began:J
     :try_end_0
@@ -4023,7 +3925,7 @@
 
     if-nez v4, :cond_0
 
-    .line 501
+    .line 497
     monitor-exit p0
 
     return v5
@@ -4039,7 +3941,7 @@
 
     const/high16 v1, 0x3f800000    # 1.0f
 
-    .line 503
+    .line 499
     :try_start_1
     invoke-static {v1, v0}, Ljava/lang/Math;->min(FF)F
 
@@ -4063,7 +3965,7 @@
 
     mul-float/2addr v6, v7
 
-    .line 505
+    .line 501
     iget-boolean v0, p0, Lcom/vino/car3dwall/Desk;->open:Z
 
     if-eqz v0, :cond_1
@@ -4073,7 +3975,7 @@
     :cond_1
     move v1, v4
 
-    .line 506
+    .line 502
     :goto_0
     iget v0, p0, Lcom/vino/car3dwall/Desk;->start:F
 
@@ -4085,7 +3987,7 @@
 
     iput v0, p0, Lcom/vino/car3dwall/Desk;->reveal:F
 
-    .line 507
+    .line 503
     iget-wide v6, p0, Lcom/vino/car3dwall/Desk;->began:J
 
     sub-long/2addr p1, v6
@@ -4096,20 +3998,20 @@
 
     if-ltz p1, :cond_2
 
-    .line 508
+    .line 504
     iput-wide v2, p0, Lcom/vino/car3dwall/Desk;->began:J
 
-    .line 509
+    .line 505
     iput v1, p0, Lcom/vino/car3dwall/Desk;->reveal:F
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 510
+    .line 506
     monitor-exit p0
 
     return v5
 
-    .line 512
+    .line 508
     :cond_2
     monitor-exit p0
 
@@ -4133,7 +4035,7 @@
 
     monitor-enter p0
 
-    .line 299
+    .line 295
     :try_start_0
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
     :try_end_0
@@ -4141,7 +4043,7 @@
 
     if-nez v0, :cond_0
 
-    .line 300
+    .line 296
     monitor-exit p0
 
     const/4 v0, 0x0
@@ -4151,11 +4053,11 @@
     :cond_0
     const/4 v0, 0x0
 
-    .line 302
+    .line 298
     :try_start_1
     iput-object v0, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
-    .line 303
+    .line 299
     iget v0, p0, Lcom/vino/car3dwall/Desk;->finish:I
 
     iget-object v1, p0, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
@@ -4182,10 +4084,10 @@
     :goto_0
     iput-object v0, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
-    .line 304
+    .line 300
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
 
-    .line 305
+    .line 301
     iget v0, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     const/4 v1, 0x1
@@ -4196,7 +4098,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 306
+    .line 302
     monitor-exit p0
 
     return v1
@@ -4215,7 +4117,7 @@
 .method customAllowed()Z
     .locals 2
 
-    .line 214
+    .line 210
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->paints:Lcom/vino/car3dwall/Paints;
 
     if-eqz v0, :cond_0
@@ -4239,7 +4141,7 @@
 
     monitor-enter p0
 
-    .line 467
+    .line 463
     :try_start_0
     iget-boolean v0, p0, Lcom/vino/car3dwall/Desk;->tipping:Z
     :try_end_0
@@ -4249,17 +4151,17 @@
 
     if-nez v0, :cond_0
 
-    .line 468
+    .line 464
     monitor-exit p0
 
     return v1
 
-    .line 470
+    .line 466
     :cond_0
     :try_start_1
     iput-boolean v1, p0, Lcom/vino/car3dwall/Desk;->tipping:Z
 
-    .line 471
+    .line 467
     iget v0, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     const/4 v1, 0x1
@@ -4270,7 +4172,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 472
+    .line 468
     monitor-exit p0
 
     return v1
@@ -4289,7 +4191,7 @@
 .method editingPaint()Z
     .locals 1
 
-    .line 210
+    .line 206
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     if-eqz v0, :cond_0
@@ -4309,7 +4211,7 @@
 
     monitor-enter p0
 
-    .line 316
+    .line 312
     :try_start_0
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->catalog:Lcom/vino/car3dwall/VehicleCatalog;
 
@@ -4319,18 +4221,18 @@
 
     if-eqz v0, :cond_0
 
-    .line 317
+    .line 313
     iget-object v1, p0, Lcom/vino/car3dwall/Desk;->model:Lcom/vino/car3dwall/VehicleEntry;
 
     if-ne v1, p1, :cond_0
 
-    .line 318
+    .line 314
     iput-object v0, p0, Lcom/vino/car3dwall/Desk;->model:Lcom/vino/car3dwall/VehicleEntry;
 
-    .line 319
+    .line 315
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->restorePaint()V
 
-    .line 320
+    .line 316
     iget p1, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     const/4 v0, 0x1
@@ -4339,7 +4241,7 @@
 
     iput p1, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
-    .line 321
+    .line 317
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -4356,12 +4258,12 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 322
+    .line 318
     monitor-exit p0
 
     return v0
 
-    .line 324
+    .line 320
     :cond_0
     monitor-exit p0
 
@@ -4383,7 +4285,7 @@
 .method image()Ljava/lang/String;
     .locals 2
 
-    .line 424
+    .line 420
     iget v0, p0, Lcom/vino/car3dwall/Desk;->theme:I
 
     iget-boolean v1, p0, Lcom/vino/car3dwall/Desk;->night:Z
@@ -4398,12 +4300,12 @@
 .method keys()Ljava/lang/String;
     .locals 2
 
-    .line 226
+    .line 222
     iget v0, p0, Lcom/vino/car3dwall/Desk;->cursor:I
 
     if-nez v0, :cond_0
 
-    .line 227
+    .line 223
     const-string v0, "\u4eac\u6d25\u6caa\u6e1d\u5180\u8c6b\u4e91\u8fbd\u9ed1\u6e58\u7696\u9c81\u65b0\u82cf\u6d59\u8d63\u9102\u6842\u7518\u664b\u8499\u9655\u5409\u95fd\u8d35\u7ca4\u9752\u85cf\u5ddd\u5b81\u743c"
 
     return-object v0
@@ -4413,7 +4315,7 @@
 
     if-ne v0, v1, :cond_1
 
-    .line 229
+    .line 225
     const-string v0, "ABCDEFGHJKLMNPQRSTUVWXYZ"
 
     return-object v0
@@ -4427,7 +4329,7 @@
 .method left(IIZ)F
     .locals 0
 
-    .line 433
+    .line 429
     invoke-static {p1, p2}, Lcom/vino/car3dwall/HudLayout;->scale(II)F
 
     move-result p2
@@ -4442,7 +4344,7 @@
 
     const/4 p2, 0x0
 
-    .line 434
+    .line 430
     invoke-static {p2, p1}, Ljava/lang/Math;->max(FF)F
 
     move-result p1
@@ -4453,7 +4355,7 @@
 .method loadPaints(Landroid/content/res/AssetManager;)V
     .locals 4
 
-    .line 234
+    .line 230
     const-string v0, ""
 
     :try_start_0
@@ -4467,7 +4369,7 @@
 
     invoke-direct {v1, p1}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 235
+    .line 231
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->catalog:Lcom/vino/car3dwall/VehicleCatalog;
 
     iget-object p1, p1, Lcom/vino/car3dwall/VehicleCatalog;->models:Ljava/util/List;
@@ -4490,7 +4392,7 @@
 
     check-cast v2, Lcom/vino/car3dwall/VehicleEntry;
 
-    .line 236
+    .line 232
     invoke-static {v2}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
     invoke-virtual {v1, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
@@ -4499,7 +4401,7 @@
 
     if-eqz v3, :cond_0
 
-    .line 237
+    .line 233
     iget-object v3, p0, Lcom/vino/car3dwall/Desk;->palettes:Ljava/util/Map;
 
     invoke-static {v2}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
@@ -4522,7 +4424,7 @@
 
     goto :goto_0
 
-    .line 241
+    .line 237
     :catch_0
     const-string p1, "HanRender"
 
@@ -4537,7 +4439,7 @@
 .method mainPanel()Z
     .locals 2
 
-    .line 205
+    .line 201
     iget-boolean v0, p0, Lcom/vino/car3dwall/Desk;->open:Z
 
     if-eqz v0, :cond_1
@@ -4578,7 +4480,7 @@
 .method paintName()Ljava/lang/String;
     .locals 1
 
-    .line 222
+    .line 218
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->paint:Lcom/vino/car3dwall/Paints$Finish;
 
     iget-object v0, v0, Lcom/vino/car3dwall/Paints$Finish;->name:Ljava/lang/String;
@@ -4593,61 +4495,61 @@
 
     const/4 v0, 0x0
 
-    .line 476
+    .line 472
     :try_start_0
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->tipping:Z
 
-    .line 477
+    .line 473
     iget-object v1, p0, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
 
     if-eqz v1, :cond_0
 
-    .line 478
+    .line 474
     invoke-virtual {p0}, Lcom/vino/car3dwall/Desk;->cancelPaint()Z
 
-    .line 480
+    .line 476
     :cond_0
     iget-object v1, p0, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     if-eqz v1, :cond_1
 
-    .line 481
+    .line 477
     invoke-virtual {v1}, Lcom/vino/car3dwall/Reports;->dismiss()V
 
     :cond_1
     const/4 v1, 0x0
 
-    .line 483
+    .line 479
     iput-object v1, p0, Lcom/vino/car3dwall/Desk;->confirmDown:Lcom/vino/car3dwall/UploadConfirmation;
 
-    .line 484
+    .line 480
     iput-boolean p1, p0, Lcom/vino/car3dwall/Desk;->open:Z
 
-    .line 485
+    .line 481
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->dropdown:Z
 
-    .line 486
+    .line 482
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->models:Z
 
-    .line 487
+    .line 483
     iput-object v1, p0, Lcom/vino/car3dwall/Desk;->draft:Ljava/lang/String;
 
-    .line 488
+    .line 484
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->diagnostics:Z
 
-    .line 489
+    .line 485
     iget p1, p0, Lcom/vino/car3dwall/Desk;->reveal:F
 
     iput p1, p0, Lcom/vino/car3dwall/Desk;->start:F
 
-    .line 490
+    .line 486
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/vino/car3dwall/Desk;->began:J
 
-    .line 491
+    .line 487
     iget p1, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/lit8 p1, p1, 0x1
@@ -4656,7 +4558,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 492
+    .line 488
     monitor-exit p0
 
     return-void
@@ -4683,7 +4585,7 @@
 .method panelScale(IIZ)F
     .locals 0
 
-    .line 443
+    .line 439
     invoke-static {p1, p2}, Lcom/vino/car3dwall/HudLayout;->scale(II)F
 
     move-result p1
@@ -4696,7 +4598,7 @@
 
     const/high16 p3, 0x41900000    # 18.0f
 
-    .line 447
+    .line 443
     invoke-static {p1, p2}, Lcom/vino/car3dwall/HudLayout;->scale(II)F
 
     move-result p1
@@ -4719,13 +4621,13 @@
 
     monitor-enter p0
 
-    .line 310
+    .line 306
     :try_start_0
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->model:Lcom/vino/car3dwall/VehicleEntry;
 
     if-ne v0, p1, :cond_0
 
-    .line 311
+    .line 307
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -4746,7 +4648,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 313
+    .line 309
     :cond_0
     monitor-exit p0
 
@@ -4768,11 +4670,11 @@
 
     monitor-enter p0
 
-    .line 332
+    .line 328
     :try_start_0
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
-    .line 333
+    .line 329
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->catalog:Lcom/vino/car3dwall/VehicleCatalog;
 
     invoke-virtual {v0}, Lcom/vino/car3dwall/VehicleCatalog;->selectable()Z
@@ -4805,7 +4707,7 @@
     :goto_0
     iput-object v0, p0, Lcom/vino/car3dwall/Desk;->model:Lcom/vino/car3dwall/VehicleEntry;
 
-    .line 334
+    .line 330
     const-string v0, "theme"
 
     sget-object v1, Lcom/vino/car3dwall/Desk;->SCENES:[Ljava/lang/String;
@@ -4820,7 +4722,7 @@
 
     iput v0, p0, Lcom/vino/car3dwall/Desk;->theme:I
 
-    .line 335
+    .line 331
     const-string v0, "night"
 
     invoke-interface {p1, v0}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
@@ -4851,7 +4753,7 @@
     :cond_2
     move v0, v2
 
-    .line 336
+    .line 332
     :goto_1
     const-string v3, "light"
 
@@ -4865,10 +4767,10 @@
 
     iput v0, p0, Lcom/vino/car3dwall/Desk;->mode:I
 
-    .line 337
+    .line 333
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->restorePaint()V
 
-    .line 338
+    .line 334
     const-string v0, "showClock"
 
     invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
@@ -4877,7 +4779,7 @@
 
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showClock:Z
 
-    .line 339
+    .line 335
     const-string v0, "showDate"
 
     invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
@@ -4886,7 +4788,7 @@
 
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showDate:Z
 
-    .line 340
+    .line 336
     const-string v0, "showStatus"
 
     invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
@@ -4895,7 +4797,7 @@
 
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showStatus:Z
 
-    .line 341
+    .line 337
     const-string v0, "showDock"
 
     invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
@@ -4904,7 +4806,7 @@
 
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showDock:Z
 
-    .line 342
+    .line 338
     const-string v0, "showWeather"
 
     invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
@@ -4913,7 +4815,7 @@
 
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showWeather:Z
 
-    .line 343
+    .line 339
     const-string v0, "showTyreLabels"
 
     invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
@@ -4922,7 +4824,7 @@
 
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->showTyreLabels:Z
 
-    .line 344
+    .line 340
     const-string v0, "hudHidden"
 
     invoke-interface {p1, v0, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
@@ -4931,10 +4833,10 @@
 
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->hudHidden:Z
 
-    .line 345
+    .line 341
     iput v2, p0, Lcom/vino/car3dwall/Desk;->tab:I
 
-    .line 346
+    .line 342
     const-string v0, "fpsMode"
 
     const/4 v3, 0x3
@@ -4945,7 +4847,7 @@
 
     iput v0, p0, Lcom/vino/car3dwall/Desk;->fpsMode:I
 
-    .line 347
+    .line 343
     const-string v0, "snowQuality"
 
     invoke-static {p1, v0, v1, v3}, Lcom/vino/car3dwall/Desk;->option(Landroid/content/SharedPreferences;Ljava/lang/String;II)I
@@ -4954,7 +4856,7 @@
 
     iput v0, p0, Lcom/vino/car3dwall/Desk;->snowQuality:I
 
-    .line 348
+    .line 344
     const-string v0, "dockOrder"
 
     const-string v3, "0,1,2,3,4,5"
@@ -4965,12 +4867,12 @@
 
     invoke-direct {p0, v0}, Lcom/vino/car3dwall/Desk;->loadDockOrder(Ljava/lang/String;)V
 
-    .line 349
+    .line 345
     iget v0, p0, Lcom/vino/car3dwall/Desk;->snowQuality:I
 
     invoke-static {v0}, Lcom/vino/car3dwall/WeatherPolicy;->setParticleQuality(I)V
 
-    .line 350
+    .line 346
     const-string v0, "hd"
 
     invoke-interface {p1, v0, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
@@ -4979,7 +4881,7 @@
 
     iput-boolean v0, p0, Lcom/vino/car3dwall/Desk;->hd:Z
 
-    .line 351
+    .line 347
     const-string v0, "plate"
 
     const-string v3, ""
@@ -4990,13 +4892,13 @@
 
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->plate:Ljava/lang/String;
 
-    .line 352
+    .line 348
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->rememberBackground()V
 
-    .line 353
+    .line 349
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
 
-    .line 354
+    .line 350
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     const-string v0, "usageNoticeV2"
@@ -5007,7 +4909,7 @@
 
     iput-boolean p1, p0, Lcom/vino/car3dwall/Desk;->onlineEnabled:Z
 
-    .line 355
+    .line 351
     iget-object p1, p0, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     const-string v0, "usageNoticeV2"
@@ -5018,10 +4920,10 @@
 
     iput-boolean p1, p0, Lcom/vino/car3dwall/Desk;->agreed:Z
 
-    .line 356
+    .line 352
     iput-boolean v1, p0, Lcom/vino/car3dwall/Desk;->unlocked:Z
 
-    .line 357
+    .line 353
     iget p1, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/2addr p1, v1
@@ -5030,7 +4932,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 358
+    .line 354
     monitor-exit p0
 
     return-void
@@ -5049,7 +4951,7 @@
 .method sceneStatusText()Ljava/lang/String;
     .locals 3
 
-    .line 537
+    .line 533
     sget-object v0, Lcom/vino/car3dwall/Desk;->SCENES:[Ljava/lang/String;
 
     array-length v1, v0
@@ -5070,7 +4972,7 @@
 
     aget-object v0, v0, v1
 
-    .line 538
+    .line 534
     iget-boolean v1, p0, Lcom/vino/car3dwall/Desk;->night:Z
 
     if-eqz v1, :cond_0
@@ -5103,7 +5005,7 @@
 
     monitor-enter p0
 
-    .line 517
+    .line 513
     :try_start_0
     iget v0, p0, Lcom/vino/car3dwall/Desk;->fpsMode:I
 
@@ -5113,17 +5015,17 @@
 
     if-ne v0, v1, :cond_0
 
-    .line 518
+    .line 514
     iput-wide p1, p0, Lcom/vino/car3dwall/Desk;->lastRenderMs:J
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 519
+    .line 515
     monitor-exit p0
 
     return v2
 
-    .line 521
+    .line 517
     :cond_0
     :try_start_1
     iget v0, p0, Lcom/vino/car3dwall/Desk;->fpsMode:I
@@ -5167,18 +5069,18 @@
 
     if-gez v0, :cond_3
 
-    .line 526
+    .line 522
     :cond_2
     iput-wide p1, p0, Lcom/vino/car3dwall/Desk;->lastRenderMs:J
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 527
+    .line 523
     monitor-exit p0
 
     return v2
 
-    .line 529
+    .line 525
     :cond_3
     :try_start_2
     iget-wide v0, p0, Lcom/vino/car3dwall/Desk;->lastRenderMs:J
@@ -5199,21 +5101,21 @@
 
     if-gez v0, :cond_4
 
-    .line 530
+    .line 526
     monitor-exit p0
 
     const/4 p1, 0x1
 
     return p1
 
-    .line 532
+    .line 528
     :cond_4
     :try_start_3
     iput-wide p1, p0, Lcom/vino/car3dwall/Desk;->lastRenderMs:J
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 533
+    .line 529
     monitor-exit p0
 
     return v2
@@ -5240,26 +5142,26 @@
 
     monitor-enter p0
 
-    .line 562
+    .line 558
     :try_start_0
     invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v2
 
-    .line 563
+    .line 559
     invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v8
 
-    .line 564
+    .line 560
     invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getY()F
 
     move-result v9
 
-    .line 565
+    .line 561
     invoke-direct {v1}, Lcom/vino/car3dwall/Desk;->markInteraction()V
 
-    .line 566
+    .line 562
     iget-boolean v3, v1, Lcom/vino/car3dwall/Desk;->agreed:Z
 
     const/4 v11, 0x1
@@ -5282,7 +5184,7 @@
 
     if-eqz v3, :cond_0
 
-    .line 567
+    .line 563
     iget-object v2, v1, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     iget-object v2, v2, Lcom/vino/car3dwall/Reports;->notices:Lcom/vino/car3dwall/Announcements;
@@ -5295,7 +5197,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 568
+    .line 564
     monitor-exit p0
 
     return v11
@@ -5305,7 +5207,7 @@
 
     move/from16 v4, p3
 
-    .line 570
+    .line 566
     :try_start_1
     invoke-static/range {p2 .. p3}, Lcom/vino/car3dwall/HudLayout;->scale(II)F
 
@@ -5317,12 +5219,12 @@
 
     move v4, v6
 
-    .line 573
+    .line 569
     invoke-static/range {p2 .. p3}, Lcom/vino/car3dwall/HudLayout;->vw(II)F
 
     move-result v6
 
-    .line 575
+    .line 571
     iget-boolean v7, v1, Lcom/vino/car3dwall/Desk;->agreed:Z
 
     const/4 v12, 0x5
@@ -5335,10 +5237,10 @@
 
     if-nez v2, :cond_1
 
-    .line 577
+    .line 573
     iput v8, v1, Lcom/vino/car3dwall/Desk;->x0:F
 
-    .line 578
+    .line 574
     iput v9, v1, Lcom/vino/car3dwall/Desk;->y0:F
 
     :cond_1
@@ -5350,7 +5252,7 @@
 
     if-ne v2, v3, :cond_3
 
-    .line 580
+    .line 576
     iget v3, v1, Lcom/vino/car3dwall/Desk;->x0:F
 
     sub-float v3, v8, v3
@@ -5363,7 +5265,7 @@
 
     float-to-double v5, v5
 
-    .line 581
+    .line 577
     invoke-static {v3, v4, v5, v6}, Ljava/lang/Math;->hypot(DD)D
 
     move-result-wide v3
@@ -5375,13 +5277,13 @@
     :cond_2
     const/high16 v3, 0x7fc00000    # Float.NaN
 
-    .line 582
+    .line 578
     iput v3, v1, Lcom/vino/car3dwall/Desk;->x0:F
 
     :cond_3
     if-ne v2, v11, :cond_4
 
-    .line 584
+    .line 580
     iget v2, v1, Lcom/vino/car3dwall/Desk;->x0:F
 
     sub-float v2, v8, v2
@@ -5402,12 +5304,12 @@
 
     if-gez v2, :cond_4
 
-    .line 585
+    .line 581
     invoke-static/range {p2 .. p4}, Lcom/vino/car3dwall/Desk;->noticeScale(IIZ)F
 
     move-result v2
 
-    .line 586
+    .line 582
     invoke-static/range {p2 .. p4}, Lcom/vino/car3dwall/Desk;->noticeTop(IIZ)F
 
     move-result v3
@@ -5430,7 +5332,7 @@
 
     div-float/2addr v9, v2
 
-    .line 589
+    .line 585
     iget v5, v1, Lcom/vino/car3dwall/Desk;->x0:F
 
     sub-float/2addr v5, v0
@@ -5439,14 +5341,14 @@
 
     add-float/2addr v5, v4
 
-    .line 590
+    .line 586
     iget v0, v1, Lcom/vino/car3dwall/Desk;->y0:F
 
     sub-float/2addr v0, v3
 
     div-float/2addr v0, v2
 
-    .line 591
+    .line 587
     sget-object v2, Lcom/vino/car3dwall/Desk;->AGREE:Landroid/graphics/RectF;
 
     invoke-virtual {v2, v8, v9}, Landroid/graphics/RectF;->contains(FF)Z
@@ -5461,10 +5363,10 @@
 
     if-eqz v0, :cond_4
 
-    .line 592
+    .line 588
     iput-boolean v11, v1, Lcom/vino/car3dwall/Desk;->onlineEnabled:Z
 
-    .line 593
+    .line 589
     iget-object v0, v1, Lcom/vino/car3dwall/Desk;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -5479,17 +5381,17 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 594
+    .line 590
     iput-boolean v11, v1, Lcom/vino/car3dwall/Desk;->agreed:Z
 
-    .line 595
+    .line 591
     iget v0, v1, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/2addr v0, v11
 
     iput v0, v1, Lcom/vino/car3dwall/Desk;->revision:I
 
-    .line 596
+    .line 592
     iget-object v0, v1, Lcom/vino/car3dwall/Desk;->consent:Ljava/lang/Runnable;
 
     if-eqz v0, :cond_4
@@ -5498,7 +5400,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 599
+    .line 595
     :cond_4
     monitor-exit p0
 
@@ -5507,19 +5409,19 @@
     :cond_5
     if-nez v2, :cond_7
 
-    .line 603
+    .line 599
     :try_start_2
     iput v8, v1, Lcom/vino/car3dwall/Desk;->x0:F
 
-    .line 604
+    .line 600
     iput v9, v1, Lcom/vino/car3dwall/Desk;->y0:F
 
     const/4 v0, 0x0
 
-    .line 605
+    .line 601
     iput-object v0, v1, Lcom/vino/car3dwall/Desk;->confirmDown:Lcom/vino/car3dwall/UploadConfirmation;
 
-    .line 606
+    .line 602
     iget-boolean v7, v1, Lcom/vino/car3dwall/Desk;->open:Z
 
     if-eqz v7, :cond_7
@@ -5528,7 +5430,7 @@
 
     if-eqz v7, :cond_7
 
-    .line 607
+    .line 603
     iget-boolean v7, v1, Lcom/vino/car3dwall/Desk;->diagnostics:Z
 
     if-eqz v7, :cond_6
@@ -5544,7 +5446,7 @@
 
     move-wide/from16 v16, v13
 
-    .line 608
+    .line 604
     invoke-virtual {v3}, Landroid/view/MotionEvent;->getEventTime()J
 
     move-result-wide v13
@@ -5557,12 +5459,12 @@
 
     const/high16 v7, 0x43ee0000    # 476.0f
 
-    .line 609
+    .line 605
     invoke-static {v6, v7}, Lcom/vino/car3dwall/HudLayout;->modal(FF)Landroid/graphics/RectF;
 
     move-result-object v7
 
-    .line 610
+    .line 606
     sget-object v13, Lcom/vino/car3dwall/Desk;->UPLOAD_SEND:Landroid/graphics/RectF;
 
     iget v14, v7, Landroid/graphics/RectF;->left:F
@@ -5579,10 +5481,10 @@
 
     if-eqz v7, :cond_8
 
-    .line 611
+    .line 607
     iput-object v0, v1, Lcom/vino/car3dwall/Desk;->confirmDown:Lcom/vino/car3dwall/UploadConfirmation;
 
-    .line 612
+    .line 608
     invoke-virtual {v3}, Landroid/view/MotionEvent;->getEventTime()J
 
     move-result-wide v13
@@ -5594,7 +5496,7 @@
     :cond_7
     move-wide/from16 v16, v13
 
-    .line 617
+    .line 613
     :cond_8
     :goto_0
     iget v0, v1, Lcom/vino/car3dwall/Desk;->x0:F
@@ -5628,13 +5530,13 @@
     :cond_9
     move v0, v7
 
-    .line 619
+    .line 615
     :goto_1
     iget-boolean v11, v1, Lcom/vino/car3dwall/Desk;->open:Z
 
     if-eqz v11, :cond_11
 
-    .line 620
+    .line 616
     iget-object v0, v1, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
     if-eqz v0, :cond_a
@@ -5645,7 +5547,7 @@
 
     if-eq v0, v11, :cond_a
 
-    .line 621
+    .line 617
     invoke-direct/range {v1 .. v7}, Lcom/vino/car3dwall/Desk;->reportTouch(ILandroid/view/MotionEvent;FFFZ)Z
 
     move-result v0
@@ -5656,7 +5558,7 @@
 
     return v0
 
-    .line 623
+    .line 619
     :cond_a
     :try_start_3
     iget-boolean v0, v1, Lcom/vino/car3dwall/Desk;->diagnostics:Z
@@ -5669,12 +5571,12 @@
 
     if-nez v7, :cond_b
 
-    .line 624
+    .line 620
     invoke-direct {v1, v4, v5, v6}, Lcom/vino/car3dwall/Desk;->diagnosticsTap(FFF)V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 625
+    .line 621
     :cond_b
     monitor-exit p0
 
@@ -5683,7 +5585,7 @@
     :cond_c
     const/4 v0, 0x1
 
-    .line 627
+    .line 623
     :try_start_4
     iget-object v3, v1, Lcom/vino/car3dwall/Desk;->draft:Ljava/lang/String;
 
@@ -5693,18 +5595,18 @@
 
     if-nez v7, :cond_d
 
-    .line 628
+    .line 624
     invoke-direct {v1, v4, v5, v6}, Lcom/vino/car3dwall/Desk;->edit(FFF)V
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_0
 
-    .line 629
+    .line 625
     :cond_d
     monitor-exit p0
 
     return v0
 
-    .line 631
+    .line 627
     :cond_e
     :try_start_5
     iget-object v3, v1, Lcom/vino/car3dwall/Desk;->editor:Lcom/vino/car3dwall/Paints$Editor;
@@ -5731,7 +5633,7 @@
 
     move-object/from16 v2, p1
 
-    .line 632
+    .line 628
     invoke-direct/range {v1 .. v9}, Lcom/vino/car3dwall/Desk;->paintTouch(Landroid/view/MotionEvent;IFFFFFZ)Z
 
     move-result v0
@@ -5747,19 +5649,19 @@
 
     if-nez v7, :cond_10
 
-    .line 635
+    .line 631
     :try_start_6
     invoke-direct {v1, v4, v5, v6, v10}, Lcom/vino/car3dwall/Desk;->settingsTap(FFFZ)V
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_0
 
-    .line 637
+    .line 633
     :cond_10
     monitor-exit p0
 
     return v0
 
-    .line 640
+    .line 636
     :cond_11
     :try_start_7
     iget-boolean v3, v1, Lcom/vino/car3dwall/Desk;->hudHidden:Z
@@ -5772,7 +5674,7 @@
 
     if-nez v2, :cond_13
 
-    .line 642
+    .line 638
     invoke-static {v6}, Lcom/vino/car3dwall/HudLayout;->restorePill(F)Landroid/graphics/RectF;
 
     move-result-object v2
@@ -5783,12 +5685,12 @@
 
     if-eqz v2, :cond_12
 
-    .line 643
+    .line 639
     iput v3, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
     :try_end_7
     .catchall {:try_start_7 .. :try_end_7} :catchall_0
 
-    .line 644
+    .line 640
     monitor-exit p0
 
     :goto_2
@@ -5796,13 +5698,13 @@
 
     return v18
 
-    .line 646
+    .line 642
     :cond_12
     monitor-exit p0
 
     return v0
 
-    .line 648
+    .line 644
     :cond_13
     :try_start_8
     iget v4, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
@@ -5815,7 +5717,7 @@
 
     if-ne v2, v15, :cond_15
 
-    .line 650
+    .line 646
     :cond_14
     iput v8, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
 
@@ -5823,15 +5725,15 @@
 
     if-nez v7, :cond_15
 
-    .line 652
+    .line 648
     iput-boolean v0, v1, Lcom/vino/car3dwall/Desk;->hudHidden:Z
 
-    .line 653
+    .line 649
     const-string v2, "hudHidden"
 
     invoke-direct {v1, v2, v0}, Lcom/vino/car3dwall/Desk;->toggleBoolean(Ljava/lang/String;Z)V
 
-    .line 654
+    .line 650
     iget v0, v1, Lcom/vino/car3dwall/Desk;->revision:I
 
     add-int/2addr v0, v3
@@ -5840,62 +5742,54 @@
     :try_end_8
     .catchall {:try_start_8 .. :try_end_8} :catchall_0
 
-    .line 657
+    .line 653
     :cond_15
     monitor-exit p0
 
     goto :goto_2
 
-    .line 659
+    .line 655
     :cond_16
     monitor-exit p0
 
     return v0
 
     :cond_17
-    const/4 v3, -0x6
+    const/16 v3, -0x9
 
-    const/4 v9, -0x7
+    const/4 v9, -0x3
 
-    const/16 v10, -0x9
+    const/4 v10, -0x2
 
-    const/4 v11, -0x5
+    if-nez v2, :cond_1d
 
-    const/4 v12, -0x8
-
-    const/4 v13, -0x3
-
-    const/4 v14, -0x2
-
-    if-nez v2, :cond_21
-
-    .line 664
+    .line 660
     :try_start_9
     iput v8, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
 
-    .line 665
+    .line 661
     invoke-direct {v1, v4, v5, v6}, Lcom/vino/car3dwall/Desk;->dockSlotAt(FFF)I
 
     move-result v2
 
     if-ltz v2, :cond_18
 
-    .line 667
+    .line 663
     iput v2, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
 
     const/4 v0, 0x1
 
-    .line 668
+    .line 664
     iput-boolean v0, v1, Lcom/vino/car3dwall/Desk;->settingsPressed:Z
     :try_end_9
     .catchall {:try_start_9 .. :try_end_9} :catchall_0
 
-    .line 669
+    .line 665
     monitor-exit p0
 
     return v0
 
-    .line 671
+    .line 667
     :cond_18
     :try_start_a
     iget-boolean v2, v1, Lcom/vino/car3dwall/Desk;->showDock:Z
@@ -5912,144 +5806,27 @@
 
     if-eqz v2, :cond_19
 
-    .line 672
-    iput v14, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
+    .line 668
+    iput v10, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
 
     const/4 v0, 0x1
 
-    .line 673
+    .line 669
     iput-boolean v0, v1, Lcom/vino/car3dwall/Desk;->settingsPressed:Z
     :try_end_a
     .catchall {:try_start_a .. :try_end_a} :catchall_0
 
-    .line 674
+    .line 670
     monitor-exit p0
 
     return v0
 
-    .line 676
+    .line 672
     :cond_19
     :try_start_b
-    iget-boolean v2, v1, Lcom/vino/car3dwall/Desk;->showDock:Z
-
-    if-eqz v2, :cond_1d
-
-    .line 677
-    invoke-static {v6}, Lcom/vino/car3dwall/HudLayout;->miniPrev(F)Landroid/graphics/RectF;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v4, v5}, Landroid/graphics/RectF;->contains(FF)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_1a
-
-    .line 678
-    iput v11, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
-
-    const/4 v0, 0x1
-
-    .line 679
-    iput-boolean v0, v1, Lcom/vino/car3dwall/Desk;->settingsPressed:Z
-    :try_end_b
-    .catchall {:try_start_b .. :try_end_b} :catchall_0
-
-    .line 680
-    monitor-exit p0
-
-    return v0
-
-    .line 682
-    :cond_1a
-    :try_start_c
-    invoke-static {v6}, Lcom/vino/car3dwall/HudLayout;->miniCenter(F)Landroid/graphics/RectF;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v4, v5}, Landroid/graphics/RectF;->contains(FF)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_1b
-
-    .line 683
-    iput v3, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
-
-    const/4 v0, 0x1
-
-    .line 684
-    iput-boolean v0, v1, Lcom/vino/car3dwall/Desk;->settingsPressed:Z
-    :try_end_c
-    .catchall {:try_start_c .. :try_end_c} :catchall_0
-
-    .line 685
-    monitor-exit p0
-
-    return v0
-
-    .line 687
-    :cond_1b
-    :try_start_d
-    invoke-static {v6}, Lcom/vino/car3dwall/HudLayout;->miniNext(F)Landroid/graphics/RectF;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v4, v5}, Landroid/graphics/RectF;->contains(FF)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_1c
-
-    .line 688
-    iput v9, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
-
-    const/4 v0, 0x1
-
-    .line 689
-    iput-boolean v0, v1, Lcom/vino/car3dwall/Desk;->settingsPressed:Z
-    :try_end_d
-    .catchall {:try_start_d .. :try_end_d} :catchall_0
-
-    .line 690
-    monitor-exit p0
-
-    return v0
-
-    .line 692
-    :cond_1c
-    :try_start_e
-    invoke-static {v6}, Lcom/vino/car3dwall/HudLayout;->miniCard(F)Landroid/graphics/RectF;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v4, v5}, Landroid/graphics/RectF;->contains(FF)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_1d
-
-    .line 693
-    iput v12, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
-
-    const/4 v0, 0x1
-
-    .line 694
-    iput-boolean v0, v1, Lcom/vino/car3dwall/Desk;->settingsPressed:Z
-    :try_end_e
-    .catchall {:try_start_e .. :try_end_e} :catchall_0
-
-    .line 695
-    monitor-exit p0
-
-    return v0
-
-    .line 698
-    :cond_1d
-    :try_start_f
     iget-boolean v2, v1, Lcom/vino/car3dwall/Desk;->showStatus:Z
 
-    if-eqz v2, :cond_1e
+    if-eqz v2, :cond_1a
 
     invoke-static {v6}, Lcom/vino/car3dwall/HudLayout;->topStatusRect(F)Landroid/graphics/RectF;
 
@@ -6059,26 +5836,26 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1e
+    if-eqz v2, :cond_1a
 
-    .line 699
-    iput v10, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
+    .line 673
+    iput v3, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
 
     const/4 v0, 0x1
 
-    .line 700
+    .line 674
     iput-boolean v0, v1, Lcom/vino/car3dwall/Desk;->settingsPressed:Z
-    :try_end_f
-    .catchall {:try_start_f .. :try_end_f} :catchall_0
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_0
 
-    .line 701
+    .line 675
     monitor-exit p0
 
     return v0
 
-    .line 703
-    :cond_1e
-    :try_start_10
+    .line 677
+    :cond_1a
+    :try_start_c
     invoke-static {v6}, Lcom/vino/car3dwall/HudLayout;->clockRect(F)Landroid/graphics/RectF;
 
     move-result-object v2
@@ -6087,13 +5864,13 @@
 
     move-result v2
 
-    if-nez v2, :cond_20
+    if-nez v2, :cond_1c
 
     iget-boolean v2, v1, Lcom/vino/car3dwall/Desk;->showWeather:Z
 
-    if-eqz v2, :cond_1f
+    if-eqz v2, :cond_1b
 
-    .line 704
+    .line 678
     invoke-static {v6}, Lcom/vino/car3dwall/HudLayout;->statusRect(F)Landroid/graphics/RectF;
 
     move-result-object v2
@@ -6101,122 +5878,94 @@
     invoke-virtual {v2, v4, v5}, Landroid/graphics/RectF;->contains(FF)Z
 
     move-result v2
-    :try_end_10
-    .catchall {:try_start_10 .. :try_end_10} :catchall_0
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_0
 
-    if-eqz v2, :cond_1f
+    if-eqz v2, :cond_1b
 
     goto :goto_3
 
-    .line 709
-    :cond_1f
+    .line 683
+    :cond_1b
     monitor-exit p0
 
     return v0
 
-    .line 705
-    :cond_20
+    .line 679
+    :cond_1c
     :goto_3
-    :try_start_11
-    iput v13, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
+    :try_start_d
+    iput v9, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
 
     const/4 v0, 0x1
 
-    .line 706
+    .line 680
     iput-boolean v0, v1, Lcom/vino/car3dwall/Desk;->settingsPressed:Z
-    :try_end_11
-    .catchall {:try_start_11 .. :try_end_11} :catchall_0
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_0
 
-    .line 707
+    .line 681
     monitor-exit p0
 
     return v0
 
-    .line 711
-    :cond_21
-    :try_start_12
+    .line 685
+    :cond_1d
+    :try_start_e
     iget v4, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
 
-    if-eq v4, v8, :cond_2e
+    if-eq v4, v8, :cond_27
 
     const/4 v5, 0x1
 
-    if-ne v2, v5, :cond_2b
+    if-ne v2, v5, :cond_24
 
-    .line 714
+    .line 688
     iput v8, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
 
-    .line 715
+    .line 689
     iput-boolean v0, v1, Lcom/vino/car3dwall/Desk;->settingsPressed:Z
 
-    if-nez v7, :cond_2a
+    if-nez v7, :cond_23
 
-    if-ltz v4, :cond_22
+    if-ltz v4, :cond_1e
 
-    .line 718
+    .line 692
     invoke-direct {v1, v4}, Lcom/vino/car3dwall/Desk;->activateDockSlot(I)V
 
     goto :goto_5
 
-    :cond_22
-    if-eq v4, v14, :cond_27
+    :cond_1e
+    if-eq v4, v10, :cond_20
 
-    if-eq v4, v13, :cond_27
-
-    if-ne v4, v12, :cond_23
+    if-ne v4, v9, :cond_1f
 
     goto :goto_4
 
-    :cond_23
-    if-ne v4, v10, :cond_24
+    :cond_1f
+    if-ne v4, v3, :cond_21
 
-    .line 722
+    .line 696
     invoke-direct {v1}, Lcom/vino/car3dwall/Desk;->openDiagnostics()V
 
     goto :goto_5
 
-    :cond_24
-    if-ne v4, v11, :cond_25
-
-    .line 724
-    invoke-direct {v1, v8}, Lcom/vino/car3dwall/Desk;->cycleTheme(I)V
-
-    goto :goto_5
-
-    :cond_25
-    if-ne v4, v9, :cond_26
-
-    const/4 v0, 0x1
-
-    .line 726
-    invoke-direct {v1, v0}, Lcom/vino/car3dwall/Desk;->cycleTheme(I)V
-
-    goto :goto_5
-
-    :cond_26
-    if-ne v4, v3, :cond_28
-
-    .line 728
-    invoke-direct {v1}, Lcom/vino/car3dwall/Desk;->toggleDayNight()V
-
-    goto :goto_5
-
-    .line 720
-    :cond_27
+    .line 694
+    :cond_20
     :goto_4
     invoke-direct {v1, v0}, Lcom/vino/car3dwall/Desk;->openTab(I)V
 
-    .line 730
-    :cond_28
+    .line 698
+    :cond_21
     :goto_5
     iget-object v0, v1, Lcom/vino/car3dwall/Desk;->reports:Lcom/vino/car3dwall/Reports;
 
-    if-eqz v0, :cond_29
+    if-eqz v0, :cond_22
 
     invoke-virtual {v0}, Lcom/vino/car3dwall/Reports;->settings()V
 
-    .line 731
-    :cond_29
+    .line 699
+    :cond_22
     iget v0, v1, Lcom/vino/car3dwall/Desk;->revision:I
 
     const/16 v18, 0x1
@@ -6224,50 +5973,50 @@
     add-int/lit8 v0, v0, 0x1
 
     iput v0, v1, Lcom/vino/car3dwall/Desk;->revision:I
-    :try_end_12
-    .catchall {:try_start_12 .. :try_end_12} :catchall_0
+    :try_end_e
+    .catchall {:try_start_e .. :try_end_e} :catchall_0
 
-    .line 733
-    :cond_2a
+    .line 701
+    :cond_23
     monitor-exit p0
 
     goto/16 :goto_2
 
-    :cond_2b
+    :cond_24
     move/from16 v18, v5
 
-    if-eq v2, v15, :cond_2d
+    if-eq v2, v15, :cond_26
 
     const/4 v3, 0x5
 
-    if-ne v2, v3, :cond_2c
+    if-ne v2, v3, :cond_25
 
     goto :goto_6
 
-    .line 740
-    :cond_2c
+    .line 708
+    :cond_25
     monitor-exit p0
 
     return v18
 
-    .line 736
-    :cond_2d
+    .line 704
+    :cond_26
     :goto_6
-    :try_start_13
+    :try_start_f
     iput v8, v1, Lcom/vino/car3dwall/Desk;->pressedDock:I
 
-    .line 737
+    .line 705
     iput-boolean v0, v1, Lcom/vino/car3dwall/Desk;->settingsPressed:Z
-    :try_end_13
-    .catchall {:try_start_13 .. :try_end_13} :catchall_0
+    :try_end_f
+    .catchall {:try_start_f .. :try_end_f} :catchall_0
 
-    .line 738
+    .line 706
     monitor-exit p0
 
     return v18
 
-    .line 742
-    :cond_2e
+    .line 710
+    :cond_27
     monitor-exit p0
 
     return v0
@@ -6275,10 +6024,10 @@
     :catchall_0
     move-exception v0
 
-    :try_start_14
+    :try_start_10
     monitor-exit p0
-    :try_end_14
-    .catchall {:try_start_14 .. :try_end_14} :catchall_0
+    :try_end_10
+    .catchall {:try_start_10 .. :try_end_10} :catchall_0
 
     throw v0
 .end method
@@ -6290,16 +6039,16 @@
 
     and-int/lit8 p1, p1, 0x30
 
-    .line 402
+    .line 398
     :try_start_0
     iput p1, p0, Lcom/vino/car3dwall/Desk;->systemNight:I
 
-    .line 403
+    .line 399
     invoke-direct {p0}, Lcom/vino/car3dwall/Desk;->updateTime()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 404
+    .line 400
     monitor-exit p0
 
     return-void
@@ -6320,19 +6069,19 @@
 
     monitor-enter p0
 
-    .line 407
+    .line 403
     :try_start_0
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->state:Lcom/vino/car3dwall/CarState;
 
-    .line 408
+    .line 404
     invoke-static {v0}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
     invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 409
+    .line 405
     iput-object p1, p0, Lcom/vino/car3dwall/Desk;->state:Lcom/vino/car3dwall/CarState;
 
-    .line 412
+    .line 408
     invoke-virtual {v0, p1}, Lcom/vino/car3dwall/CarState;->sameStatus(Lcom/vino/car3dwall/CarState;)Z
 
     move-result v1
@@ -6345,7 +6094,7 @@
 
     if-nez p1, :cond_1
 
-    .line 413
+    .line 409
     :cond_0
     iget p1, p0, Lcom/vino/car3dwall/Desk;->revision:I
 
@@ -6355,7 +6104,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 415
+    .line 411
     :cond_1
     monitor-exit p0
 
@@ -6383,13 +6132,13 @@
 .method vehicleStatusText()Ljava/lang/String;
     .locals 1
 
-    .line 548
+    .line 544
     iget-object v0, p0, Lcom/vino/car3dwall/Desk;->state:Lcom/vino/car3dwall/CarState;
 
-    .line 549
+    .line 545
     invoke-static {v0}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 550
+    .line 546
     invoke-static {v0}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
     const-string v0, "\u8f66\u51b5\u79bb\u7ebf"
@@ -6400,12 +6149,12 @@
 .method visibleLeft(IIZ)F
     .locals 1
 
-    .line 438
+    .line 434
     invoke-static {p1, p2}, Lcom/vino/car3dwall/HudLayout;->scale(II)F
 
     move-result v0
 
-    .line 439
+    .line 435
     invoke-virtual {p0, p1, p2, p3}, Lcom/vino/car3dwall/Desk;->left(IIZ)F
 
     move-result p1
@@ -6430,7 +6179,7 @@
 .method weatherTitle()Ljava/lang/String;
     .locals 2
 
-    .line 542
+    .line 538
     iget v0, p0, Lcom/vino/car3dwall/Desk;->theme:I
 
     const/4 v1, 0x2
@@ -6441,7 +6190,7 @@
 
     return-object v0
 
-    .line 543
+    .line 539
     :cond_0
     iget v0, p0, Lcom/vino/car3dwall/Desk;->theme:I
 
@@ -6453,7 +6202,7 @@
 
     return-object v0
 
-    .line 544
+    .line 540
     :cond_1
     const-string v0, "\u6674\u6717"
 

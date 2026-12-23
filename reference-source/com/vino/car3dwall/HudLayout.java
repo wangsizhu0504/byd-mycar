@@ -37,31 +37,7 @@ final class HudLayout {
 
     static RectF statusRect(float f) {
         float f2 = f - MARGIN;
-        return new RectF(f2 - 336.0f, 22.0f, f2, 104.0f);
-    }
-
-    static RectF miniCard(float f) {
-        return new RectF(MARGIN, 562.0f, Math.min(258.0f, f * 0.225f) + MARGIN, 688.0f);
-    }
-
-    static RectF miniThumb(float f) {
-        RectF rectFMiniCard = miniCard(f);
-        return new RectF(rectFMiniCard.left + 10.0f, rectFMiniCard.top + 15.0f, rectFMiniCard.left + 106.0f, rectFMiniCard.top + 111.0f);
-    }
-
-    static RectF miniPrev(float f) {
-        RectF rectFMiniCard = miniCard(f);
-        return new RectF(rectFMiniCard.left + 118.0f, rectFMiniCard.top + 80.0f, rectFMiniCard.left + 146.0f, rectFMiniCard.top + 110.0f);
-    }
-
-    static RectF miniCenter(float f) {
-        RectF rectFMiniCard = miniCard(f);
-        return new RectF(rectFMiniCard.left + 152.0f, rectFMiniCard.top + 76.0f, rectFMiniCard.left + 186.0f, rectFMiniCard.top + 110.0f);
-    }
-
-    static RectF miniNext(float f) {
-        RectF rectFMiniCard = miniCard(f);
-        return new RectF(rectFMiniCard.left + 192.0f, rectFMiniCard.top + 80.0f, rectFMiniCard.left + 220.0f, rectFMiniCard.top + 110.0f);
+        return new RectF(f2 - 210.0f, 22.0f, f2, 104.0f);
     }
 
     static RectF fallbackSettings(float f) {

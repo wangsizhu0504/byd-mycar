@@ -39,59 +39,59 @@ final class UiTheme {
     private static final Typeface BOLD = Typeface.create("sans-serif", 1);
 
     static int accent(boolean z) {
-        return z ? -5661697 : -10333479;
+        return -4806401;
     }
 
     static int accentInk(boolean z) {
-        return z ? -15528149 : -1;
+        return -15593941;
     }
 
     static int card(boolean z) {
-        return z ? -871033814 : -419430401;
+        return -434826198;
     }
 
     static int cardElevated(boolean z) {
-        return z ? -350545614 : -218103809;
+        return -98821579;
     }
 
     static int cardStroke(boolean z) {
-        return z ? 738197503 : 521345063;
+        return 1124073471;
     }
 
     static int divider(boolean z) {
-        return z ? 620756991 : 521345063;
+        return 922746879;
     }
 
     static int highlight(boolean z) {
-        return z ? -34872 : -2933346;
+        return -34872;
     }
 
     static int ink(boolean z) {
-        return z ? -525825 : -15525849;
+        return -1;
     }
 
     static int metric(boolean z) {
-        return z ? -8588632 : -15564737;
+        return -8588632;
     }
 
     static int muted(boolean z) {
-        return z ? -5392434 : -10919306;
+        return -3813920;
     }
 
     static int scrim(boolean z) {
-        return z ? -1341651182 : 2047875108;
+        return -871889135;
     }
 
     static int selected(boolean z) {
-        return z ? 1084857343 : 643977945;
+        return 1438034175;
     }
 
     static int track(boolean z) {
-        return z ? 620756991 : 336533290;
+        return 822083583;
     }
 
     static int warn(boolean z) {
-        return z ? -14741 : -4959479;
+        return -11930;
     }
 
     private UiTheme() {
@@ -146,24 +146,13 @@ final class UiTheme {
     }
 
     static void glass(Canvas canvas, Paint paint, RectF rectF, float f, boolean z, boolean z2) {
-        int i;
-        int i2;
-        int i3;
         reset(paint);
-        if (z) {
-            i = z2 ? -266264771 : -652469706;
-            i2 = z2 ? -351137758 : -871362529;
-            i3 = z2 ? 922746879 : 738197503;
-        } else {
-            i = z2 ? -134217729 : -335544321;
-            i2 = z2 ? -336201729 : -638323201;
-            i3 = 605231143;
-        }
-        int i4 = i;
-        int i5 = i2;
+        int i = z2 ? -98492608 : -266659276;
+        int i2 = z2 ? -183365598 : -367980511;
+        int i3 = z2 ? 1392508927 : 1124073471;
         paint.setStyle(Paint.Style.FILL);
-        paint.setShadowLayer(z2 ? RADIUS_CARD : 16.0f, 0.0f, z2 ? 10.0f : 7.0f, z ? 1929379840 : 806361136);
-        paint.setShader(new LinearGradient(rectF.left, rectF.top, rectF.right, rectF.bottom, i4, i5, Shader.TileMode.CLAMP));
+        paint.setShadowLayer(z2 ? 26.0f : 20.0f, 0.0f, z2 ? 10.0f : SPACE_2, z2 ? -1610612736 : -1728053248);
+        paint.setShader(new LinearGradient(rectF.left, rectF.top, rectF.right, rectF.bottom, i, i2, Shader.TileMode.CLAMP));
         canvas.drawRoundRect(rectF, f, f, paint);
         paint.setShader(null);
         paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);

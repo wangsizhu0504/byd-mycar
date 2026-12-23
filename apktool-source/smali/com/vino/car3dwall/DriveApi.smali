@@ -17,11 +17,11 @@
 
 .field private static final BASE:Ljava/lang/String; = "https://api.vinoz.tech/v1/"
 
-.field static final BUILD:I = 0x19
+.field static final BUILD:I = 0xC8
 
 .field static final DISPLAY_NAME:Ljava/lang/String; = "VinoScape"
 
-.field static final VERSION:Ljava/lang/String; = "0.1.6"
+.field static final VERSION:Ljava/lang/String; = "0.2.0"
 
 .field private static final deadlines:Ljava/util/concurrent/ScheduledExecutorService;
 
@@ -127,7 +127,7 @@
 
     const-string v1, "version"
 
-    const-string v2, "0.1.6"
+    const-string v2, "0.2.0"
 
     .line 107
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
@@ -136,7 +136,7 @@
 
     const-string v1, "version_code"
 
-    const/16 v2, 0x19
+    const/16 v2, 0xC8
 
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
@@ -323,7 +323,7 @@
     .line 42
     const-string p1, "User-Agent"
 
-    const-string v3, "VinoScape/0.1.6"
+    const-string v3, "VinoScape/0.2.0"
 
     invoke-virtual {v1, p1, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -701,7 +701,7 @@
 
     move-result v2
 
-    const/16 v3, 0x19
+    const/16 v3, 0xC8
 
     if-gt v2, v3, :cond_0
 
@@ -914,7 +914,7 @@
 
     const-string v5, "version"
 
-    const-string v6, "0.1.6"
+    const-string v6, "0.2.0"
 
     const-string v7, "schema_version"
 

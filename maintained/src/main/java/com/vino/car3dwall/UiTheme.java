@@ -50,24 +50,28 @@ final class UiTheme {
     }
 
     // ---- Colour tokens ---------------------------------------------------
-    static int ink(boolean night) { return night ? 0xFFF7F9FF : 0xFF131827; }
-    static int muted(boolean night) { return night ? 0xFFADB7CE : 0xFF596276; }
+    // The scene images span dark blue, warm autumn and bright winter; a
+    // universal dark glass UI keeps every piece of text legible on all of them.
+    // The night flag is retained in the API for scene-specific callers, while
+    // interface surfaces intentionally stay in the high-contrast dark family.
+    static int ink(boolean night) { return 0xFFFFFFFF; }
+    static int muted(boolean night) { return 0xFFC5CDE0; }
     /** Interactive violet accent. */
-    static int accent(boolean night) { return night ? 0xFFA99BFF : 0xFF6252D9; }
-    static int accentInk(boolean night) { return night ? 0xFF130F2B : 0xFFFFFFFF; }
+    static int accent(boolean night) { return 0xFFB6A8FF; }
+    static int accentInk(boolean night) { return 0xFF120E2B; }
     /** Neon green used for vehicle telemetry like the reference top bar. */
-    static int metric(boolean night) { return night ? 0xFF7CF2A8 : 0xFF12803F; }
+    static int metric(boolean night) { return 0xFF7CF2A8; }
     /** Pink used for the scene/mini-card progress accent. */
-    static int highlight(boolean night) { return night ? 0xFFFF77C8 : 0xFFD33D9E; }
+    static int highlight(boolean night) { return 0xFFFF77C8; }
     static int good(boolean night) { return metric(night); }
-    static int warn(boolean night) { return night ? 0xFFFFC66B : 0xFFB45309; }
-    static int card(boolean night) { return night ? 0xCC15142A : 0xE6FFFFFF; }
-    static int cardElevated(boolean night) { return night ? 0xEB1B1932 : 0xF2FFFFFF; }
-    static int cardStroke(boolean night) { return night ? 0x2BFFFFFF : 0x1F131827; }
-    static int track(boolean night) { return night ? 0x24FFFFFF : 0x140F172A; }
-    static int selected(boolean night) { return night ? 0x40A99BFF : 0x266252D9; }
-    static int scrim(boolean night) { return night ? 0xB0080712 : 0x7A101824; }
-    static int divider(boolean night) { return night ? 0x24FFFFFF : 0x1F131827; }
+    static int warn(boolean night) { return 0xFFFFD166; }
+    static int card(boolean night) { return 0xE615142A; }
+    static int cardElevated(boolean night) { return 0xFA1C1A35; }
+    static int cardStroke(boolean night) { return 0x42FFFFFF; }
+    static int track(boolean night) { return 0x30FFFFFF; }
+    static int selected(boolean night) { return 0x55B6A8FF; }
+    static int scrim(boolean night) { return 0xCC080711; }
+    static int divider(boolean night) { return 0x36FFFFFF; }
 
     static Typeface light() { return LIGHT; }
     static Typeface regular() { return REGULAR; }
@@ -106,21 +110,12 @@ final class UiTheme {
      */
     static void glass(Canvas c, Paint p, RectF r, float radius, boolean night, boolean elevated) {
         reset(p);
-        int top;
-        int bottom;
-        int stroke;
-        if (night) {
-            top = elevated ? 0xF0211F3D : 0xD91C1A36;
-            bottom = elevated ? 0xEB121022 : 0xCC10101F;
-            stroke = elevated ? 0x36FFFFFF : 0x2BFFFFFF;
-        } else {
-            top = elevated ? 0xF7FFFFFF : 0xEBFFFFFF;
-            bottom = elevated ? 0xEBF5F7FF : 0xD9F3F5FF;
-            stroke = 0x24131827;
-        }
+        int top = elevated ? 0xFA211F40 : 0xF01B1A34;
+        int bottom = elevated ? 0xF5121022 : 0xEA111021;
+        int stroke = elevated ? 0x52FFFFFF : 0x42FFFFFF;
         p.setStyle(Paint.Style.FILL);
-        p.setShadowLayer(elevated ? 22f : 16f, 0f, elevated ? 10f : 7f,
-                night ? 0x73000000 : 0x30101830);
+        p.setShadowLayer(elevated ? 26f : 20f, 0f, elevated ? 10f : 8f,
+                elevated ? 0xA0000000 : 0x99000000);
         p.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom,
                 top, bottom, Shader.TileMode.CLAMP));
         c.drawRoundRect(r, radius, radius, p);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducible Apktool + Java-override build for com.kriszu / 小迪桌面 0.1.6."""
+"""Reproducible Apktool + Java-override build for com.kriszu / 小迪桌面."""
 from __future__ import annotations
 
 import argparse
@@ -10,7 +10,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-APK_NAME = "kriszu-0.1.6.apk"
+sys.path.insert(0, str(ROOT / "tools"))
+from sync_version import load_version
+
+VERSION_NAME, VERSION_CODE = load_version()
+APK_NAME = f"kriszu-{VERSION_NAME}.apk"
 
 
 def sdk_root() -> Path:
@@ -60,6 +64,7 @@ def main() -> int:
     args = parser.parse_args()
     sdk = sdk_root()
     tools = tools_dir(sdk)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "sync_version.py")], check=True)
     if not args.skip_sync:
         subprocess.run([sys.executable, str(ROOT / "tools" / "sync_java_overrides.py")], check=True)
     build = ROOT / "build" / "apk"

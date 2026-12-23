@@ -2,7 +2,7 @@
 
 ## 基线
 
-原始输入：`VinoScape-0.1.6-SongPlusEV.apk`（versionName `0.1.6`，versionCode `25`）。当前发布包：
+原始输入：`VinoScape-0.1.6-SongPlusEV.apk`（versionName `0.1.6`，versionCode `25`）。独立版本线：0.2.0（versionCode 200）。当前发布包：
 - package/applicationId：`com.kriszu`
 - 显示名：小迪桌面
 - 代码命名空间：`com.vino.car3dwall`（保留，避免 Binder/组件/资源引用大范围改动）
@@ -35,7 +35,7 @@
 已执行并记录：
 - `./tools/test_maintained.sh`：MotionQualityTest PASS；HudLayoutTest PASS（5 种屏幕尺寸几何断言）
 - `./tools/build.py`：Apktool 3.0.3 + aapt2 构建，zipalign，apksigner v2/v3 签名
-- `./tools/verify_release.py release/kriszu-0.1.6.apk --json verification/release-check.json`
+- `./tools/verify_release.py release/kriszu-0.2.0.apk --json verification/release-check.json`
   - package `com.kriszu`，label `小迪桌面`
   - zipalign PASS，APK v2/v3 PASS
   - 原作者可见字符串与 `car.vinoz.tech` 已从 DEX 移除

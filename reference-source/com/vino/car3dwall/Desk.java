@@ -28,10 +28,6 @@ final class Desk {
     static final String NUM = "0123456789";
     private static final int PRESS_CLOCK = -3;
     private static final int PRESS_FALLBACK = -2;
-    private static final int PRESS_MINI_CARD = -8;
-    private static final int PRESS_MINI_CENTER = -6;
-    private static final int PRESS_MINI_NEXT = -7;
-    private static final int PRESS_MINI_PREV = -5;
     private static final int PRESS_NONE = -1;
     private static final int PRESS_RESTORE = -4;
     private static final int PRESS_TOP_STATUS = -9;
@@ -732,28 +728,6 @@ final class Desk {
                 this.settingsPressed = true;
                 return true;
             }
-            if (this.showDock) {
-                if (HudLayout.miniPrev(fVw).contains(f, f2)) {
-                    this.pressedDock = PRESS_MINI_PREV;
-                    this.settingsPressed = true;
-                    return true;
-                }
-                if (HudLayout.miniCenter(fVw).contains(f, f2)) {
-                    this.pressedDock = PRESS_MINI_CENTER;
-                    this.settingsPressed = true;
-                    return true;
-                }
-                if (HudLayout.miniNext(fVw).contains(f, f2)) {
-                    this.pressedDock = PRESS_MINI_NEXT;
-                    this.settingsPressed = true;
-                    return true;
-                }
-                if (HudLayout.miniCard(fVw).contains(f, f2)) {
-                    this.pressedDock = PRESS_MINI_CARD;
-                    this.settingsPressed = true;
-                    return true;
-                }
-            }
             if (this.showStatus && HudLayout.topStatusRect(fVw).contains(f, f2)) {
                 this.pressedDock = PRESS_TOP_STATUS;
                 this.settingsPressed = true;
@@ -783,16 +757,10 @@ final class Desk {
         if (!z3) {
             if (i3 >= 0) {
                 activateDockSlot(i3);
-            } else if (i3 == PRESS_FALLBACK || i3 == PRESS_CLOCK || i3 == PRESS_MINI_CARD) {
+            } else if (i3 == PRESS_FALLBACK || i3 == PRESS_CLOCK) {
                 openTab(z3);
             } else if (i3 == PRESS_TOP_STATUS) {
                 openDiagnostics();
-            } else if (i3 == PRESS_MINI_PREV) {
-                cycleTheme(PRESS_NONE);
-            } else if (i3 == PRESS_MINI_NEXT) {
-                cycleTheme(1);
-            } else if (i3 == PRESS_MINI_CENTER) {
-                toggleDayNight();
             }
             Reports reports3 = this.reports;
             if (reports3 != null) {
@@ -801,22 +769,6 @@ final class Desk {
             this.revision++;
         }
         return true;
-    }
-
-    private void cycleTheme(int i) {
-        int i2 = this.theme + i;
-        String[] strArr = SCENES;
-        this.theme = (i2 + strArr.length) % strArr.length;
-        this.prefs.edit().putInt("theme", this.theme).apply();
-        rememberBackground();
-        updateTime();
-    }
-
-    private void toggleDayNight() {
-        this.mode = this.night ? 1 : 2;
-        this.prefs.edit().putInt("light", this.mode).apply();
-        rememberBackground();
-        updateTime();
     }
 
     private int dockSlotAt(float f, float f2, float f3) {

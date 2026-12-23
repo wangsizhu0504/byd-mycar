@@ -43,34 +43,7 @@ final class HudLayout {
     }
 
     static RectF statusRect(float vw) {
-        return new RectF(vw - MARGIN - 336f, 22f, vw - MARGIN, 104f);
-    }
-
-    /** Bottom-left scene mini-player card (mirrors the reference media panel position). */
-    static RectF miniCard(float vw) {
-        float width = Math.min(258f, vw * 0.225f);
-        float top = BASE_H - MARGIN - 126f;
-        return new RectF(MARGIN, top, MARGIN + width, top + 126f);
-    }
-
-    static RectF miniThumb(float vw) {
-        RectF c = miniCard(vw);
-        return new RectF(c.left + 10f, c.top + 15f, c.left + 106f, c.top + 111f);
-    }
-
-    static RectF miniPrev(float vw) {
-        RectF c = miniCard(vw);
-        return new RectF(c.left + 118f, c.top + 80f, c.left + 146f, c.top + 110f);
-    }
-
-    static RectF miniCenter(float vw) {
-        RectF c = miniCard(vw);
-        return new RectF(c.left + 152f, c.top + 76f, c.left + 186f, c.top + 110f);
-    }
-
-    static RectF miniNext(float vw) {
-        RectF c = miniCard(vw);
-        return new RectF(c.left + 192f, c.top + 80f, c.left + 220f, c.top + 110f);
+        return new RectF(vw - MARGIN - 210f, 22f, vw - MARGIN, 104f);
     }
 
     static RectF fallbackSettings(float vw) {

@@ -41,7 +41,7 @@
 ./tools/sync_java_overrides.py
 ./tools/test_maintained.sh
 ./tools/build.py --skip-sync
-./tools/verify_release.py release/kriszu-0.1.6.apk --json verification/release-check.json
+./tools/verify_release.py release/kriszu-0.2.0.apk --json verification/release-check.json
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 

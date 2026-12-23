@@ -28,9 +28,6 @@ public final class HudLayoutTest {
                     check(item.left > prev.right, "dock items must not overlap");
                 }
             }
-            RectF mini = HudLayout.miniCard(vw);
-            inside(mini, vw, "mini card");
-            check(mini.right < dock.left, "mini card must not overlap dock at vw=" + vw + " mini.right=" + mini.right + " dock.left=" + dock.left);
             inside(HudLayout.topStatusRect(vw), vw, "top status");
             inside(HudLayout.clockRect(vw), vw, "clock");
             check(HudLayout.topStatusRect(vw).bottom < HudLayout.clockRect(vw).top, "top status above clock");

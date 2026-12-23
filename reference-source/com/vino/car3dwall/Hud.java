@@ -309,6 +309,7 @@ final class Hud {
         Hud hud;
         Canvas canvas2 = canvas;
         boolean z = this.d.night;
+        drawHomeScrim(canvas, f);
         drawTopTelemetry(canvas2, f, z);
         if (this.d.showClock || this.d.showDate) {
             Calendar calendar = Calendar.getInstance();
@@ -341,13 +342,12 @@ final class Hud {
             hud.drawWeatherCard(canvas2, f, z);
         }
         if (hud.d.showDock) {
-            hud.drawMiniCard(canvas2, f, z);
             hud.drawDock(canvas2, f, z);
-        } else {
-            RectF rectFFallbackSettings = HudLayout.fallbackSettings(f);
-            UiTheme.card(canvas, hud.p, rectFFallbackSettings, 18.0f, UiTheme.card(z), UiTheme.cardStroke(z));
-            UiTheme.dockIcon(canvas, hud.p, MODE_NOTICE, rectFFallbackSettings.centerX(), rectFFallbackSettings.centerY(), 22.0f, UiTheme.accent(z));
+            return;
         }
+        RectF rectFFallbackSettings = HudLayout.fallbackSettings(f);
+        UiTheme.card(canvas, hud.p, rectFFallbackSettings, 18.0f, UiTheme.card(z), UiTheme.cardStroke(z));
+        UiTheme.dockIcon(canvas, hud.p, MODE_NOTICE, rectFFallbackSettings.centerX(), rectFFallbackSettings.centerY(), 22.0f, UiTheme.accent(z));
     }
 
     private void drawRestorePill(Canvas canvas, float f) {
@@ -360,6 +360,20 @@ final class Hud {
 
     private String weekDay(int i) {
         return new String[]{"周日", "周一", "周二", "周三", "周四", "周五", "周六"}[Math.max(MODE_HOME, Math.min(MODE_DIAGNOSTICS, i - 1))];
+    }
+
+    private void drawHomeScrim(Canvas canvas, float f) {
+        UiTheme.reset(this.p);
+        this.p.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, 170.0f, -536475628, 395284, Shader.TileMode.CLAMP));
+        canvas.drawRect(0.0f, 0.0f, f, 170.0f, this.p);
+        this.p.setShader(new LinearGradient(0.0f, 520.0f, 0.0f, 720.0f, 395284, -653916140, Shader.TileMode.CLAMP));
+        canvas.drawRect(0.0f, 520.0f, f, 720.0f, this.p);
+        this.p.setShader(new LinearGradient(0.0f, 0.0f, 430.0f, 0.0f, -1291450348, 395284, Shader.TileMode.CLAMP));
+        canvas.save();
+        canvas.clipRect(0.0f, 120.0f, 430.0f, 330.0f);
+        canvas.drawRect(0.0f, 120.0f, 430.0f, 330.0f, this.p);
+        canvas.restore();
+        this.p.setShader(null);
     }
 
     private void drawTopTelemetry(Canvas canvas, float f, boolean z) {
@@ -463,82 +477,23 @@ final class Hud {
         return Math.max(f2, Math.min(f3, f));
     }
 
-    private void drawMiniCard(Canvas canvas, float f, boolean z) {
-        RectF rectFMiniCard = HudLayout.miniCard(f);
-        UiTheme.glass(canvas, this.p, rectFMiniCard, 22.0f, z, false);
-        RectF rectFMiniThumb = HudLayout.miniThumb(f);
-        canvas.save();
-        Path path = new Path();
-        path.addRoundRect(rectFMiniThumb, 16.0f, 16.0f, Path.Direction.CW);
-        canvas.clipPath(path);
-        Bitmap bitmapThumb = thumb(this.d.theme, z);
-        if (bitmapThumb != null) {
-            drawCenterCrop(canvas, bitmapThumb, rectFMiniThumb);
-        } else {
-            UiTheme.reset(this.p);
-            this.p.setColor(UiTheme.track(z));
-            canvas.drawRect(rectFMiniThumb, this.p);
-        }
-        canvas.restore();
-        UiTheme.outline(canvas, this.p, rectFMiniThumb, 16.0f, UiTheme.cardStroke(z), 1.0f);
-        float f2 = rectFMiniCard.left + 118.0f;
-        UiTheme.text(canvas, this.tp, "当前壁纸", f2, rectFMiniCard.top + 28.0f, 11.5f, UiTheme.muted(z), UiTheme.medium(), Paint.Align.LEFT);
-        UiTheme.text(canvas, this.tp, Desk.SCENES[this.d.theme], f2, 54.0f + rectFMiniCard.top, 18.0f, UiTheme.ink(z), UiTheme.medium(), Paint.Align.LEFT);
-        UiTheme.text(canvas, this.tp, (z ? "夜间" : "白天") + " · " + (this.d.hd ? "高清" : "平衡"), f2, 74.0f + rectFMiniCard.top, 12.5f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
-        drawMiniArrow(canvas, HudLayout.miniPrev(f), false, z);
-        drawMiniDayNight(canvas, HudLayout.miniCenter(f), z);
-        drawMiniArrow(canvas, HudLayout.miniNext(f), true, z);
-        RectF rectF = new RectF(rectFMiniCard.left + 10.0f, rectFMiniCard.bottom - 10.0f, rectFMiniCard.right - 12.0f, rectFMiniCard.bottom - 7.0f);
-        UiTheme.card(canvas, this.p, rectF, 1.5f, UiTheme.track(z), MODE_HOME);
-        UiTheme.card(canvas, this.p, new RectF(rectF.left, rectF.top, rectF.left + (rectF.width() * ((this.d.theme + 1.0f) / Desk.SCENES.length)), rectF.bottom), 1.5f, UiTheme.highlight(z), MODE_HOME);
-    }
-
-    private void drawMiniArrow(Canvas canvas, RectF rectF, boolean z, boolean z2) {
-        UiTheme.reset(this.p);
-        this.p.setColor(UiTheme.track(z2));
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() * 0.5f, this.p);
-        this.p.setStyle(Paint.Style.STROKE);
-        this.p.setStrokeWidth(1.9f);
-        this.p.setStrokeCap(Paint.Cap.ROUND);
-        this.p.setStrokeJoin(Paint.Join.ROUND);
-        this.p.setColor(UiTheme.muted(z2));
-        float fCenterX = rectF.centerX();
-        float fCenterY = rectF.centerY();
-        float f = z ? 1.0f : -1.0f;
-        float f2 = fCenterX - (3.0f * f);
-        float f3 = fCenterX + (f * 2.0f);
-        canvas.drawLine(f2, fCenterY - 5.0f, f3, fCenterY, this.p);
-        canvas.drawLine(f3, fCenterY, f2, fCenterY + 5.0f, this.p);
-    }
-
-    private void drawMiniDayNight(Canvas canvas, RectF rectF, boolean z) {
-        UiTheme.reset(this.p);
-        this.p.setColor(UiTheme.accent(z));
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() * 0.5f, this.p);
-        int iAccentInk = UiTheme.accentInk(z);
-        if (z) {
-            drawSunIcon(canvas, rectF.centerX(), rectF.centerY(), 9.0f, iAccentInk);
-            return;
-        }
-        UiTheme.reset(this.p);
-        this.p.setColor(iAccentInk);
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), 7.0f, this.p);
-        this.p.setColor(UiTheme.accent(z));
-        canvas.drawCircle(rectF.centerX() + 3.5f, rectF.centerY() - 2.5f, 6.0f, this.p);
-    }
-
     private void drawWeatherCard(Canvas canvas, float f, boolean z) {
+        Canvas canvas2;
+        Hud hud;
         RectF rectFStatusRect = HudLayout.statusRect(f);
-        UiTheme.glass(canvas, this.p, rectFStatusRect, 22.0f, z, false);
-        float f2 = 38.0f + rectFStatusRect.left;
-        float fCenterY = rectFStatusRect.centerY() - 2.0f;
+        float f2 = rectFStatusRect.left + 18.0f;
+        float fCenterY = rectFStatusRect.centerY();
         if (this.d.theme == MODE_TYRES) {
-            drawSnowIcon(canvas, f2, fCenterY, 15.0f, UiTheme.accent(z));
+            drawSnowIcon(canvas, f2, fCenterY, 14.0f, UiTheme.accent(z));
+            hud = this;
+            canvas2 = canvas;
         } else {
-            drawSunIcon(canvas, f2, fCenterY, 14.0f, this.d.theme == MODE_SETTINGS ? UiTheme.warn(z) : UiTheme.accent(z));
+            canvas2 = canvas;
+            drawSunIcon(canvas2, f2, fCenterY, 13.0f, this.d.theme == MODE_SETTINGS ? UiTheme.warn(z) : UiTheme.metric(z));
+            hud = this;
         }
-        UiTheme.text(canvas, this.tp, this.d.weatherTitle(), rectFStatusRect.left + 68.0f, rectFStatusRect.top + 39.0f, 20.0f, UiTheme.ink(z), UiTheme.medium(), Paint.Align.LEFT);
-        UiTheme.text(canvas, this.tp, this.d.sceneStatusText(), rectFStatusRect.left + 68.0f, rectFStatusRect.top + 63.0f, 12.5f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
+        UiTheme.text(canvas2, hud.tp, hud.d.weatherTitle(), rectFStatusRect.left + 48.0f, rectFStatusRect.top + 36.0f, 20.0f, UiTheme.ink(z), UiTheme.medium(), Paint.Align.LEFT);
+        UiTheme.text(canvas2, hud.tp, hud.d.sceneStatusText(), rectFStatusRect.left + 48.0f, 60.0f + rectFStatusRect.top, 12.5f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
     }
 
     private void drawSunIcon(Canvas canvas, float f, float f2, float f3, int i) {
@@ -836,7 +791,7 @@ final class Hud {
         UiTheme.text(canvas, this.tp, "自动：交互时 60fps，静止时 30fps；粒子档位影响 GPU 负载。", rectFContent.left, rectFContent.top + 180.0f, 13.0f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.LEFT);
         drawSecondaryAction(canvas, HudLayout.updateButton(f), "检查更新", z);
         drawSecondaryAction(canvas, HudLayout.diagnosticsButton(f), "车况诊断", z);
-        UiTheme.text(canvas, this.tp, "小迪桌面 · v0.1.6", rectFContent.left, rectFContent.bottom - 14.0f, 14.0f, UiTheme.muted(z), UiTheme.medium(), Paint.Align.LEFT);
+        UiTheme.text(canvas, this.tp, "小迪桌面 · v0.2.0", rectFContent.left, rectFContent.bottom - 14.0f, 14.0f, UiTheme.muted(z), UiTheme.medium(), Paint.Align.LEFT);
         UiTheme.text(canvas, this.tp, "com.kriszu", rectFContent.right, rectFContent.bottom - 14.0f, 14.0f, UiTheme.muted(z), UiTheme.regular(), Paint.Align.RIGHT);
     }
 
@@ -1051,7 +1006,7 @@ final class Hud {
             if (!str2.isEmpty()) {
                 UiTheme.centered(canvas, this.tp, str2, 222.0f, 148.0f, 17.0f, UiTheme.accent(z), UiTheme.regular());
             }
-            UiTheme.centered(canvas, this.tp, "当前版本  v0.1.6", 222.0f, 184.0f, 15.0f, UiTheme.muted(z), UiTheme.regular());
+            UiTheme.centered(canvas, this.tp, "当前版本  v0.2.0", 222.0f, 184.0f, 15.0f, UiTheme.muted(z), UiTheme.regular());
             RectF rectF = new RectF(65.0f, 213.0f, 379.0f, 259.0f);
             UiTheme.card(canvas, this.p, rectF, 14.0f, UiTheme.track(z), UiTheme.cardStroke(z));
             UiTheme.centered(canvas, this.tp, "项目主页：byd-mycar", rectF.centerX(), rectF.centerY(), 15.0f, UiTheme.accent(z), UiTheme.medium());

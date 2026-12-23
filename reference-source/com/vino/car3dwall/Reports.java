@@ -334,7 +334,7 @@ final class Reports {
         }
         this.update = update;
         if (update == null) {
-            show(Page.LATEST, "0.1.6");
+            show(Page.LATEST, "0.2.0");
         } else {
             show(Page.UPDATE, update.version);
         }

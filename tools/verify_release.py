@@ -13,6 +13,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from sync_version import load_version
+
 
 
 def sdk_root() -> Path:
@@ -47,10 +50,17 @@ def main() -> int:
     badging = subprocess.check_output([str(tools / "aapt"), "dump", "badging", str(apk)], text=True)
     pkg = re.search(r"package: name='([^']+)'", badging)
     label = re.search(r"application-label:'([^']*)'", badging)
+    version_code = re.search(r"versionCode='(\d+)'", badging)
+    version_name = re.search(r"versionName='([^']+)'", badging)
     checks["package"] = pkg.group(1) if pkg else None
     checks["label"] = label.group(1) if label else None
+    checks["version_name"] = version_name.group(1) if version_name else None
+    checks["version_code"] = int(version_code.group(1)) if version_code else None
     assert checks["package"] == "com.kriszu", checks["package"]
     assert checks["label"] == "小迪桌面", checks["label"]
+    expected_name, expected_code = load_version()
+    assert checks["version_name"] == expected_name, (checks["version_name"], expected_name)
+    assert checks["version_code"] == expected_code, (checks["version_code"], expected_code)
 
     aligned = subprocess.run([str(tools / "zipalign"), "-c", "-P", "16", "4", str(apk)], text=True,
                              capture_output=True)
@@ -81,9 +91,8 @@ def main() -> int:
         for text in forbidden:
             assert text.encode("utf-8") not in dex, f"forbidden string remains in dex: {text}"
         for required in ["壁纸与桌面", "设为动态壁纸", "帧率策略", "雨雪粒子", "Dock 排序",
-                         "自定义车漆", "项目主页：byd-mycar", "小迪桌面 · v0.1.6", "com.kriszu",
-                         "胎压标注", "晴朗", "降雪", "显示桌面组件",
-                         "当前壁纸", "实时帧率"]:
+                         "自定义车漆", "项目主页：byd-mycar", "小迪桌面 · v" + expected_name, "com.kriszu",
+                         "胎压标注", "晴朗", "降雪", "显示桌面组件", "实时帧率"]:
             assert required.encode("utf-8") in dex, f"expected semantic patch missing: {required}"
         checks["asset_count"] = len(assets)
         checks["author_ui_removed"] = True

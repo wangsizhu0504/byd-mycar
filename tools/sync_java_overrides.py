@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAINTAINED = ROOT / "maintained" / "src" / "main" / "java"
+GENERATED = ROOT / "maintained" / "generated" / "java"
 STUBS = ROOT / "maintained" / "stubs" / "java"
 SMALI_DEST = ROOT / "apktool-source" / "smali" / "com" / "vino" / "car3dwall"
 BUILD = ROOT / "build" / "java-overrides"
@@ -73,8 +74,10 @@ def main() -> int:
     for path in (stubs_classes, classes, dex):
         path.mkdir(parents=True, exist_ok=True)
 
+    subprocess.run([sys.executable, str(ROOT / "tools" / "sync_version.py")], check=True)
     stub_sources = sorted(str(p) for p in STUBS.rglob("*.java"))
     java_sources = sorted(str(p) for p in MAINTAINED.rglob("*.java"))
+    java_sources += sorted(str(p) for p in GENERATED.rglob("*.java"))
     if not java_sources:
         raise SystemExit("No maintained Java sources found.")
     run("javac", "--release", "17", "-cp", str(android_jar), "-d", str(stubs_classes), *stub_sources)
