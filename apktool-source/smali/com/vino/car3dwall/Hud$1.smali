@@ -22,7 +22,7 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    .line 624
+    .line 723
     invoke-static {}, Lcom/vino/car3dwall/Reports$Page;->values()[Lcom/vino/car3dwall/Reports$Page;
 
     move-result-object v0
@@ -34,7 +34,7 @@
     sput-object v0, Lcom/vino/car3dwall/Hud$1;->$SwitchMap$com$vino$car3dwall$Reports$Page:[I
 
     :try_start_0
-    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->UPLOADING:Lcom/vino/car3dwall/Reports$Page;
+    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->CHECKING:Lcom/vino/car3dwall/Reports$Page;
 
     invoke-virtual {v1}, Lcom/vino/car3dwall/Reports$Page;->ordinal()I
 
@@ -50,7 +50,7 @@
     :try_start_1
     sget-object v0, Lcom/vino/car3dwall/Hud$1;->$SwitchMap$com$vino$car3dwall$Reports$Page:[I
 
-    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->SENT:Lcom/vino/car3dwall/Reports$Page;
+    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->LATEST:Lcom/vino/car3dwall/Reports$Page;
 
     invoke-virtual {v1}, Lcom/vino/car3dwall/Reports$Page;->ordinal()I
 
@@ -66,7 +66,7 @@
     :try_start_2
     sget-object v0, Lcom/vino/car3dwall/Hud$1;->$SwitchMap$com$vino$car3dwall$Reports$Page:[I
 
-    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->FAILED:Lcom/vino/car3dwall/Reports$Page;
+    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->UPDATE:Lcom/vino/car3dwall/Reports$Page;
 
     invoke-virtual {v1}, Lcom/vino/car3dwall/Reports$Page;->ordinal()I
 
@@ -98,7 +98,7 @@
     :try_start_4
     sget-object v0, Lcom/vino/car3dwall/Hud$1;->$SwitchMap$com$vino$car3dwall$Reports$Page:[I
 
-    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->OPEN_FAILED:Lcom/vino/car3dwall/Reports$Page;
+    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->FAILED:Lcom/vino/car3dwall/Reports$Page;
 
     invoke-virtual {v1}, Lcom/vino/car3dwall/Reports$Page;->ordinal()I
 
@@ -114,7 +114,7 @@
     :try_start_5
     sget-object v0, Lcom/vino/car3dwall/Hud$1;->$SwitchMap$com$vino$car3dwall$Reports$Page:[I
 
-    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->CHECKING:Lcom/vino/car3dwall/Reports$Page;
+    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->OPEN_FAILED:Lcom/vino/car3dwall/Reports$Page;
 
     invoke-virtual {v1}, Lcom/vino/car3dwall/Reports$Page;->ordinal()I
 
@@ -130,7 +130,7 @@
     :try_start_6
     sget-object v0, Lcom/vino/car3dwall/Hud$1;->$SwitchMap$com$vino$car3dwall$Reports$Page:[I
 
-    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->LATEST:Lcom/vino/car3dwall/Reports$Page;
+    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->SENT:Lcom/vino/car3dwall/Reports$Page;
 
     invoke-virtual {v1}, Lcom/vino/car3dwall/Reports$Page;->ordinal()I
 
@@ -146,7 +146,7 @@
     :try_start_7
     sget-object v0, Lcom/vino/car3dwall/Hud$1;->$SwitchMap$com$vino$car3dwall$Reports$Page:[I
 
-    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->UPDATE:Lcom/vino/car3dwall/Reports$Page;
+    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->PACKING:Lcom/vino/car3dwall/Reports$Page;
 
     invoke-virtual {v1}, Lcom/vino/car3dwall/Reports$Page;->ordinal()I
 
@@ -159,5 +159,21 @@
     .catch Ljava/lang/NoSuchFieldError; {:try_start_7 .. :try_end_7} :catch_7
 
     :catch_7
+    :try_start_8
+    sget-object v0, Lcom/vino/car3dwall/Hud$1;->$SwitchMap$com$vino$car3dwall$Reports$Page:[I
+
+    sget-object v1, Lcom/vino/car3dwall/Reports$Page;->UPLOADING:Lcom/vino/car3dwall/Reports$Page;
+
+    invoke-virtual {v1}, Lcom/vino/car3dwall/Reports$Page;->ordinal()I
+
+    move-result v1
+
+    const/16 v2, 0x9
+
+    aput v2, v0, v1
+    :try_end_8
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_8 .. :try_end_8} :catch_8
+
+    :catch_8
     return-void
 .end method

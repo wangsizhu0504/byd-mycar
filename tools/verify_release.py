@@ -80,22 +80,25 @@ def main() -> int:
         forbidden = ["作者：vino", "支持作者", "官网：https://car.vinoz.tech", "VinoScape 仅供", "car.vinoz.tech", "support.png"]
         for text in forbidden:
             assert text.encode("utf-8") not in dex, f"forbidden string remains in dex: {text}"
-        for required in ["版本号：v0.1.6", "项目主页：byd-mycar", "小迪桌面  ", "https://github.com/wangsizhu0504/byd-mycar"]:
+        for required in ["壁纸与桌面", "设为动态壁纸", "帧率策略", "雨雪粒子", "Dock 排序",
+                         "自定义车漆", "项目主页：byd-mycar", "小迪桌面 · v0.1.6", "com.kriszu"]:
             assert required.encode("utf-8") in dex, f"expected semantic patch missing: {required}"
         checks["asset_count"] = len(assets)
         checks["author_ui_removed"] = True
         checks["dex_count"] = len(dex_names)
+        asset_hashes = {n: hashlib.sha256(archive.read(n)).hexdigest() for n in assets}
 
-    baseline = Path("/Users/kriszu/Downloads/VinoScape-0.1.6-SongPlusEV.apk")
-    if baseline.is_file():
-        with zipfile.ZipFile(baseline) as archive:
-            original = {n: hashlib.sha256(archive.read(n)).hexdigest() for n in archive.namelist() if n.startswith("assets/")}
-        with zipfile.ZipFile(apk) as archive:
-            current = {n: hashlib.sha256(archive.read(n)).hexdigest() for n in archive.namelist() if n.startswith("assets/")}
-        assert set(original) - set(current) == {"assets/support.png"}
-        assert not (set(current) - set(original))
-        assert all(original[n] == current[n] for n in current)
-        checks["retained_assets_match_baseline"] = True
+    manifest = ROOT / "verification" / "asset-hashes.sha256"
+    if manifest.is_file():
+        expected = {}
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            digest, name = line.split(None, 1)
+            expected[name.strip()] = digest
+        assert set(expected) == set(asset_hashes), "asset set differs from verification/asset-hashes.sha256"
+        assert all(expected[n] == asset_hashes[n] for n in expected), "asset bytes changed"
+        checks["retained_assets_match_manifest"] = True
 
     print(json.dumps(checks, ensure_ascii=False, indent=2))
     if args.json:

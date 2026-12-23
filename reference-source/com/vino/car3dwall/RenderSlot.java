@@ -129,6 +129,10 @@ final class RenderSlot {
             awaitFrame(true);
             return;
         }
+        if (this.desk.shouldSkipFrame(j2)) {
+            awaitFrame(false);
+            return;
+        }
         Host host = this.current;
         if (host != null) {
             draw(host, false, j2);

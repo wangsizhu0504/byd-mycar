@@ -2,26 +2,35 @@
 
 ## 1. 源图层级
 
-1. **`maintained/src/main/java/`：优先修改这里。** 已迁移类：
-   - `com.vino.car3dwall.MotionQuality` — 动态场景分辨率与帧率自适应。
-   - `com.vino.car3dwall.GL` / `GL.Program` — GLES 3 着色器、纹理与 program 绑定缓存。
-   修改后运行 `./tools/sync_java_overrides.py`，脚本会用 `javac → d8 → apktool d` 重新生成并覆盖 `apktool-source/smali/com/vino/car3dwall/` 内对应 Smali。
-2. **`apktool-source/`：当前 APK 的权威构建源。** 未迁移类（`RenderSlot`、`Renderer`、`Hud`、`Desk`、`Weather` 等）仍以 Smali 为唯一构建源，资源、assets、Manifest 也在其中。不要同时手改已迁移类在 `apktool-source/` 中的生成 Smali；改 Java 再同步。
-3. **`reference-source/`：只读 JADX 参考。** 从当前 APK 自动生成，存在已知 JADX 缺陷（合成 lambda 包装类、部分不可达/重复块、个别条件反转），不能直接当可编译项目或真相来源。判断语义时以 Smali/`maintained` 为准。
+1. **`maintained/src/main/java/`：已语义还原的 Java 源，优先修改这里。**
+   - `Desk`：状态、偏好、触控热区、设置/场景/外观/组件/系统四个 Tab、画布与诊断/日志/车漆/车牌子页。
+   - `Hud`：整层 Cache Canvas HUD、首页、设置抽屉、壁纸选择、胎压、公告/同意/报告/诊断/车漆/车牌绘制。
+   - `HudLayout`：绘制与触控共用的虚拟 720 高布局几何（唯一热区来源）。
+   - `UiTheme`：深浅主题颜色、圆角、字体、开关/图标绘制。
+   - `WeatherPolicy` / `WeatherCadence`：天气节奏与粒子预算；`WeatherPolicy.setParticleQuality` 由 Desk 读写。
+   - `MotionQuality`：动态分辨率与帧率自适应。
+   - `GL` / `GL.Program`：GLES 帮助类与 program 绑定缓存。
+   运行 `./tools/sync_java_overrides.py` 会用 `javac → d8 → apktool d` 重新生成并覆盖 `apktool-source/smali/com/vino/car3dwall/` 中对应顶层类及其内部/合成类，旧 Smali 会自动清理。
+2. **`apktool-source/`：资源、Manifest、assets 与未迁移类的权威构建源。** 仍为 Smali 的大类包括 `RenderSlot`、`Renderer`、`Orbit`、`VehicleFeed`、`Reports`、`Announcements`、`UsageReporter` 等。不要手改已迁移类的生成 Smali。
+3. **`maintained/stubs/java/`：编译桩。** 只用于让覆盖类在主机上编译通过；同步脚本把桩单独编译为 classpath，不打包它们。运行时实际类来自 `apktool-source`。新增对遗留类的调用时，必须同步补齐桩并核对 Smali 方法描述符。
+4. **`reference-source/`：从当前 APK 生成的 JADX 只读参考。** 存在 synthetic lambda 等反编译缺陷，不能当真相来源；语义以 Smali / `maintained` 为准。
 
 ## 2. 语义约束（不要破坏）
 
-- `applicationId/package` 为 `com.kriszu`；组件仍声明为 `com.vino.car3dwall.Viewer` / `WallPaperEngine`。修改包名时不要把整个 Java 命名空间机械重命名，除非同步更新所有 Smali、Binder 协议和配置。
+- `applicationId/package` 为 `com.kriszu`；组件仍声明为 `com.vino.car3dwall.Viewer` / `WallPaperEngine`。不要机械重命名整个 Java 命名空间，除非同步更新全部 Smali、Binder 协议和配置。
 - 车辆模型只使用 `assets/songplusev2023/` 的宋 PLUS EV profile、geometry、map、shadow/height 资源；不要引入 `song_ultra_ev.glb`。
-- `VehicleProfile` 的 `paintTail` 校验、`VehicleFeed` 的 Binder 授权/只读边界、`WallPaperEngine` 直启（directBootAware）与 `BIND_WALLPAPER` 权限、公告/诊断 consent 分支均保持原语义。
-- 原版 `DriveApi` 的后端 `BASE`、`APP`、`DISPLAY_NAME`（公告协议字段）暂保留为兼容标识；它们的改动可能影响公告/更新/日志服务，需单独验证。
-- `MotionQuality` 仍兼容 30Hz：34ms 以上的帧才计为慢帧，22ms 以内才计为快帧。修改 `samples()`、`compact()` 会影响 GPU 负载和车辆阴影质量，应与 Renderer 同测。
-- `GL.unbind()` 必须与 `GL.Program.use()` 的静态缓存保持成对使用；若新增直接 `glUseProgram(0)` 的代码，要改为 `GL.unbind()`，否则缓存会与真实 GL 状态不一致。
+- `Desk` 对外字段/方法被 `RenderSlot`、`Orbit`、`Renderer`、`Reports`、`UsageReporter` 直接引用；改动前先检索 Smali 引用。特别是 `left/panelWidth/panelScale/panelTop/reveal` 同时用于 Orbit 的相机避让，必须与实际抽屉几何一致。
+- `VehicleProfile` 的 `paintTail` 校验、`VehicleFeed` 的 Binder 授权/只读边界、`WallPaperEngine` 的 `directBootAware` 与 `BIND_WALLPAPER`、公告/诊断 consent 分支保持原语义。
+- 原版 `DriveApi` 的后端 `BASE`、`APP`、`DISPLAY_NAME`（公告协议字段）暂保留为兼容标识；修改可能影响公告/更新/日志服务，需单独验证。
+- `HudLayout` 是热区唯一来源；新增控件时先在 `HudLayout` 加矩形，再让 `Hud` 绘制、`Desk` 判定，最后在 `HudLayoutTest` 加边界断言。
+- `Hud` 的 GL overlay 使用预乘 alpha 纹理：Canvas ARGB_8888 → `texImage2D` → `glBlendFunc(1, 771)`；不要改回非预乘混合，除非同步调整 bitmap。
+- `Desk.shouldSkipFrame(long)` 与 `RenderSlot.onDisplayFrame` 配对：在 60Hz 上跳一帧实现 30fps；30Hz 屏间隔约 33ms 不会误跳。修改 `Desk.touch` 时保持任何 Down 被 Desk 消费的手势也必须消费对应 Up/Cancel，否则 Orbit 会卡在 pressed 状态（时钟、状态卡、Dock、恢复胶囊均已按此处理）。
+- 新增 SharedPreferences 键：`showDate`、`showStatus`、`showDock`、`hudHidden`、`fpsMode`、`snowQuality`、`dockOrder`。默认值必须与旧版兼容（显示、自动帧率、标准粒子、默认顺序）。
 
-## 3. 修改流程
+## 3. 修改与验证流程
 
 ```bash
-# 修改 maintained/src/main/java 中的类
+# 改 maintained/src/main/java 后：
 ./tools/sync_java_overrides.py
 ./tools/test_maintained.sh
 ./tools/build.py --skip-sync
@@ -29,17 +38,20 @@
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-修改 `apktool-source/` 中遗留 Smali 后：
+当前主机侧测试：
+- `MotionQualityTest`：1080p/720p 分辨率档位、慢帧降档/快帧恢复、HD/面板/compact。
+- `HudLayoutTest`：1280×720、1280×800、1920×1080、1920×720、2340×1080 五种屏幕下 Dock/抽屉/Tab/壁纸卡/组件行/模态框均在界内且不重叠。
 
-```bash
-apktool b apktool-source -o build/test.apk   # 先确认可汇编
-./tools/build.py                              # 重建并签名
-./tools/verify_release.py release/kriszu-0.1.6.apk
-```
+修改 Smali 遗留类后先 `apktool b apktool-source -o build/test.apk` 确认汇编，再走 `./tools/build.py`。`apktool-source/SettingsLayout` 与 `Desk$Panel` 已随旧 Hud/Desk 移除；若后续需要旧常量请从 Git 历史查阅。
 
-## 4. 迁移建议
+## 4. 运行验收清单（用户侧）
 
-- 优先把性能/UI 热点类继续迁移到 `maintained/src/main/java`：`Renderer`、`RenderSlot`、`Weather`、`Hud`、`Desk`。每迁一个类先核对 Smali 的分支、异常处理与 JADX 告警，再补纯 Java 测试。
-- `MotionQualityTest` 是无 Android 依赖的可运行断言；新增纯逻辑类可沿用同一方式。
-- `Hud` 的文字与画布路径当前在 `apktool-source/smali/` 手工维护；改动后需搜索确认没有重新引入原作者文案，并更新 `tools/verify_release.py` 的校验字表。
-- 设备上的运行验收由用户完成；若在真机/模拟器验收，重点看：桌面启动、壁纸服务、拖动动态帧率/清晰度、设置页版本/更新行、HUD 时钟与面板切换、车况授权流程。
+- 首次启动同意页 → 首页时钟/状态卡/Dock 显示。
+- 底部 `壁纸`：切换三种主题与昼夜/画质，点击“设为动态壁纸”进入系统选择器。
+- `外观`：车漆色板、自定义车漆颜色/材质编辑、车牌键盘与清除、保存后 3D 车体同步变化。
+- `组件`：逐个关闭/开启组件并重启验证持久化；Dock 上移/下移后首页顺序变化。
+- `系统`：自动/30/60 帧率、粒子低/中/高；检查更新与车况诊断页；日志上传确认页。
+- 首页“隐藏”→ 仅剩恢复胶囊，点击恢复；隐藏期间拖动车身仍可旋转。
+- 公告图片/滚动/点击、强制公告、退出重进后的公告状态。
+
+真机/模拟器运行验收由用户完成；本仓库只提供静态构建与主机侧测试证据。

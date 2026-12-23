@@ -4,7 +4,11 @@ package com.vino.car3dwall;
 final class WeatherPolicy {
     static final int AIR = 225;
     static final int MAX = 2000;
+    static final int QUALITY_HIGH = 2;
+    static final int QUALITY_LOW = 0;
+    static final int QUALITY_STANDARD = 1;
     static final int STRIDE = 24;
+    private static volatile int particleQuality = 1;
     private long coverMs;
     float dt;
     float elapsed;
@@ -16,17 +20,35 @@ final class WeatherPolicy {
         return i * (z ? 16 : STRIDE);
     }
 
-    static int count(boolean z, boolean z2) {
-        if (!z) {
-            return (z2 ? 1200 : 895) + AIR;
-        }
-        if (z2) {
-            return MAX;
-        }
-        return 590;
+    WeatherPolicy() {
     }
 
-    WeatherPolicy() {
+    static void setParticleQuality(int i) {
+        particleQuality = Math.max(QUALITY_LOW, Math.min(QUALITY_HIGH, i));
+    }
+
+    static int particleQuality() {
+        return particleQuality;
+    }
+
+    static int count(boolean z, boolean z2) {
+        int i;
+        float f;
+        int i2 = AIR;
+        if (z) {
+            i = z2 ? MAX : 590;
+        } else {
+            i = (z2 ? 1200 : 895) + AIR;
+        }
+        if (z) {
+            i2 = QUALITY_LOW;
+        }
+        if (particleQuality == 0) {
+            f = 0.55f;
+        } else {
+            f = particleQuality == QUALITY_HIGH ? 1.25f : 1.0f;
+        }
+        return Math.max(i2 + 160, Math.min(MAX, Math.round((i - i2) * f) + i2));
     }
 
     static float retention(float f, float f2, boolean z) {
@@ -36,7 +58,7 @@ final class WeatherPolicy {
         float fMin = Math.min(1.0f, Math.max(0.0f, (10.0f - f) / 6.0f));
         float fMin2 = Math.min(1.0f, Math.max(0.0f, (f2 - 1.65f) / 5.0f));
         float f3 = z ? 0.6f : 0.09f;
-        return f3 + ((1.0f - f3) * fMin * fMin2);
+        return f3 + ((1.0f - f3) * fMin * fMin * fMin2);
     }
 
     void init() {
@@ -73,16 +95,16 @@ final class WeatherPolicy {
             return false;
         }
         boolean z4 = this.frozen;
-        if (!z2 || z3 ? !this.cadence.advance(j, z3) : !this.cadence.advanceSnow(j, i)) {
+        if (!((!z2 || z3) ? this.cadence.advance(j, z3) : this.cadence.advanceSnow(j, i))) {
             return false;
         }
         this.frozen = false;
         long j2 = this.last;
         if (j2 < 0) {
             if (z4) {
-                iMax = z3 ? Math.max(1, 1000 / Math.max(30, i)) : 33;
+                iMax = z3 ? Math.max(QUALITY_STANDARD, 1000 / Math.max(30, i)) : 33;
             } else {
-                iMax = 0;
+                iMax = QUALITY_LOW;
             }
             jMax = iMax;
         } else {

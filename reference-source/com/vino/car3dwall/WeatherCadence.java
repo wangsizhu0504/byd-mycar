@@ -20,7 +20,7 @@ final class WeatherCadence {
             return false;
         }
         long j2 = j * 3;
-        long j3 = i > 0 ? (3000 / i) + 3 : 50L;
+        long j3 = i > 0 ? (3000 / ((long) i)) + 3 : 50L;
         long j4 = this.next;
         this.next = (j4 == 0 || j2 - j4 > j3 || (i > 0 && i % 30 == 0)) ? j2 + 100 : j4 + 100;
         return true;

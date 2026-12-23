@@ -3411,6 +3411,19 @@
 
     .line 65
     :cond_0
+    iget-object v1, p0, Lcom/vino/car3dwall/RenderSlot;->desk:Lcom/vino/car3dwall/Desk;
+
+    invoke-virtual {v1, p1, p2}, Lcom/vino/car3dwall/Desk;->shouldSkipFrame(J)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_fps_draw
+
+    invoke-direct {p0, v0}, Lcom/vino/car3dwall/RenderSlot;->awaitFrame(Z)V
+
+    return-void
+
+    :cond_fps_draw
     iget-object v1, p0, Lcom/vino/car3dwall/RenderSlot;->current:Lcom/vino/car3dwall/RenderSlot$Host;
 
     if-eqz v1, :cond_1
